@@ -1,0 +1,35 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-11-29T18:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-20-teste-stories-forma-conteudo-A1",
+ "gancho": "Sem tempo pra redação? / Faça esqueletos.",
+ "montagem": {
+  "trechos": [
+   [
+    13.55,
+    18.5
+   ],
+   [
+    18.5,
+    21.45
+   ],
+   [
+    8.1,
+    13.4
+   ],
+   [
+    25.3,
+    28.04
+   ]
+  ],
+  "duracao": 15.99,
+  "enquadramento": "punch-in 112/118/108% com deslocamento lateral alternado; card da pergunta coberto por painel navy com a pergunta reescrita; cartão final em 100%"
+ },
+ "isAiGenerated": false,
+ "runway_falhou": "planejado como C (abertura Runway); workspace da Runway sem créditos em 29/11 — feito como A",
+ "observacao": "19h30 movido para 18h30: carrossel collab TCE-MA às 19h40"
+}

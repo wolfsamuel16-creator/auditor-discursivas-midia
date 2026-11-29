@@ -1,0 +1,41 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-11-29T16:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-18-teste-stories-desistir-A1",
+ "gancho": "Pensou em desistir? / O resultado vem.",
+ "montagem": {
+  "trechos": [
+   [
+    31.5,
+    36.35
+   ],
+   [
+    0.45,
+    5.95
+   ],
+   [
+    6.6,
+    9.1
+   ],
+   [
+    9.1,
+    16.95
+   ],
+   [
+    40.7,
+    48.58
+   ],
+   [
+    48.62,
+    51.33
+   ]
+  ],
+  "duracao": 31.36,
+  "enquadramento": "punch-in 114/108/118/110/115% com deslocamento lateral alternado; card da pergunta coberto por painel navy com a pergunta reescrita; cartão final em 100%"
+ },
+ "isAiGenerated": false
+}
