@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-11-29T16:30:00",
  "tipo_versao": "B",
  "reel_original": "posts/2026-11-18-teste-stories-desistir-A1",
@@ -37,5 +37,8 @@
   "duracao": 31.36,
   "enquadramento": "punch-in 114/108/118/110/115% com deslocamento lateral alternado; card da pergunta coberto por painel navy com a pergunta reescrita; cartão final em 100%"
  },
- "isAiGenerated": false
+ "isAiGenerated": false,
+ "metricool_id": 446273607,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4633735909051315869",
+ "agendado_em": "2026-11-29T07:29:00"
 }

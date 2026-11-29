@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-11-29T18:30:00",
  "tipo_versao": "A",
  "reel_original": "posts/2026-11-20-teste-stories-forma-conteudo-A1",
@@ -31,5 +31,8 @@
  },
  "isAiGenerated": false,
  "runway_falhou": "planejado como C (abertura Runway); workspace da Runway sem créditos em 29/11 — feito como A",
- "observacao": "19h30 movido para 18h30: carrossel collab TCE-MA às 19h40"
+ "observacao": "19h30 movido para 18h30: carrossel collab TCE-MA às 19h40",
+ "metricool_id": 446273621,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=7008991869428777549",
+ "agendado_em": "2026-11-29T07:29:00"
 }
