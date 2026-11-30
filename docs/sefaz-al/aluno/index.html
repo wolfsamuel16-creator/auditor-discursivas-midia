@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css?v=3">
+<link rel="stylesheet" href="../estilo.css?v=5">
 <style>
   .topo{background:var(--navy);color:#fff;padding:38px 0 44px}
   .topo .lead{font-size:18px;color:#d7dde6;margin-top:12px;max-width:52ch}
@@ -53,7 +53,7 @@
 <header class="barra">
   <div class="wrap">
     <a class="logo" href="../">AUDITOR <span>DISCURSIVAS</span></a>
-    <nav aria-label="Atalhos"><a href="../">Treino SEFAZ-AL</a></nav>
+    <nav aria-label="Atalhos"><a href="../">Treino SEFAZ-AL</a><a href="#" id="sair">Sair</a></nav>
   </div>
 </header>
 <section class="topo">
@@ -77,9 +77,22 @@
 
   <section id="erro" class="oculto bloco">
     <div class="painel">
-      <h2>Não encontrei a sua área</h2>
-      <p class="explica" id="erroTxt">Abra o link da sua área que chegou no seu e-mail, ou peça um novo.</p>
-      <a class="btn pri" href="../#ja-aluno">Pedir o link de novo</a>
+      <h2>Entre de novo</h2>
+      <p class="explica" id="erroTxt">Sua sessão expirou. Entre com o seu e-mail e senha.</p>
+      <a class="btn pri" href="../entrar/">Entrar</a>
+    </div>
+  </section>
+
+  <section class="bloco oculto" id="senhaBox">
+    <div class="painel">
+      <h2 style="font-size:22px">Crie a sua senha</h2>
+      <p class="explica">Sua conta ainda não tem senha. Crie agora para entrar depois com o seu e-mail e esta senha.</p>
+      <form id="fSenha" novalidate>
+        <label>Nova senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
+        <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
+        <button class="btn pri" type="submit">Salvar a senha</button>
+        <div class="msg" role="status"></div>
+      </form>
     </div>
   </section>
 
@@ -162,7 +175,7 @@
   <section class="bloco oculto" id="ofertaBox">
     <div class="oferta">
       <h2 style="font-size:24px">Treine até a prova com o pacote</h2>
-      <p>Tudo fica nesta mesma área, com o mesmo login.</p>
+      <p>Tudo fica nesta mesma área, com o mesmo e-mail e senha.</p>
       <ul>
         <li>Aula de método: como o Cebraspe corrige e como montar a resposta</li>
         <li>10 temas inéditos, com 10 correções e 10 reescritas</li>
@@ -176,7 +189,7 @@
   </section>
 
   <section class="bloco oculto" id="guardeBox">
-    <div class="guarde"><b>Guarde o link desta página.</b> Ela é a sua área e não tem senha: o link fica salvo neste aparelho e também está no seu e-mail. Não repasse o link, porque ele dá acesso às suas correções. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div>
+    <div class="guarde"><b>Para voltar depois:</b> entre em auditordiscursivas.com.br/sefaz-al/entrar com o seu e-mail e senha. Neste aparelho você continua conectado até tocar em “Sair”. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div>
   </section>
 
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="../">Treino de Discursiva SEFAZ-AL</a></footer>
@@ -195,13 +208,16 @@ const mostrar = (id, sim) => $(id).classList.toggle("oculto", !sim);
 // preço vigente
 if (new Date() >= new Date("2026-12-14T00:00:00-03:00")) { $("ofPreco").textContent = "R$ 97"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
 
-// link pessoal: vem no endereço (?t=) ou fica salvo neste aparelho
+// sessão: salva neste aparelho no login (ou trazida pelo retorno do Mercado Pago)
 const q = new URLSearchParams(location.search);
 let T = q.get("t") || q.get("external_reference") || "";
 try { if (T) localStorage.setItem("sefazal_t", T); else T = localStorage.getItem("sefazal_t") || ""; } catch (e) {}
 let pagando = q.has("collection_status") || q.has("payment_id") || q.has("status");
 try { if (sessionStorage.getItem("sefazal_pagando") === "1") pagando = true; } catch (e) {}
-if (T && pagando) history.replaceState(null, "", location.pathname + "?t=" + encodeURIComponent(T));
+if (location.search) history.replaceState(null, "", location.pathname);
+if (!T) location.replace("../entrar/");
+function sair(){ try { localStorage.removeItem("sefazal_t"); sessionStorage.removeItem("sefazal_pagando"); } catch (e) {} location.replace("../entrar/"); }
+$("sair").addEventListener("click", ev => { ev.preventDefault(); sair(); });
 function paraDePagar(){ pagando = false; try { sessionStorage.removeItem("sefazal_pagando"); } catch (e) {} }
 
 let tentativas = 0, timer = null;
@@ -231,11 +247,11 @@ function desenhaLista(envios){
 }
 
 async function carregar(){
-  if (!T) { $("sub").textContent = "Link não encontrado."; return mostrar("erro", true); }
+  if (!T) return;
   let r;
   try { r = await chama({ acao: "area", t: T }); }
   catch (e) { $("sub").textContent = "Sem conexão. Tentando de novo…"; return agenda(5000); }
-  if (!r.ok) { $("sub").textContent = "Link não encontrado."; $("erroTxt").textContent = r.erro || $("erroTxt").textContent; return mostrar("erro", true); }
+  if (!r.ok) { if (r.sair) return sair(); $("sub").textContent = ""; $("erroTxt").textContent = r.erro || $("erroTxt").textContent; return mostrar("erro", true); }
 
   // voltou do Mercado Pago e o pagamento ainda não apareceu: espera aqui
   if (!r.pago && pagando) {
@@ -244,7 +260,7 @@ async function carregar(){
     $("sub").textContent = "Assim que o Mercado Pago aprovar, o pacote é liberado aqui mesmo.";
     if (r.pendente) { $("esperaTit").textContent = "Aguardando a confirmação do Pix…"; $("esperaTxt").textContent = "Se você já pagou, deixe esta página aberta: ela confere sozinha a cada poucos segundos. Quando aprovar, você também recebe um e-mail."; }
     else if (tentativas > 8) { $("esperaTit").textContent = "Ainda não vi o seu pagamento"; $("esperaTxt").textContent = "Se ainda não concluiu, volte e conclua o pagamento. Se já pagou, deixe esta página aberta: ela continua conferindo."; }
-    ["areaGratis", "areaPaga", "correcoes", "ofertaBox", "guardeBox", "erro"].forEach(x => mostrar(x, false));
+    ["areaGratis", "areaPaga", "correcoes", "ofertaBox", "guardeBox", "erro", "senhaBox"].forEach(x => mostrar(x, false));
     mostrar("espera", true);
     return agenda(tentativas < 40 ? 4000 : 15000);
   }
@@ -263,6 +279,7 @@ async function carregar(){
   mostrar("gratisUsada", !!r.gratisUsada);
   mostrar("correcoes", true);
   mostrar("guardeBox", true);
+  mostrar("senhaBox", !r.temSenha);
   const pend = desenhaLista(r.envios);
   if (pend) agenda(60000); // atualiza sozinha quando a devolutiva ficar pronta
 }
@@ -344,6 +361,18 @@ function ligaEnvio(formId, miniId, temaFixo){
     b.disabled = false; b.textContent = rotulo;
   });
 }
+// conta sem senha (quem pagou pelo direct): cria a senha aqui
+$("fSenha").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = f.querySelector(".msg"), b = f.querySelector("button"), d = Object.fromEntries(new FormData(f));
+  if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
+  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
+  b.disabled = true;
+  try { const r = await chama({ acao: "senha", t: T, senha: d.senha }); msg(m, r.ok ? "ok" : "erro", r.ok ? r.msg : (r.erro || "Não deu certo.")); if (r.ok) { f.reset(); setTimeout(() => mostrar("senhaBox", false), 2500); } }
+  catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false;
+});
+
 ligaEnvio("fGratis", "miniG", "Amostra grátis · Créditos adicionais");
 ligaEnvio("fPacote", "miniP", "");
 </script>

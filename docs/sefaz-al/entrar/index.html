@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Entrar: área do aluno, Treino de Discursiva SEFAZ-AL</title>
+<link rel="icon" href="../../foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=5">
+<style>
+  .fundo{min-height:calc(100vh - 58px);display:grid;align-items:start;padding:48px 0 60px}
+  .caixa{max-width:440px;margin:0 auto;width:100%}
+  .caixa h1{font-size:30px;margin-bottom:6px}
+  .caixa .sub{color:var(--suave);margin-bottom:22px}
+  .ver{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;color:var(--suave)}
+  .ver input{width:18px;height:18px;accent-color:var(--laranja)}
+  .linkbtn{background:none;border:0;color:var(--laranja-esc);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:0}
+  .rodape-caixa{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha);font-size:15px;color:var(--suave)}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="../">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos"><a href="../">Treino SEFAZ-AL</a></nav>
+  </div>
+</header>
+
+<main class="fundo">
+  <div class="wrap">
+    <div class="caixa">
+
+      <!-- entrar -->
+      <section id="modoEntrar">
+        <h1>Entrar na sua área</h1>
+        <p class="sub">Use o e-mail e a senha do seu cadastro.</p>
+        <form id="fEntrar" class="painel" novalidate>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+          <label class="ver"><input type="checkbox" data-ver="fEntrar"> Mostrar a senha</label>
+          <button class="btn pri cheio" type="submit">Entrar</button>
+          <div class="msg" role="status"></div>
+          <button class="linkbtn" type="button" data-ir="modoEsqueci">Esqueci minha senha</button>
+        </form>
+        <p class="rodape-caixa">Ainda não tem conta? <a href="../gratis/">Crie a sua conta e faça o teste grátis</a>.</p>
+      </section>
+
+      <!-- esqueci -->
+      <section id="modoEsqueci" class="oculto">
+        <h1>Esqueci minha senha</h1>
+        <p class="sub">Informe o e-mail do cadastro. Mandamos um link para você criar uma nova senha.</p>
+        <form id="fEsqueci" class="painel" novalidate>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <button class="btn pri cheio" type="submit">Enviar o link</button>
+          <div class="msg" role="status"></div>
+          <button class="linkbtn" type="button" data-ir="modoEntrar">Voltar para entrar</button>
+        </form>
+      </section>
+
+      <!-- nova senha (link do e-mail) -->
+      <section id="modoNova" class="oculto">
+        <h1>Crie a sua nova senha</h1>
+        <p class="sub">Pelo menos 6 caracteres. Depois disso, você já entra na sua área.</p>
+        <form id="fNova" class="painel" novalidate>
+          <label>Nova senha<input type="password" name="senha" autocomplete="new-password" required></label>
+          <label>Repita a nova senha<input type="password" name="senha2" autocomplete="new-password" required></label>
+          <label class="ver"><input type="checkbox" data-ver="fNova"> Mostrar a senha</label>
+          <button class="btn pri cheio" type="submit">Salvar a senha e entrar</button>
+          <div class="msg" role="status"></div>
+        </form>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xsZOz4js1RBaGB7RgXGVcaxikH8OueI_CfzS1oGKBK/exec";
+const AREA = "../aluno/";
+const $ = id => document.getElementById(id);
+function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; }
+async function chama(dados){
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+  return r.json();
+}
+function entrarCom(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} location.href = AREA; }
+function modo(id){ ["modoEntrar", "modoEsqueci", "modoNova"].forEach(x => $(x).classList.toggle("oculto", x !== id)); const i = $(id).querySelector("input"); if (i) i.focus(); }
+document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => modo(b.dataset.ir)));
+document.querySelectorAll("[data-ver]").forEach(c => c.addEventListener("change", () => $(c.dataset.ver).querySelectorAll("input[name^=senha]").forEach(i => i.type = c.checked ? "text" : "password")));
+
+const q = new URLSearchParams(location.search);
+const R = q.get("redefinir") || "";
+if (R) { history.replaceState(null, "", location.pathname); modo("modoNova"); }
+else if (location.hash === "#esqueci") modo("modoEsqueci");
+else { let t = ""; try { t = localStorage.getItem("sefazal_t") || ""; } catch (e) {} if (t) location.replace(AREA); }
+
+function ocupado(f, sim, texto){ const b = f.querySelector("button[type=submit]"); b.disabled = sim; if (texto) b.textContent = texto; }
+
+$("fEntrar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = f.querySelector(".msg"), d = Object.fromEntries(new FormData(f));
+  if (!d.email || !d.senha) return msg(m, "erro", "Informe o e-mail e a senha.");
+  ocupado(f, true, "Entrando…");
+  try {
+    const r = await chama({ acao: "login", email: d.email, senha: d.senha });
+    if (r.ok && r.t) return entrarCom(r.t);
+    msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  ocupado(f, false, "Entrar");
+});
+
+$("fEsqueci").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = f.querySelector(".msg"), d = Object.fromEntries(new FormData(f));
+  if (!d.email) return msg(m, "erro", "Informe o e-mail do cadastro.");
+  ocupado(f, true, "Enviando…");
+  try { const r = await chama({ acao: "esqueci", email: d.email }); msg(m, r.ok ? "ok" : "erro", r.ok ? r.msg : (r.erro || "Não deu certo.")); }
+  catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  ocupado(f, false, "Enviar o link");
+});
+
+$("fNova").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = f.querySelector(".msg"), d = Object.fromEntries(new FormData(f));
+  if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
+  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
+  ocupado(f, true, "Salvando…");
+  try {
+    const r = await chama({ acao: "redefinir", r: R, senha: d.senha });
+    if (r.ok && r.t) return entrarCom(r.t);
+    msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  ocupado(f, false, "Salvar a senha e entrar");
+});
+</script>
+</body>
+</html>

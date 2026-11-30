@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=5">
 <style>
   /* topo */
   .topo{background:var(--navy);color:#fff;padding:48px 0 72px;overflow:hidden}
@@ -97,7 +97,7 @@
     <nav aria-label="Atalhos">
       <a class="so-largo" href="#como">Como funciona</a>
       <a class="so-largo" href="#pacote">Pacote</a>
-      <a href="#ja-aluno">Área do aluno</a>
+      <a href="entrar/">Entrar</a>
     </nav>
   </div>
 </header>
@@ -219,12 +219,14 @@
         <p class="prazo" id="precoObs">Preço de pré-venda até 13/12/2026. Pix ou cartão, pelo Mercado Pago.</p>
         <form id="fComprar" novalidate>
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-          <label>Seu e-mail <small>(o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+          <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+          <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
+          <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
           <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
           <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
           <div class="msg" id="mComprar" role="status"></div>
         </form>
-        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Não precisa criar senha: o link da área também chega no seu e-mail.</p>
+        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Depois, é só entrar com o seu e-mail e senha. Já tem conta? <a href="entrar/">Entre</a> e compre pela sua área.</p>
       </div>
     </div>
   </section>
@@ -249,7 +251,7 @@
       <details class="faq"><summary>Em quanto tempo chega a correção?</summary><p>Em até 2 horas depois do envio, no e-mail que você informar. Confira também o spam e a aba Promoções.</p></details>
       <details class="faq"><summary>Posso digitar a resposta?</summary><p>Não. Na prova você escreve à mão, então o treino também é à mão: a correção transcreve a sua letra e avalia o texto como a banca faria. Se algum trecho ficar ilegível, pedimos uma nova foto.</p></details>
       <details class="faq"><summary>Como funciona a reescrita?</summary><p>Depois da devolutiva de um tema, você reescreve a resposta e envia de novo pela sua área, marcando “Reescrita”. A nova devolutiva compara com a primeira versão.</p></details>
-      <details class="faq"><summary>Preciso criar login e senha?</summary><p>Não. A sua área do aluno abre por um link pessoal, que fica salvo no seu celular e também chega no seu e-mail. Se perder, peça um novo link em “Área do aluno”. Não repasse o link: ele dá acesso às suas correções.</p></details>
+      <details class="faq"><summary>Como entro na minha área?</summary><p>Com o seu e-mail e a senha que você criou no cadastro, em “Entrar”, no topo da página. Esqueceu a senha? Na tela de entrada, toque em “Esqueci minha senha” e mandamos um link para você criar uma nova.</p></details>
       <details class="faq"><summary>E se a minha nota da prova vier baixa?</summary><p>Quem compra o pacote tem R$ 50 de desconto no recurso da discursiva da SEFAZ-AL, feito pelo Samuel.</p></details>
       <details class="faq"><summary>Ficou alguma dúvida?</summary><p>Chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p></details>
     </div>
@@ -258,20 +260,17 @@
   <section class="secao papel" id="ja-aluno">
     <div class="wrap">
       <h2>Área do aluno</h2>
-      <p class="intro">Para quem já tem cadastro: as suas correções e devolutivas ficam lá.</p>
+      <p class="intro">As suas correções e devolutivas ficam lá. Entre com o seu e-mail e senha.</p>
       <div class="aluno">
         <div class="painel">
-          <h3>Entrar na minha área</h3>
-          <p id="entrarTxt">Abra o link que chegou no seu e-mail, com o assunto “Pacote de correções SEFAZ-AL: acesso liberado”.</p>
-          <div id="entrarBox"></div>
+          <h3>Entrar</h3>
+          <p>Use o e-mail e a senha do seu cadastro.</p>
+          <a class="btn pri cheio" href="entrar/">Entrar na minha área</a>
         </div>
         <div class="painel">
-          <h3>Perdi o link</h3>
-          <form id="fLink" novalidate>
-            <label>E-mail do cadastro<input type="email" name="email" autocomplete="email" required></label>
-            <button class="btn claro cheio" type="submit">Reenviar o link</button>
-            <div class="msg" id="mLink" role="status"></div>
-          </form>
+          <h3>Esqueci minha senha</h3>
+          <p>Mandamos um link para o seu e-mail para você criar uma nova senha.</p>
+          <a class="btn claro cheio" href="entrar/#esqueci">Criar uma nova senha</a>
         </div>
         <div class="painel">
           <h3>Paguei pelo direct</h3>
@@ -324,14 +323,6 @@ async function chama(dados){
 function lerToken(){ try { return localStorage.getItem("sefazal_t") || ""; } catch (e) { return ""; } }
 function salvarToken(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} }
 
-// área do aluno: se este aparelho já tem o link salvo, mostra o botão
-(function(){
-  const t = lerToken();
-  if (t) {
-    $("entrarTxt").textContent = "Este aparelho já tem o seu link salvo.";
-    $("entrarBox").innerHTML = '<a class="btn pri cheio" href="' + AREA + encodeURIComponent(t) + '">Entrar na minha área</a>';
-  }
-})();
 
 // comprar: Mercado Pago e volta direto para a área
 $("fComprar").addEventListener("submit", async ev => {
@@ -340,26 +331,18 @@ $("fComprar").addEventListener("submit", async ev => {
   const d = Object.fromEntries(new FormData(f));
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o material e as devolutivas.");
+  if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
+  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
-    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram });
+    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha });
     if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
-    if (r.ok && r.jaAluno) msg(m, "ok", r.msg);
-    else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+    msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+    if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "entrar/"; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }
   } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
   b.disabled = false; b.textContent = "Ir para o pagamento";
 });
 
-// reenviar o link da área
-$("fLink").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const f = ev.target, m = $("mLink"), b = f.querySelector("button");
-  const d = Object.fromEntries(new FormData(f));
-  b.disabled = true;
-  try { const r = await chama({ acao: "link", email: d.email }); msg(m, r.ok ? "ok" : "erro", r.ok ? r.msg : (r.erro || "Não deu certo. Tente de novo.")); }
-  catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
-  b.disabled = false;
-});
 
 // pagou pelo direct ou link: confere e abre a área
 $("fLiberar").addEventListener("submit", async ev => {
@@ -370,7 +353,7 @@ $("fLiberar").addEventListener("submit", async ev => {
   b.disabled = true; b.textContent = "Conferindo no Mercado Pago…";
   try {
     const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador });
-    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = AREA + encodeURIComponent(r.t); return; }
+    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = "aluno/"; return; }
     msg(m, "erro", r.erro || "Não consegui conferir agora. Tente de novo em 2 minutos.");
   } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
   b.disabled = false; b.textContent = "Conferir e abrir minha área";
