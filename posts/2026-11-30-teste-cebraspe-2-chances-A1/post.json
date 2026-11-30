@@ -1,0 +1,46 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "publicar_em": "2026-11-30T20:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-10-reel-cebraspe-2-chances",
+ "gancho": "Recurso aceito muda / a régua da correção",
+ "observacao": "19h30 movido para 20h30 (Reel 'Dá certo, continua' às 19h30)",
+ "montagem": {
+  "trechos": [
+   [
+    25.98,
+    36.9
+   ],
+   [
+    0.0,
+    7.25
+   ],
+   [
+    7.44,
+    13.2
+   ],
+   [
+    37.27,
+    42.66
+   ],
+   [
+    47.83,
+    54.2
+   ],
+   [
+    60.75,
+    68.1
+   ],
+   [
+    68.3,
+    70.76
+   ]
+  ],
+  "duracao": 45.6,
+  "enquadramento": "abre pela frase do padrão definitivo; punch-in 115/110/118/112/120/113% com posições alternadas; datas TCDF/TCE-MA (vencidas) removidas; cartão final a 100%"
+ }
+}

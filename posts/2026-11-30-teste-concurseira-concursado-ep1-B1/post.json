@@ -1,0 +1,37 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "publicar_em": "2026-11-30T16:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-21-reel-concurseira-concursado-ep1",
+ "gancho": "Vale fazer rascunho? / Eu digo: não.",
+ "montagem": {
+  "trechos": [
+   [
+    130.28,
+    135.72
+   ],
+   [
+    124.9,
+    127.95
+   ],
+   [
+    135.68,
+    147.42
+   ],
+   [
+    148.84,
+    155.85
+   ],
+   [
+    169.2,
+    171.6
+   ]
+  ],
+  "duracao": 29.75,
+  "enquadramento": "punch-in 115%/110%/118%/112% alternando posição horizontal (0,6/0,3/0,45/0,7), cartão final a 100%; recorte só da ideia rascunho × esqueleto"
+ }
+}
