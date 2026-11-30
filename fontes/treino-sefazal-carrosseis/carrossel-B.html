@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Treino SEFAZ-AL · carrossel B (dor)</title><style>
+:root{--navy:#2A3544;--lar:#F04E23;--cre:#F6F2EC;--cre2:#EFE8DD;--tx:#2B3644;--cinza:#8A929B;--fil:#E3DCD0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9DEE4;font-family:'Lato';padding:40px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cre);flex-shrink:0}
+.story{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--navy);flex-shrink:0}
+.dark{background:var(--navy);color:#fff}
+.topo{position:absolute;top:0;left:0;right:0;padding:56px 84px 0;display:flex;justify-content:space-between;align-items:center}
+.marca{font-family:'Poppins';font-weight:700;font-size:22px;letter-spacing:4px;color:var(--lar)}
+.cont{font-family:'Poppins';font-weight:600;font-size:22px;letter-spacing:2px;color:var(--cinza)}
+.rod{position:absolute;bottom:0;left:0;right:0;padding:34px 84px;display:flex;justify-content:space-between;font-size:22px;letter-spacing:1.5px;color:var(--cinza)}
+.rod b{font-family:'Poppins';color:var(--lar)}
+.corpo{position:absolute;top:150px;left:84px;right:84px}
+.eb{font-family:'Poppins';font-weight:700;font-size:24px;letter-spacing:5px;text-transform:uppercase;color:var(--lar)}
+.h1{font-family:'Poppins';font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-2px;color:var(--navy)}
+.dark .h1,.story .h1{color:#fff}
+.h1 span{color:var(--lar)}
+.h2{font-family:'Poppins';font-weight:800;font-size:62px;line-height:1.1;letter-spacing:-1px;color:var(--navy)}
+.dark .h2{color:#fff}.h2 span{color:var(--lar)}
+.sub{font-size:34px;line-height:1.45;color:var(--tx)}
+.dark .sub{color:#DCE2EA}.sub b{color:var(--navy)}.dark .sub b{color:#fff}
+.selo{display:inline-block;background:var(--lar);color:#fff;font-family:'Poppins';font-weight:900;font-size:60px;letter-spacing:2px;line-height:1;padding:22px 34px;border-radius:18px;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.selo small{display:block;font-size:26px;letter-spacing:5px;font-weight:700;margin-top:8px;opacity:.95}
+.trilha{display:inline-block;border:3px solid var(--lar);color:#fff;font-family:'Poppins';font-weight:700;font-size:28px;letter-spacing:4px;padding:12px 22px;border-radius:12px}
+.temas{margin-top:34px;display:flex;flex-direction:column;gap:16px}
+.tema{background:rgba(255,255,255,.08);border-left:8px solid var(--lar);border-radius:12px;padding:20px 26px;font-size:32px;line-height:1.3;color:#fff}
+.tema b{font-family:'Poppins';color:#ffb39e;font-size:22px;letter-spacing:3px;display:block}
+.cta{position:absolute;left:84px;right:84px;bottom:110px;background:var(--lar);border-radius:20px;padding:30px 38px}
+.cta .a{font-family:'Poppins';font-weight:800;font-size:42px;color:#fff;line-height:1.2}
+.cta .a b{background:#fff;color:var(--lar);padding:0 14px;border-radius:8px}
+.cta .b{font-size:28px;color:#FFE7D6;margin-top:10px;line-height:1.4}
+.cal{margin-top:46px;display:flex;flex-direction:column;gap:18px}
+.cl{display:flex;gap:26px;align-items:center;background:#fff;border:2px solid var(--fil);border-radius:16px;padding:26px 30px}
+.cl .d{min-width:150px;font-family:'Poppins';font-weight:800;font-size:40px;color:var(--lar)}
+.cl .t{font-size:33px;line-height:1.3;color:var(--tx)}.cl .t b{color:var(--navy);font-family:'Poppins'}
+.cl.on{background:var(--navy);border-color:var(--navy)}.cl.on .t,.cl.on .t b{color:#fff}
+.itens{margin-top:40px;display:flex;flex-direction:column;gap:20px}
+.it{display:flex;gap:26px;align-items:flex-start}
+.it .k{min-width:64px;height:64px;border-radius:50%;background:var(--lar);color:#fff;font-family:'Poppins';font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}
+.it .t{font-size:34px;line-height:1.35;color:#DCE2EA;padding-top:6px}.it .t b{color:#fff}
+.cmp{margin-top:36px;border-radius:16px;padding:28px 32px;font-size:31px;line-height:1.42}
+.cmp .l{font-family:'Poppins';font-weight:800;font-size:22px;letter-spacing:4px;display:block;margin-bottom:8px}
+.bad{background:#FBECEA;border-left:10px solid #C0392B;color:#5b2a24}.bad .l{color:#C0392B}
+.good{background:#EAF5EE;border-left:10px solid #2F7D4F;color:#1f4a33}.good .l{color:#2F7D4F}
+.dica{margin-top:30px;font-size:30px;line-height:1.4;color:var(--tx)}.dica b{color:var(--lar)}
+.autor{display:flex;gap:34px;align-items:center;margin-top:40px}
+.foto{width:210px;height:210px;border-radius:50%;border:8px solid var(--lar);background:#555 center/cover;flex:none;color:#fff;font-family:'Poppins';font-size:60px;display:flex;align-items:center;justify-content:center}
+.autor .n{font-family:'Poppins';font-weight:800;font-size:44px;color:#fff}
+.autor .r{font-size:26px;color:#ffb39e;margin:4px 0 10px;font-family:'Poppins';font-weight:600}
+.autor ul{list-style:none;font-size:26px;line-height:1.45;color:#DCE2EA}
+.st-in{position:absolute;top:250px;left:84px;right:84px;bottom:340px;display:flex;flex-direction:column;gap:40px}
+
+.shot{background:#fff;border-radius:16px;border:2px solid var(--fil);box-shadow:0 16px 36px rgba(42,53,68,.18);overflow:hidden}
+.shot img{display:block;width:100%}
+.cap{font-size:25px;line-height:1.4;color:#6B737C;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chip{border:3px solid var(--lar);color:#fff;font-family:'Poppins';font-weight:700;font-size:28px;padding:10px 22px;border-radius:40px}
+.dark .cl{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}.dark .cl .t{color:#DCE2EA}.dark .cl .t b{color:#fff}
+.preco .a s{opacity:.75;font-weight:600}
+.eb2{display:inline-block;border:3px solid var(--lar);color:#fff;font-family:'Poppins';font-weight:700;font-size:26px;letter-spacing:4px;padding:10px 20px;border-radius:12px}
+</style></head><body>
+<div class="slide dark" data-n="01"><div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">01 / 05</span></div>
+ <div class="corpo" style="top:170px">
+  <div class="eb2">SEFAZ-AL · DISCURSIVA EM 10/01</div>
+  <div class="h1" style="margin-top:56px;font-size:104px">Quem treina<br>sem correção,<br><span>treina o erro</span></div>
+  <div class="sub" style="margin-top:30px">Você escreve 30 linhas, acha que foi bem e leva <b>o mesmo deslize</b> para as quatro questões da prova.</div>
+ </div>
+ <div class="cta"><div class="a">Arraste e veja uma <b>correção</b> 👉</div><div class="b">Mande SEFAZ ALAGOAS no direct: a 1ª é grátis.</div></div>
+ <div class="rod"><span>@auditor_discursivas</span><b>arraste →</b></div>
+</div>
+
+<div class="slide" data-n="02"><div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">02 / 05</span></div>
+ <div class="corpo">
+  <div class="eb">O que o corretor enxerga</div>
+  <div class="h2" style="margin-top:18px">Cada trecho que <span>custou<br>ponto</span>, marcado na linha</div>
+  <div class="shot" style="margin-top:34px"><img src="IMG:texto"></div>
+  <div class="cap">Correção de teste. Em destaque, o trecho que custou ponto de conteúdo; o ponto vermelho na margem marca erro de língua.</div>
+ </div>
+ <div class="rod"><span>treino de discursiva · SEFAZ-AL</span><b>→</b></div>
+</div>
+
+<div class="slide" data-n="03"><div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">03 / 05</span></div>
+ <div class="corpo">
+  <div class="eb">E como consertar</div>
+  <div class="h2" style="margin-top:18px">Por que perdeu ponto<br>e <span>como escrever</span></div>
+  <div class="shot" style="margin-top:34px"><img src="IMG:orient"></div>
+  <div class="cap">Para cada trecho: o motivo do desconto, o quesito do padrão e a redação certa.</div>
+ </div>
+ <div class="rod"><span>treino de discursiva · SEFAZ-AL</span><b>→</b></div>
+</div>
+
+<div class="slide dark" data-n="04"><div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">04 / 05</span></div>
+ <div class="corpo">
+  <div class="eb">Treino de Discursiva SEFAZ-AL</div>
+  <div class="h2" style="margin-top:18px">Escreva, receba a<br>correção, <span>reescreva</span></div>
+  <div class="cal">
+   <div class="cl"><div class="d">10/01</div><div class="t"><b>Discursiva da SEFAZ-AL</b> · Auditor Fiscal, Cebraspe</div></div>
+   <div class="cl"><div class="d">4 × 30</div><div class="t"><b>quatro questões</b> de até 30 linhas, 10 pontos cada</div></div>
+   <div class="cl on"><div class="d">10</div><div class="t"><b>temas inéditos</b> no treino, cada um com correção e reescrita</div></div>
+   <div class="cl"><div class="d">2 h</div><div class="t"><b>prazo da devolutiva</b>, com nota estimada por quesito</div></div>
+  </div>
+ </div>
+ <div class="cta preco"><div class="a">1ª correção <b>grátis</b></div><div class="b">Pacote completo por R$ 67 até 13/12 (depois, R$ 97).</div></div>
+ <div class="rod"><span>treino de discursiva · SEFAZ-AL</span><b>→</b></div>
+</div>
+<div class="slide dark" data-n="05"><div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">05 / 05</span></div>
+ <div class="corpo">
+  <div class="eb">Comece pela correção grátis</div>
+  <div class="h2" style="margin-top:18px">Mande <span>SEFAZ ALAGOAS</span><br>no direct</div>
+  <div class="autor"><div class="foto">SW</div>
+   <div><div class="n">Samuel Wolf</div><div class="r">Discursivas para concursos</div>
+   <ul><li>🎓 Engenheiro pelo ITA</li><li>🏛️ Auditor de Controle Externo do TCE-RJ</li><li>💼 Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</li></ul></div></div>
+  <div class="sub" style="margin-top:40px">Correção por IA com a minha supervisão, treinada com <b>centenas de provas e recursos</b> que eu já analisei. A nota é estimada: serve para você ver onde está perdendo ponto antes da prova.</div>
+ </div>
+ <div class="cta"><div class="a">Mande <b>SEFAZ ALAGOAS</b> 👇</div><div class="b">Pré-venda: pacote por R$ 67 até 13/12 (depois, R$ 97).</div></div>
+ <div class="rod"><span>@auditor_discursivas</span><b>salve e compartilhe</b></div>
+</div></body></html>
