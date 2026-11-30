@@ -18,8 +18,16 @@
   "story_01.png"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
- "stories_metricool": [],
- "observacao": "vídeo 175,9 s em 4 partes (cortes em 42,28/86,85/131,25 s, silêncios) para não cortar o cartão final nem passar de 59 s"
+ "stories_metricool": [
+  448313411,
+  448313776,
+  448313860,
+  448313968,
+  448313995
+ ],
+ "observacao": "vídeo 175,9 s em 4 partes (cortes em 42,28/86,85/131,25 s, silêncios) para não cortar o cartão final nem passar de 59 s",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=8022494795010428066",
+ "agendado_em": "2026-11-30T16:28:00"
 }

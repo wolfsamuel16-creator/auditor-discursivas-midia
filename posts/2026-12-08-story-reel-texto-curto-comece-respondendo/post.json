@@ -12,8 +12,13 @@
   "story_01.png"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
- "stories_metricool": [],
- "observacao": "vídeo 24,5 s, parte única"
+ "stories_metricool": [
+  448314041,
+  448314082
+ ],
+ "observacao": "vídeo 24,5 s, parte única",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4166733845986983178",
+ "agendado_em": "2026-11-30T16:28:00"
 }
