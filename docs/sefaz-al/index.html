@@ -171,59 +171,48 @@
         <div class="preco"><span class="de" id="precoDe">R$ 97</span><span class="por" id="precoPor">R$ 67</span></div>
         <div class="preco obs" id="precoObs">Pré-venda até 13/12/2026 · Pix ou cartão pelo Mercado Pago</div>
       </div>
-      <div class="botoes">
-        <a class="btn pri" id="btnPagar" href="https://mpago.la/1kQzATi" target="_blank" rel="noopener">Comprar o pacote<small>Pix ou cartão · pagamento pelo Mercado Pago</small></a>
-        <a class="btn claro" href="#liberar">Já paguei: liberar o material</a>
-      </div>
-      <p class="aviso">Depois de pagar, volte a esta página e toque em “Já paguei”: o material sai na hora, e uma cópia vai para o seu e-mail.</p>
+      <form id="fComprar" novalidate style="margin-top:12px">
+        <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+        <label>Seu e-mail <small>(o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+        <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
+        <button class="btn pri" type="submit" id="btnPagar">Comprar o pacote<small>Pix ou cartão · pagamento seguro pelo Mercado Pago</small></button>
+        <div class="msg" id="mComprar" role="status"></div>
+      </form>
+      <p class="aviso">Pagou, entrou: o Mercado Pago traz você de volta para a <b>sua área do aluno</b>, com o material liberado na hora e o envio das redações. Sem senha: o link da sua área também vai para o seu e-mail.</p>
+    </div>
+    <div class="card" id="jaAluno" style="margin-top:12px">
+      <b style="font-family:Poppins,sans-serif">Já é aluno?</b>
+      <div class="botoes" id="entrarBox" style="margin-top:10px"></div>
+      <details style="margin:10px 0 0;border:0;padding:0"><summary style="font-size:14px">Perdi o link da minha área</summary>
+        <form id="fLink" novalidate style="margin-top:10px">
+          <label>E-mail usado na compra<input type="email" name="email" autocomplete="email" required></label>
+          <button class="btn claro" type="submit">Reenviar o link para o meu e-mail</button>
+          <div class="msg" id="mLink" role="status"></div>
+        </form>
+      </details>
+      <details style="margin:10px 0 0;border:0;padding:0"><summary style="font-size:14px">Paguei pelo direct ou por um link do Mercado Pago</summary>
+        <p class="explica" style="margin-top:8px">Informe os dados do pagamento: conferimos no Mercado Pago e abrimos a sua área.</p>
+        <form id="fLiberar" novalidate>
+          <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+          <label>Seu e-mail <small>(as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+          <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
+          <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
+          <button class="btn claro" type="submit">Conferir e abrir minha área</button>
+          <div class="msg" id="mLiberar" role="status"></div>
+        </form>
+      </details>
     </div>
   </section>
 
-  <section id="liberar">
-    <div class="kicker">Já paguei</div>
-    <h2>Liberar o material do pacote</h2>
-    <p class="explica">Informe o e-mail em que quer receber as correções e o nome de quem pagou, exatamente como está no Mercado Pago.</p>
-    <form id="fLiberar" class="card" novalidate>
-      <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-      <label>Seu e-mail <small>(as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
-      <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
-      <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
-      <button class="btn pri" type="submit">Liberar o material</button>
-      <div class="msg" id="mLiberar" role="status"></div>
-    </form>
-  </section>
 
   <section id="enviar">
-    <div class="kicker">Enviar redação</div>
+    <div class="kicker">Enviar a correção grátis</div>
     <h2>Envie a foto da sua resposta</h2>
-    <p class="explica">Escreva à mão, na folha de 30 linhas. A correção lê a sua letra e não aceita texto digitado.</p>
+    <p class="explica">Escreva à mão, na folha de 30 linhas. A correção lê a sua letra e não aceita texto digitado. Aluno do pacote? Envie os 10 temas pela <a href="#jaAluno">sua área do aluno</a>.</p>
     <form id="fEnviar" class="card" novalidate>
-      <label>Tema
-        <select name="tema" id="selTema" required>
-          <option value="Amostra grátis · Créditos adicionais">Correção grátis · Créditos adicionais</option>
-          <optgroup label="Pacote (depois de pagar)">
-            <option>1 · Sustentabilidade fiscal, metas e contingenciamento</option>
-            <option>2 · Tributação, equidade e neutralidade no IBS e na CBS</option>
-            <option>3 · Política fiscal × política monetária, juros e dívida</option>
-            <option>4 · Funções do governo, falhas de mercado e federalismo fiscal</option>
-            <option>5 · Imposto Seletivo e extrafiscalidade</option>
-            <option>6 · Fim dos benefícios de ICMS, Fundo de Compensação e FNDR</option>
-            <option>7 · Levantamento quantitativo de estoques e omissão de receitas</option>
-            <option>8 · Créditos indevidos: nota inidônea, alíquota interestadual e frete</option>
-            <option>9 · Clusterização e regras de associação na seleção de contribuintes</option>
-            <option>10 · Big Data, data lake e dados abertos × sigilo fiscal</option>
-          </optgroup>
-        </select>
-      </label>
-      <label id="lVersao" class="oculto">É a primeira versão ou a reescrita?
-        <select name="versao">
-          <option>1ª versão</option>
-          <option>Reescrita (depois da devolutiva)</option>
-        </select>
-      </label>
+      <input type="hidden" name="tema" id="selTema" value="Amostra grátis · Créditos adicionais">
       <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
       <label>Seu e-mail <small>(a devolutiva chega nele; use sempre o mesmo)</small><input type="email" name="email" autocomplete="email" required></label>
-      <label id="lPagador" class="oculto">Nome de quem pagou no Mercado Pago<input type="text" name="pagador"></label>
       <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
       <label class="arquivo" id="caixaArq">
         <input type="file" id="arq" accept="image/*,application/pdf" multiple>
@@ -232,7 +221,7 @@
         <div class="miniaturas" id="mini"></div>
       </label>
       <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva por e-mail.</span></label>
-      <button class="btn pri" type="submit" id="btnEnviar">Enviar para correção</button>
+      <button class="btn pri" type="submit" id="btnEnviar">Enviar para a correção grátis</button>
       <div class="msg" id="mEnviar" role="status"></div>
     </form>
   </section>
@@ -254,7 +243,8 @@
     <details><summary>Em quanto tempo chega a correção?</summary><p>Em até 2 horas depois do envio, no e-mail que você informar. Confira também o spam e a aba Promoções.</p></details>
     <details><summary>Posso digitar a resposta?</summary><p>Não. Na prova você escreve à mão, então o treino também é à mão: a correção transcreve a sua letra e avalia o texto como a banca faria. Se algum trecho ficar ilegível, a gente pede uma nova foto.</p></details>
     <details><summary>Como funciona a reescrita?</summary><p>Depois de receber a devolutiva de um tema, você reescreve a resposta e envia de novo, escolhendo “Reescrita”. A nova devolutiva compara com a primeira versão e mostra o que melhorou.</p></details>
-    <details><summary>Como pago e quando recebo o material?</summary><p>Pix ou cartão pelo Mercado Pago. Depois de pagar, toque em “Já paguei” nesta página: o material (aula de método + 10 temas) sai na hora, e uma cópia vai para o seu e-mail.</p></details>
+    <details><summary>Como pago e quando recebo o material?</summary><p>Pix ou cartão pelo Mercado Pago. Assim que o pagamento é aprovado, você volta para a sua área do aluno com o material (aula de método + 10 temas) liberado na hora; uma cópia vai para o seu e-mail.</p></details>
+    <details><summary>Preciso criar login e senha?</summary><p>Não. A sua área do aluno abre por um link pessoal, que fica salvo no seu celular e também vai para o seu e-mail. Perdeu? Peça um novo link nesta página, em “Já é aluno?”. Não repasse o link: ele dá acesso às suas correções.</p></details>
     <details><summary>E se a minha nota da prova vier baixa?</summary><p>Quem compra o pacote tem R$ 50 de desconto no recurso da discursiva da SEFAZ-AL, feito pelo Samuel.</p></details>
     <details><summary>Ficou alguma dúvida?</summary><p>Chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p></details>
   </section>
@@ -269,7 +259,7 @@
 
 <script>
 const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xsZOz4js1RBaGB7RgXGVcaxikH8OueI_CfzS1oGKBK/exec";
-const LINK_67 = "https://mpago.la/1kQzATi", LINK_97 = "https://mpago.la/2xD9RtR";
+const AREA = "aluno/?t=";
 
 // preço vigente (pré-venda até 13/12/2026, horário de Brasília)
 (function(){
@@ -278,7 +268,6 @@ const LINK_67 = "https://mpago.la/1kQzATi", LINK_97 = "https://mpago.la/2xD9RtR"
     document.getElementById("precoDe").classList.add("oculto");
     document.getElementById("precoPor").textContent = "R$ 97";
     document.getElementById("precoObs").textContent = "Pix ou cartão pelo Mercado Pago";
-    document.getElementById("btnPagar").href = LINK_97;
     document.getElementById("fixoPreco").textContent = "R$ 97";
   }
 })();
@@ -287,16 +276,16 @@ const LINK_67 = "https://mpago.la/1kQzATi", LINK_97 = "https://mpago.la/2xD9RtR"
 const fixo = document.getElementById("fixo");
 addEventListener("scroll", () => fixo.classList.toggle("on", scrollY > 500 && innerWidth < 760), { passive: true });
 
-// tema da amostra pré-selecionado pelos botões
-document.querySelectorAll("[data-tema]").forEach(a => a.addEventListener("click", () => { selTema.value = a.dataset.tema; ajustaTema(); }));
+function ajustaTema(){}
+function lerToken(){ try { return localStorage.getItem("sefazal_t") || ""; } catch (e) { return ""; } }
+function salvarToken(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} }
 
-const selTema = document.getElementById("selTema");
-function ajustaTema(){
-  const pago = !selTema.value.startsWith("Amostra");
-  document.getElementById("lPagador").classList.toggle("oculto", !pago);
-  document.getElementById("lVersao").classList.toggle("oculto", !pago);
-}
-selTema.addEventListener("change", ajustaTema);
+// "Já é aluno?": se este aparelho já tem o link, mostra o botão de entrar
+(function(){
+  const t = lerToken(), box = document.getElementById("entrarBox");
+  if (t) box.innerHTML = '<a class="btn pri" href="' + AREA + encodeURIComponent(t) + '">Entrar na minha área do aluno</a>';
+  else box.innerHTML = '<p class="explica" style="margin:0">Abra o link da sua área que chegou no seu e-mail (assunto “acesso liberado”).</p>';
+})();
 
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
 async function chama(dados){
@@ -340,11 +329,11 @@ document.getElementById("fEnviar").addEventListener("submit", async ev => {
   b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
   try {
     const fotos = []; for (const a of arquivos) fotos.push(await prepara(a));
-    const r = await chama({ acao: "envio", nome: d.nome, email: d.email, instagram: d.instagram, pagador: d.pagador || "", tema: d.tema, versao: d.versao || "1ª versão", autorizo: true, fotos });
+    const r = await chama({ acao: "envio", nome: d.nome, email: d.email, instagram: d.instagram, pagador: "", tema: "Amostra grátis · Créditos adicionais", versao: "1ª versão", autorizo: true, fotos });
     if (r.ok) { msg(m, "ok", "✅ " + r.msg + " Confira também o spam e a aba Promoções."); f.reset(); arquivos = []; mini.innerHTML = ""; ajustaTema(); }
     else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
   } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Enviar para correção";
+  b.disabled = false; b.textContent = "Enviar para a correção grátis";
 });
 
 // ---------- liberar material ----------
@@ -356,14 +345,38 @@ document.getElementById("fLiberar").addEventListener("submit", async ev => {
   b.disabled = true; b.textContent = "Conferindo o pagamento…"; msg(m, "info", "Conferindo no Mercado Pago. Leva alguns segundos.");
   try {
     const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador, instagram: d.instagram });
-    if (r.ok && r.pdf) {
-      const bytes = Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0));
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      const a = document.createElement("a"); a.href = url; a.download = r.arquivo || "Pacote SEFAZ-AL.pdf"; document.body.appendChild(a); a.click(); a.remove();
-      m.className = "msg ok"; m.innerHTML = "✅ " + r.msg + "<br><br>Se o download não começou, <a href=\"" + url + "\" download=\"" + (r.arquivo || "Pacote SEFAZ-AL.pdf") + "\">toque aqui para baixar</a>. Depois, envie cada tema na seção <a href=\"#enviar\">Enviar redação</a>, sempre com o mesmo e-mail.";
-    } else msg(m, "erro", r.erro || "Não consegui liberar agora. Tente de novo em 2 minutos.");
+    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", "✅ " + r.msg); location.href = AREA + encodeURIComponent(r.t); }
+    else msg(m, "erro", r.erro || "Não consegui liberar agora. Tente de novo em 2 minutos.");
   } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Liberar o material";
+  b.disabled = false; b.textContent = "Conferir e abrir minha área";
+});
+
+// ---------- comprar: vai para o Mercado Pago e volta direto para a área ----------
+document.getElementById("fComprar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = document.getElementById("mComprar"), b = document.getElementById("btnPagar");
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o material e as devolutivas.");
+  b.disabled = true; b.firstChild.textContent = "Abrindo o pagamento…"; msg(m, "info", "Abrindo o Mercado Pago com segurança…");
+  try {
+    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram });
+    if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
+    if (r.ok && r.jaAluno) msg(m, "ok", "✅ " + r.msg);
+    else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+  } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
+  b.disabled = false; b.firstChild.textContent = "Comprar o pacote";
+});
+
+// ---------- reenviar o link da área ----------
+document.getElementById("fLink").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = document.getElementById("mLink"), b = f.querySelector("button");
+  const d = Object.fromEntries(new FormData(f));
+  b.disabled = true;
+  try { const r = await chama({ acao: "link", email: d.email }); msg(m, r.ok ? "ok" : "erro", r.ok ? "✅ " + r.msg : (r.erro || "Não deu certo.")); }
+  catch (e) { msg(m, "erro", "Falha de conexão. Tente de novo."); }
+  b.disabled = false;
 });
 </script>
 </body>
