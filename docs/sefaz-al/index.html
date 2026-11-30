@@ -3,380 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Treino de Discursiva SEFAZ-AL · correção em até 2h · Samuel Wolf</title>
-<meta name="description" content="Escreva à mão, envie a foto e receba em até 2 horas a correção no padrão Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito. 1ª correção grátis.">
-<meta property="og:title" content="Treino de Discursiva SEFAZ-AL · correção em até 2h">
-<meta property="og:description" content="Correção no padrão Cebraspe em até 2 horas. Faça a 1ª correção grátis.">
+<title>Treino de Discursiva SEFAZ-AL: correção em até 2 horas | Samuel Wolf</title>
+<meta name="description" content="Escreva à mão, envie a foto e receba em até 2 horas a correção no padrão Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito. Teste grátis.">
+<meta property="og:title" content="Treino de Discursiva SEFAZ-AL: correção em até 2 horas">
+<meta property="og:description" content="Correção no padrão Cebraspe em até 2 horas. Faça o teste grátis.">
 <meta property="og:image" content="https://auditordiscursivas.com.br/foto.jpg">
 <link rel="icon" href="../foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
 <style>
-  :root{--navy:#2A3544;--navy2:#36445a;--laranja:#F04E23;--creme:#F6F2EC;--linha:#E4DDD2;--suave:#5B6676;--verde:#1f8a4c;--erro:#b42318}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--creme);color:var(--navy);font-family:Lato,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--laranja)}
-  .wrap{max-width:560px;margin:0 auto;padding:0 18px}
   /* topo */
-  .topo{background:var(--navy);color:#fff;padding:22px 0 34px}
-  .marca{font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--laranja);text-decoration:none}
-  .selo{display:inline-block;margin-top:18px;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(240,78,35,.15);color:#ffb59f;border:1px solid rgba(240,78,35,.5);border-radius:999px;padding:5px 12px}
-  h1{font-family:Poppins,sans-serif;font-weight:800;font-size:30px;line-height:1.15;margin-top:12px}
-  h1 em{font-style:normal;color:var(--laranja)}
-  .lead{font-size:17px;color:#d7dde6;margin-top:12px}
-  .pontos{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:15px}
-  .pontos li{display:flex;gap:10px;align-items:flex-start}
-  .pontos li::before{content:"✓";color:var(--laranja);font-weight:900}
-  .botoes{display:grid;gap:10px;margin-top:22px}
-  .btn{display:block;text-align:center;text-decoration:none;border:0;cursor:pointer;font-family:Poppins,sans-serif;font-weight:800;font-size:16px;border-radius:14px;padding:16px 18px;width:100%}
-  .btn.pri{background:var(--laranja);color:#fff;box-shadow:0 6px 18px rgba(240,78,35,.28)}
-  .btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
-  .btn.claro{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-  .btn small{display:block;font-family:Lato,sans-serif;font-weight:400;font-size:13px;opacity:.9;margin-top:2px}
-  .btn[disabled]{opacity:.6;cursor:wait}
-  /* seções */
-  section{padding:34px 0 6px}
-  h2{font-family:Poppins,sans-serif;font-weight:800;font-size:22px;line-height:1.2;margin-bottom:6px}
-  .kicker{font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--laranja);text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:6px}
-  .kicker::before{content:"";width:18px;height:3px;background:var(--laranja);border-radius:2px}
-  .explica{color:var(--suave);font-size:15px;margin-bottom:14px}
-  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px}
-  .passos{counter-reset:p;display:grid;gap:10px}
-  .passo{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
-  .passo::before{counter-increment:p;content:counter(p);flex:0 0 32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;font-weight:800;display:grid;place-items:center}
-  .passo b{font-family:Poppins,sans-serif;font-weight:700;display:block}
-  .passo span{font-size:14px;color:var(--suave)}
-  .lista{list-style:none;display:grid;gap:8px}
-  .lista li{display:flex;gap:10px;font-size:15px}
-  .lista li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--laranja)}
-  .preco{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
-  .preco .de{text-decoration:line-through;color:var(--suave);font-size:16px}
-  .preco .por{font-family:Poppins,sans-serif;font-weight:800;font-size:40px;color:var(--navy)}
-  .preco .obs{font-size:13px;color:var(--suave)}
-  .faixa{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
-  .faixa .lista li{color:#e6ebf2}
-  .faixa h3{font-family:Poppins,sans-serif;font-weight:800;font-size:18px;margin-bottom:10px}
-  .aviso{font-size:13px;color:var(--suave);margin-top:10px}
-  /* formulários */
-  form{display:grid;gap:14px}
-  label{font-weight:700;font-size:14px;display:grid;gap:6px}
-  label small{font-weight:400;color:var(--suave)}
-  input[type=text],input[type=email],select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--navy);width:100%}
-  input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,78,35,.15)}
-  .arquivo{border:2px dashed #cdbfae;border-radius:14px;padding:18px;text-align:center;background:#fffdf9;cursor:pointer;display:block}
-  .arquivo input{display:none}
-  .arquivo b{font-family:Poppins,sans-serif;display:block}
-  .arquivo span{font-size:13px;color:var(--suave)}
-  .miniaturas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-  .miniaturas img,.miniaturas .pdf{width:64px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--linha);background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
-  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
-  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--laranja)}
-  .msg{display:none;border-radius:12px;padding:14px 16px;font-size:15px}
-  .msg.ok{display:block;background:#e9f7ef;border:1px solid #b6e2c7;color:#14532d}
-  .msg.erro{display:block;background:#fdecea;border:1px solid #f5c2bd;color:var(--erro)}
-  .msg.info{display:block;background:#eef2f8;border:1px solid #cfd9e8;color:var(--navy)}
-  .oculto{display:none!important}
-  /* quem */
-  .quem{display:flex;gap:14px;align-items:center}
-  .quem img{width:76px;height:76px;border-radius:50%;border:3px solid var(--laranja);object-fit:cover}
-  .quem b{font-family:Poppins,sans-serif;font-size:17px;display:block}
-  .quem span{font-size:14px;color:var(--suave)}
-  details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin-bottom:8px}
-  summary{font-family:Poppins,sans-serif;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
-  summary::after{content:"+";color:var(--laranja);font-weight:800}
-  details[open] summary::after{content:"–"}
-  details p{font-size:15px;color:var(--suave);margin-top:8px}
-  footer{text-align:center;font-size:12px;color:var(--suave);padding:30px 0 40px}
-  .fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(42,53,68,.97);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5;transform:translateY(110%);transition:transform .25s}
-  .fixo.on{transform:none}
-  .fixo a{flex:1;padding:12px 8px;font-size:14px}
+  .topo{background:var(--navy);color:#fff;padding:48px 0 72px;overflow:hidden}
+  .topo .wrap{display:grid;gap:48px;align-items:center}
+  @media (min-width:900px){.topo .wrap{grid-template-columns:1.05fr .95fr}}
+  .concurso{color:#ffb59f;font-weight:700;font-size:15px;margin-bottom:14px}
+  .topo .lead{font-size:19px;color:#d7dde6;margin:18px 0 26px;max-width:46ch}
+  .topo .acoes .btn.contorno{color:#fff}
+  .fatos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#c9d2de}
+  .fatos b{color:#fff}
+  @media (max-width:640px){.topo .acoes .btn{width:100%}}
+  .palco{position:relative;padding:8px 18px 30px 8px;max-width:470px;justify-self:center;width:100%}
+
+  /* como funciona: linha do tempo */
+  .tempo{list-style:none;display:grid;gap:22px;counter-reset:p}
+  @media (min-width:860px){.tempo{grid-template-columns:repeat(4,1fr);gap:28px}}
+  .tempo li{counter-increment:p;position:relative;padding-top:56px}
+  .tempo li::before{content:counter(p);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--laranja);color:#fff;font:800 17px/40px Poppins,sans-serif;text-align:center}
+  @media (min-width:860px){.tempo li::after{content:"";position:absolute;top:19px;left:52px;right:-16px;height:2px;background:#D6CCBD}.tempo li:last-child::after{display:none}}
+  .tempo h3{margin-bottom:6px}
+  .tempo p{color:var(--suave);font-size:16px}
+
+  /* devolutiva: sumário de documento */
+  .devo{display:grid;gap:36px;align-items:start}
+  @media (min-width:900px){.devo{grid-template-columns:.9fr 1.1fr}}
+  .sumario{background:#fff;border:1px solid var(--linha);border-radius:6px;padding:26px 26px 20px;box-shadow:0 18px 40px -28px rgba(31,40,53,.5)}
+  .sumario .doc{font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:var(--suave);border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:6px}
+  .sumario ol{list-style:none;counter-reset:s}
+  .sumario li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px dashed var(--linha)}
+  .sumario li:last-child{border-bottom:0}
+  .sumario li::before{content:counter(s);font:800 15px/1.5 Poppins,sans-serif;color:var(--laranja)}
+  .sumario b{font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+  .sumario span{grid-column:2;color:var(--suave);font-size:15px}
+  .aviso{font-size:14px;color:var(--suave);margin-top:16px}
+
+  /* faixa do teste grátis */
+  .gratis{display:grid;gap:22px;align-items:center}
+  @media (min-width:860px){.gratis{grid-template-columns:1fr auto}}
+  .gratis p{color:#c9d2de;max-width:56ch}
+
+  /* pacote */
+  .pacote{display:grid;gap:28px;align-items:start}
+  @media (min-width:900px){.pacote{grid-template-columns:1.1fr .9fr}}
+  .inclui{list-style:none;display:grid;gap:18px}
+  .inclui li{padding-left:18px;border-left:3px solid var(--laranja)}
+  .inclui b{font-family:Poppins,sans-serif;font-weight:700;display:block;font-size:17px}
+  .inclui span{color:var(--suave);font-size:16px}
+  .temas{margin-top:26px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px}
+  .temas summary{font-family:Poppins,sans-serif;font-weight:700;cursor:pointer}
+  .temas ol{margin:12px 0 0 22px;color:var(--suave);font-size:15px;display:grid;gap:4px}
+  .compra{position:sticky;top:20px;border:2px solid var(--navy)}
+  .preco{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .preco .por{font:800 46px/1 Poppins,sans-serif;color:var(--navy)}
+  .preco .de{text-decoration:line-through;color:var(--suave);font-size:18px}
+  .prazo{font-size:14px;color:var(--suave);margin:6px 0 18px}
+  .depois{font-size:14px;color:var(--suave);margin-top:14px}
+
+  /* quem + dúvidas */
+  .quem{display:grid;gap:22px;align-items:center}
+  @media (min-width:760px){.quem{grid-template-columns:150px 1fr}}
+  .quem img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--laranja)}
+  .quem .cargo{color:var(--suave);font-size:16px;margin-top:4px}
+  details.faq{border-bottom:1px solid var(--linha);padding:16px 0}
+  details.faq summary{font-family:Poppins,sans-serif;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--laranja);font-weight:800;font-size:22px;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{color:var(--suave);margin-top:8px}
+
+  /* já é aluno */
+  .aluno{display:grid;gap:20px;align-items:start}
+  @media (min-width:860px){.aluno{grid-template-columns:1fr 1fr 1fr}}
+  .aluno .painel h3{margin-bottom:8px}
+  .aluno .painel p{font-size:15px;color:var(--suave);margin-bottom:14px}
 </style>
 </head>
 <body>
 
-<header class="topo">
+<header class="barra">
   <div class="wrap">
-    <a class="marca" href="../">AUDITOR DISCURSIVAS</a><br>
-    <span class="selo">SEFAZ-AL 2026 · AUDITOR FISCAL · CEBRASPE</span>
-    <h1>Treine a discursiva da SEFAZ-AL com <em>correção em até 2 horas</em></h1>
-    <p class="lead">Você escreve à mão, manda a foto e recebe no e-mail a correção no formato do Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito do jeito certo.</p>
-    <ul class="pontos">
-      <li>Prova discursiva em 10/01/2027: 4 questões de até 30 linhas</li>
-      <li>Correção por IA com supervisão do Samuel</li>
-      <li>A 1ª correção é grátis, sem cadastro e sem cartão</li>
-    </ul>
-    <div class="botoes">
-      <a class="btn pri" href="#gratis">Fazer a correção grátis<small>Baixe o tema, escreva e envie a foto aqui</small></a>
-      <a class="btn sec" href="#pacote">Conhecer o pacote completo</a>
-    </div>
+    <a class="logo" href="../">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos">
+      <a class="so-largo" href="#como">Como funciona</a>
+      <a class="so-largo" href="#pacote">Pacote</a>
+      <a href="#ja-aluno">Área do aluno</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section id="como">
-    <div class="kicker">Como funciona</div>
-    <h2>Quatro passos, tudo por esta página</h2>
-    <div class="passos">
-      <div class="passo"><div><b>Baixe o tema</b><span>Questão inédita no padrão Cebraspe, com a folha de 30 linhas.</span></div></div>
-      <div class="passo"><div><b>Escreva à mão, em até 60 minutos</b><span>Como na prova: planejamento, texto e revisão no tempo de uma questão.</span></div></div>
-      <div class="passo"><div><b>Envie a foto aqui na página</b><span>Fotografe a folha inteira, de cima e com boa luz. Não precisa de login.</span></div></div>
-      <div class="passo"><div><b>Receba a devolutiva no e-mail</b><span>Em PDF, em até 2 horas, com o seu nome e no formato do Cebraspe.</span></div></div>
-    </div>
-  </section>
-
-  <section id="devolutiva">
-    <div class="kicker">O que você recebe</div>
-    <h2>Uma devolutiva completa, não só uma nota</h2>
-    <div class="card">
-      <ul class="lista">
-        <li>A questão, como no caderno de prova</li>
-        <li>Padrão de resposta definitivo, com os quesitos e os conceitos</li>
-        <li>Espelho de avaliação com a sua nota estimada por quesito e o desconto por erros de língua</li>
-        <li>O seu texto transcrito da foto, com as marcações</li>
-        <li>Orientações: trechos que perderam ponto, o que faltou do padrão, um parágrafo seu reescrito e o checklist de erros</li>
-        <li>Aula do tema: o assunto explicado e como montar a resposta de 30 linhas</li>
-        <li>Proposta de solução: a resposta-modelo em 30 linhas</li>
-      </ul>
-      <p class="aviso">A nota é sempre uma estimativa pelo critério do Cebraspe: não é a nota da banca nem garante resultado na prova.</p>
-    </div>
-  </section>
-
-  <section id="gratis">
-    <div class="kicker">Correção grátis</div>
-    <h2>Teste antes de comprar</h2>
-    <p class="explica">Um tema inédito de finanças públicas (créditos adicionais), 1 questão de 30 linhas e 10 pontos. Cada e-mail tem direito a uma correção grátis.</p>
-    <div class="botoes">
-      <a class="btn claro" href="https://drive.google.com/file/d/1ILC3ED1LQVDLWasNWdA6iTcqYxq9ViNW/view" target="_blank" rel="noopener">1 · Baixar o tema e a folha (PDF)</a>
-      <a class="btn pri" href="#enviar" data-tema="Amostra grátis · Créditos adicionais">2 · Já escrevi: enviar a foto</a>
-    </div>
-  </section>
-
-  <section id="pacote">
-    <div class="kicker">Pacote completo</div>
-    <h2>Treino até a prova: 10 temas, 10 correções e 10 reescritas</h2>
-    <div class="faixa">
-      <h3>O que vem no pacote</h3>
-      <ul class="lista">
-        <li><span><b>Aula de método:</b> como o Cebraspe corrige, o roteiro de planejamento, o parágrafo que pontua e a divisão das 30 linhas</span></li>
-        <li><span><b>10 temas inéditos:</b> 4 de finanças públicas, 2 de reforma tributária, 2 de auditoria fiscal e 2 de ciência de dados</span></li>
-        <li><span><b>10 correções + 10 reescritas:</b> uma de cada por tema, com devolutiva em até 2 horas e checklist dos erros que se repetem</span></li>
-        <li><span><b>Bônus:</b> R$ 50 de desconto no recurso da discursiva da SEFAZ-AL</span></li>
-      </ul>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <div id="precoBox">
-        <div class="preco"><span class="de" id="precoDe">R$ 97</span><span class="por" id="precoPor">R$ 67</span></div>
-        <div class="preco obs" id="precoObs">Pré-venda até 13/12/2026 · Pix ou cartão pelo Mercado Pago</div>
+<section class="topo">
+  <div class="wrap">
+    <div>
+      <p class="concurso">SEFAZ-AL 2026, Auditor Fiscal, banca Cebraspe</p>
+      <h1>Treine a discursiva com correção em até 2 horas</h1>
+      <p class="lead">Você escreve à mão, manda a foto e recebe no e-mail a correção no formato do Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito.</p>
+      <div class="acoes">
+        <a class="btn pri" href="#pacote">Comprar o pacote<small>10 temas, 10 correções e 10 reescritas</small></a>
+        <a class="btn contorno" href="gratis/">Fazer o teste grátis<small>1 tema, sem cadastro</small></a>
       </div>
-      <form id="fComprar" novalidate style="margin-top:12px">
-        <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-        <label>Seu e-mail <small>(o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
-        <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
-        <button class="btn pri" type="submit" id="btnPagar">Comprar o pacote<small>Pix ou cartão · pagamento seguro pelo Mercado Pago</small></button>
-        <div class="msg" id="mComprar" role="status"></div>
-      </form>
-      <p class="aviso">Pagou, entrou: o Mercado Pago traz você de volta para a <b>sua área do aluno</b>, com o material liberado na hora e o envio das redações. Sem senha: o link da sua área também vai para o seu e-mail.</p>
+      <p class="fatos"><span><b>Prova:</b> 10/01/2027</span><span><b>Formato:</b> 4 questões de até 30 linhas</span><span><b>Correção:</b> IA com supervisão do Samuel</span></p>
     </div>
-    <div class="card" id="jaAluno" style="margin-top:12px">
-      <b style="font-family:Poppins,sans-serif">Já é aluno?</b>
-      <div class="botoes" id="entrarBox" style="margin-top:10px"></div>
-      <details style="margin:10px 0 0;border:0;padding:0"><summary style="font-size:14px">Perdi o link da minha área</summary>
-        <form id="fLink" novalidate style="margin-top:10px">
-          <label>E-mail usado na compra<input type="email" name="email" autocomplete="email" required></label>
-          <button class="btn claro" type="submit">Reenviar o link para o meu e-mail</button>
-          <div class="msg" id="mLink" role="status"></div>
-        </form>
-      </details>
-      <details style="margin:10px 0 0;border:0;padding:0"><summary style="font-size:14px">Paguei pelo direct ou por um link do Mercado Pago</summary>
-        <p class="explica" style="margin-top:8px">Informe os dados do pagamento: conferimos no Mercado Pago e abrimos a sua área.</p>
-        <form id="fLiberar" novalidate>
+
+    <div class="palco" aria-hidden="true">
+      <div class="folha">
+        <div class="cab">Questão 1: créditos adicionais</div>
+        <ol>
+          <li><i class="tr" style="width:92%"></i></li>
+          <li><i class="tr" style="width:86%"></i></li>
+          <li><span class="marca" style="width:44%;display:block"><i class="tr" style="width:100%"></i></span></li>
+          <li><i class="tr" style="width:95%"></i></li>
+          <li><i class="tr" style="width:58%"></i></li>
+          <li><i class="tr" style="width:90%"></i></li>
+          <li class="sub"><i class="tr" style="width:88%"></i></li>
+          <li><i class="tr" style="width:93%"></i></li>
+          <li><i class="tr" style="width:72%"></i></li>
+          <li><i class="tr" style="width:89%"></i></li>
+          <li><i class="tr" style="width:40%"></i></li>
+        </ol>
+        <p class="nota-mao" style="right:-6px;top:72px">concordância: −0,25</p>
+        <p class="nota-mao" style="left:56px;bottom:68px">faltou classificar pelo art. 41 da Lei 4.320</p>
+        <div class="nota-quesito">Quesito 2.1<b>1,50 de 2,50</b>nota estimada</div>
+      </div>
+      <p class="legenda-folha">Exemplo das marcações da devolutiva</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="secao" id="como">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="intro">O mesmo ritmo da prova: um tema por vez, escrito à mão, no tempo de uma questão.</p>
+      <ol class="tempo">
+        <li><h3>Baixe o tema</h3><p>Questão inédita no padrão Cebraspe, com a folha de 30 linhas.</p></li>
+        <li><h3>Escreva em até 60 minutos</h3><p>Planejamento, texto e revisão, à mão, como no dia da prova.</p></li>
+        <li><h3>Envie a foto</h3><p>Pelo celular, aqui no site. A folha inteira, de cima e com boa luz.</p></li>
+        <li><h3>Receba a devolutiva</h3><p>Em PDF, no seu e-mail, em até 2 horas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao papel" id="devolutiva">
+    <div class="wrap devo">
+      <div>
+        <h2>Uma devolutiva completa, não só uma nota</h2>
+        <p class="intro">Cada correção vem num PDF com o seu nome, organizado na ordem em que você deve ler: primeiro onde perdeu ponto, depois como resolver.</p>
+        <p class="aviso">A nota é uma estimativa pelo critério do Cebraspe. Não é a nota da banca e não garante resultado na prova.</p>
+      </div>
+      <div class="sumario">
+        <p class="doc">O que tem no PDF da devolutiva</p>
+        <ol>
+          <li><b>A questão</b><span>Como no caderno de prova.</span></li>
+          <li><b>Padrão de resposta</b><span>Os quesitos e os conceitos que a banca espera.</span></li>
+          <li><b>Espelho com a sua nota</b><span>Nota estimada por quesito e desconto por erros de língua.</span></li>
+          <li><b>O seu texto transcrito</b><span>A sua letra, digitada, com as marcações.</span></li>
+          <li><b>Orientações</b><span>Trechos que perderam ponto, o que faltou e um parágrafo seu reescrito.</span></li>
+          <li><b>Aula do tema</b><span>O assunto explicado e como montar a resposta de 30 linhas.</span></li>
+          <li><b>Proposta de solução</b><span>A resposta-modelo completa.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao escura" id="gratis">
+    <div class="wrap gratis">
+      <div>
+        <h2>Teste antes de comprar</h2>
+        <p>Um tema de finanças públicas (créditos adicionais), 1 questão de 30 linhas e 10 pontos. Você recebe a devolutiva completa, igual à do pacote. Uma correção grátis por e-mail.</p>
+      </div>
+      <a class="btn pri" href="gratis/">Fazer o teste grátis</a>
+    </div>
+  </section>
+
+  <section class="secao" id="pacote">
+    <div class="wrap pacote">
+      <div>
+        <h2>O pacote: treino até a prova</h2>
+        <p class="intro">Tudo o que você precisa para chegar em 10/01 com 10 respostas corrigidas e reescritas.</p>
+        <ul class="inclui">
+          <li><b>Aula de método</b><span>Como o Cebraspe corrige, o roteiro de planejamento, o parágrafo que pontua e a divisão das 30 linhas.</span></li>
+          <li><b>10 temas inéditos</b><span>4 de finanças públicas, 2 de reforma tributária, 2 de auditoria fiscal e 2 de ciência de dados.</span></li>
+          <li><b>10 correções e 10 reescritas</b><span>Uma de cada por tema, com devolutiva em até 2 horas e o checklist dos erros que se repetem.</span></li>
+          <li><b>Bônus no recurso</b><span>R$ 50 de desconto no recurso da discursiva da SEFAZ-AL, feito pelo Samuel.</span></li>
+        </ul>
+        <details class="temas">
+          <summary>Ver os 10 temas</summary>
+          <ol>
+            <li>Sustentabilidade fiscal, metas e contingenciamento</li>
+            <li>Tributação, equidade e neutralidade no IBS e na CBS</li>
+            <li>Política fiscal e política monetária, juros e dívida</li>
+            <li>Funções do governo, falhas de mercado e federalismo fiscal</li>
+            <li>Imposto Seletivo e extrafiscalidade</li>
+            <li>Fim dos benefícios de ICMS, Fundo de Compensação e FNDR</li>
+            <li>Levantamento quantitativo de estoques e omissão de receitas</li>
+            <li>Créditos indevidos: nota inidônea, alíquota interestadual e frete</li>
+            <li>Clusterização e regras de associação na seleção de contribuintes</li>
+            <li>Big Data, data lake e dados abertos frente ao sigilo fiscal</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="painel compra">
+        <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 97</span></div>
+        <p class="prazo" id="precoObs">Preço de pré-venda até 13/12/2026. Pix ou cartão, pelo Mercado Pago.</p>
+        <form id="fComprar" novalidate>
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-          <label>Seu e-mail <small>(as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
-          <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
+          <label>Seu e-mail <small>(o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
           <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
-          <button class="btn claro" type="submit">Conferir e abrir minha área</button>
-          <div class="msg" id="mLiberar" role="status"></div>
+          <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
+          <div class="msg" id="mComprar" role="status"></div>
         </form>
-      </details>
-    </div>
-  </section>
-
-
-  <section id="enviar">
-    <div class="kicker">Enviar a correção grátis</div>
-    <h2>Envie a foto da sua resposta</h2>
-    <p class="explica">Escreva à mão, na folha de 30 linhas. A correção lê a sua letra e não aceita texto digitado. Aluno do pacote? Envie os 10 temas pela <a href="#jaAluno">sua área do aluno</a>.</p>
-    <form id="fEnviar" class="card" novalidate>
-      <input type="hidden" name="tema" id="selTema" value="Amostra grátis · Créditos adicionais">
-      <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-      <label>Seu e-mail <small>(a devolutiva chega nele; use sempre o mesmo)</small><input type="email" name="email" autocomplete="email" required></label>
-      <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
-      <label class="arquivo" id="caixaArq">
-        <input type="file" id="arq" accept="image/*,application/pdf" multiple>
-        <b>📷 Tirar foto ou escolher arquivo</b>
-        <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
-        <div class="miniaturas" id="mini"></div>
-      </label>
-      <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva por e-mail.</span></label>
-      <button class="btn pri" type="submit" id="btnEnviar">Enviar para a correção grátis</button>
-      <div class="msg" id="mEnviar" role="status"></div>
-    </form>
-  </section>
-
-  <section id="quem">
-    <div class="kicker">Quem está por trás</div>
-    <div class="card">
-      <div class="quem">
-        <img src="../foto.jpg" alt="Samuel Wolf">
-        <div><b>Samuel Wolf</b><span>Engenheiro pelo ITA · Auditor de Controle Externo do TCE-RJ · Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</span></div>
+        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Não precisa criar senha: o link da área também chega no seu e-mail.</p>
       </div>
-      <p class="explica" style="margin:12px 0 0">A correção é feita por IA com a supervisão do Samuel, treinada com centenas de provas, espelhos e recursos de discursivas de diversas bancas. O Samuel calibra o corretor e revisa amostras das devolutivas toda semana.</p>
     </div>
   </section>
 
-  <section id="duvidas">
-    <div class="kicker">Dúvidas frequentes</div>
-    <details><summary>A nota da devolutiva é a nota que vou tirar?</summary><p>Não. É uma nota estimada pelo critério do Cebraspe (conteúdo por quesito menos o desconto por erros de língua). Serve para você saber onde está perdendo ponto e o que mudar.</p></details>
-    <details><summary>Em quanto tempo chega a correção?</summary><p>Em até 2 horas depois do envio, no e-mail que você informar. Confira também o spam e a aba Promoções.</p></details>
-    <details><summary>Posso digitar a resposta?</summary><p>Não. Na prova você escreve à mão, então o treino também é à mão: a correção transcreve a sua letra e avalia o texto como a banca faria. Se algum trecho ficar ilegível, a gente pede uma nova foto.</p></details>
-    <details><summary>Como funciona a reescrita?</summary><p>Depois de receber a devolutiva de um tema, você reescreve a resposta e envia de novo, escolhendo “Reescrita”. A nova devolutiva compara com a primeira versão e mostra o que melhorou.</p></details>
-    <details><summary>Como pago e quando recebo o material?</summary><p>Pix ou cartão pelo Mercado Pago. Assim que o pagamento é aprovado, você volta para a sua área do aluno com o material (aula de método + 10 temas) liberado na hora; uma cópia vai para o seu e-mail.</p></details>
-    <details><summary>Preciso criar login e senha?</summary><p>Não. A sua área do aluno abre por um link pessoal, que fica salvo no seu celular e também vai para o seu e-mail. Perdeu? Peça um novo link nesta página, em “Já é aluno?”. Não repasse o link: ele dá acesso às suas correções.</p></details>
-    <details><summary>E se a minha nota da prova vier baixa?</summary><p>Quem compra o pacote tem R$ 50 de desconto no recurso da discursiva da SEFAZ-AL, feito pelo Samuel.</p></details>
-    <details><summary>Ficou alguma dúvida?</summary><p>Chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p></details>
+  <section class="secao papel" id="quem">
+    <div class="wrap estreito">
+      <div class="quem">
+        <img src="../foto.jpg" alt="Samuel Wolf" width="150" height="150">
+        <div>
+          <h2 style="margin-bottom:4px">Samuel Wolf</h2>
+          <p class="cargo">Engenheiro pelo ITA, Auditor de Controle Externo do TCE-RJ, nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus.</p>
+        </div>
+      </div>
+      <p class="intro" style="margin:22px 0 0">A correção é feita por IA com a supervisão do Samuel, treinada com centenas de provas, espelhos e recursos de discursivas de diversas bancas. O Samuel calibra o corretor e revisa amostras das devolutivas toda semana.</p>
+    </div>
   </section>
 
-  <footer>Os enunciados são inéditos e de autoria do curso; órgãos e valores dos casos são fictícios. © 2026 Auditor Discursivas · <a href="../">auditordiscursivas.com.br</a></footer>
+  <section class="secao" id="duvidas">
+    <div class="wrap estreito">
+      <h2>Dúvidas frequentes</h2>
+      <details class="faq"><summary>A nota da devolutiva é a nota que vou tirar?</summary><p>Não. É uma nota estimada pelo critério do Cebraspe (conteúdo por quesito menos o desconto por erros de língua). Serve para você ver onde perde ponto e o que mudar.</p></details>
+      <details class="faq"><summary>Em quanto tempo chega a correção?</summary><p>Em até 2 horas depois do envio, no e-mail que você informar. Confira também o spam e a aba Promoções.</p></details>
+      <details class="faq"><summary>Posso digitar a resposta?</summary><p>Não. Na prova você escreve à mão, então o treino também é à mão: a correção transcreve a sua letra e avalia o texto como a banca faria. Se algum trecho ficar ilegível, pedimos uma nova foto.</p></details>
+      <details class="faq"><summary>Como funciona a reescrita?</summary><p>Depois da devolutiva de um tema, você reescreve a resposta e envia de novo pela sua área, marcando “Reescrita”. A nova devolutiva compara com a primeira versão.</p></details>
+      <details class="faq"><summary>Preciso criar login e senha?</summary><p>Não. A sua área do aluno abre por um link pessoal, que fica salvo no seu celular e também chega no seu e-mail. Se perder, peça um novo link em “Área do aluno”. Não repasse o link: ele dá acesso às suas correções.</p></details>
+      <details class="faq"><summary>E se a minha nota da prova vier baixa?</summary><p>Quem compra o pacote tem R$ 50 de desconto no recurso da discursiva da SEFAZ-AL, feito pelo Samuel.</p></details>
+      <details class="faq"><summary>Ficou alguma dúvida?</summary><p>Chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="secao papel" id="ja-aluno">
+    <div class="wrap">
+      <h2>Área do aluno</h2>
+      <p class="intro">Para quem já comprou o pacote.</p>
+      <div class="aluno">
+        <div class="painel">
+          <h3>Entrar na minha área</h3>
+          <p id="entrarTxt">Abra o link que chegou no seu e-mail, com o assunto “Pacote de correções SEFAZ-AL: acesso liberado”.</p>
+          <div id="entrarBox"></div>
+        </div>
+        <div class="painel">
+          <h3>Perdi o link</h3>
+          <form id="fLink" novalidate>
+            <label>E-mail usado na compra<input type="email" name="email" autocomplete="email" required></label>
+            <button class="btn claro cheio" type="submit">Reenviar o link</button>
+            <div class="msg" id="mLink" role="status"></div>
+          </form>
+        </div>
+        <div class="painel">
+          <h3>Paguei pelo direct</h3>
+          <p>Ou por um link do Mercado Pago que recebeu de nós.</p>
+          <form id="fLiberar" novalidate>
+            <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+            <label>Seu e-mail<input type="email" name="email" autocomplete="email" required></label>
+            <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
+            <button class="btn claro cheio" type="submit">Conferir e abrir minha área</button>
+            <div class="msg" id="mLiberar" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer class="rodape">Os enunciados são inéditos e de autoria do curso; órgãos e valores dos casos são fictícios.<br>© 2026 Auditor Discursivas, <a href="../">auditordiscursivas.com.br</a></footer>
+
 <div class="fixo" id="fixo">
-  <a class="btn pri" href="#gratis">Correção grátis</a>
-  <a class="btn sec" href="#pacote">Pacote · <span id="fixoPreco">R$ 67</span></a>
+  <a class="btn contorno" href="gratis/">Teste grátis</a>
+  <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
 </div>
 
 <script>
 const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xsZOz4js1RBaGB7RgXGVcaxikH8OueI_CfzS1oGKBK/exec";
 const AREA = "aluno/?t=";
+const $ = id => document.getElementById(id);
 
-// preço vigente (pré-venda até 13/12/2026, horário de Brasília)
-(function(){
-  const fimPre = new Date("2026-12-14T00:00:00-03:00");
-  if (new Date() >= fimPre) {
-    document.getElementById("precoDe").classList.add("oculto");
-    document.getElementById("precoPor").textContent = "R$ 97";
-    document.getElementById("precoObs").textContent = "Pix ou cartão pelo Mercado Pago";
-    document.getElementById("fixoPreco").textContent = "R$ 97";
-  }
-})();
+// preço vigente: pré-venda até 13/12/2026 (Brasília)
+if (new Date() >= new Date("2026-12-14T00:00:00-03:00")) {
+  $("precoDe").classList.add("oculto");
+  $("precoPor").textContent = "R$ 97";
+  $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago.";
+  $("fixoPreco").textContent = "R$ 97";
+}
 
-// barra fixa no celular depois do topo
-const fixo = document.getElementById("fixo");
-addEventListener("scroll", () => fixo.classList.toggle("on", scrollY > 500 && innerWidth < 760), { passive: true });
-
-function ajustaTema(){}
-function lerToken(){ try { return localStorage.getItem("sefazal_t") || ""; } catch (e) { return ""; } }
-function salvarToken(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} }
-
-// "Já é aluno?": se este aparelho já tem o link, mostra o botão de entrar
-(function(){
-  const t = lerToken(), box = document.getElementById("entrarBox");
-  if (t) box.innerHTML = '<a class="btn pri" href="' + AREA + encodeURIComponent(t) + '">Entrar na minha área do aluno</a>';
-  else box.innerHTML = '<p class="explica" style="margin:0">Abra o link da sua área que chegou no seu e-mail (assunto “acesso liberado”).</p>';
-})();
+// barra fixa no celular, depois do topo e fora da área de compra
+const fixo = $("fixo"), pacote = $("pacote");
+addEventListener("scroll", () => {
+  const r = pacote.getBoundingClientRect();
+  fixo.classList.toggle("on", scrollY > 560 && !(r.top < innerHeight && r.bottom > 0));
+}, { passive: true });
 
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
 async function chama(dados){
   const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
   return r.json();
 }
+function lerToken(){ try { return localStorage.getItem("sefazal_t") || ""; } catch (e) { return ""; } }
+function salvarToken(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} }
 
-// ---------- arquivos: reduz as fotos para envio rápido ----------
-let arquivos = [];
-const inArq = document.getElementById("arq"), mini = document.getElementById("mini");
-inArq.addEventListener("change", async () => {
-  arquivos = Array.from(inArq.files).slice(0, 4);
-  mini.innerHTML = "";
-  for (const f of arquivos) {
-    if (f.type === "application/pdf") { const d = document.createElement("div"); d.className = "pdf"; d.textContent = "PDF"; mini.appendChild(d); }
-    else { const i = document.createElement("img"); i.src = URL.createObjectURL(f); mini.appendChild(i); }
+// área do aluno: se este aparelho já tem o link salvo, mostra o botão
+(function(){
+  const t = lerToken();
+  if (t) {
+    $("entrarTxt").textContent = "Este aparelho já tem o seu link salvo.";
+    $("entrarBox").innerHTML = '<a class="btn pri cheio" href="' + AREA + encodeURIComponent(t) + '">Entrar na minha área</a>';
   }
-});
-function base64DeBlob(blob){ return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = erro; r.readAsDataURL(blob); }); }
-async function prepara(f){
-  if (f.type === "application/pdf") return { nome: f.name, tipo: f.type, base64: await base64DeBlob(f) };
-  try {
-    const bmp = await createImageBitmap(f);
-    const lado = 2200, esc = Math.min(1, lado / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * esc); c.height = Math.round(bmp.height * esc);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.86));
-    return { nome: f.name.replace(/\.\w+$/, "") + ".jpg", tipo: "image/jpeg", base64: await base64DeBlob(blob) };
-  } catch (e) {
-    return { nome: f.name, tipo: f.type || "image/jpeg", base64: await base64DeBlob(f) };
-  }
-}
+})();
 
-// ---------- enviar redação ----------
-document.getElementById("fEnviar").addEventListener("submit", async ev => {
+// comprar: Mercado Pago e volta direto para a área
+$("fComprar").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const f = ev.target, m = document.getElementById("mEnviar"), b = document.getElementById("btnEnviar");
-  const d = Object.fromEntries(new FormData(f));
-  if (!arquivos.length) return msg(m, "erro", "Anexe a foto da folha da sua redação.");
-  if (!f.autorizo.checked) return msg(m, "erro", "Marque a autorização para podermos corrigir a sua redação.");
-  b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
-  try {
-    const fotos = []; for (const a of arquivos) fotos.push(await prepara(a));
-    const r = await chama({ acao: "envio", nome: d.nome, email: d.email, instagram: d.instagram, pagador: "", tema: "Amostra grátis · Créditos adicionais", versao: "1ª versão", autorizo: true, fotos });
-    if (r.ok) { msg(m, "ok", "✅ " + r.msg + " Confira também o spam e a aba Promoções."); f.reset(); arquivos = []; mini.innerHTML = ""; ajustaTema(); }
-    else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
-  } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Enviar para a correção grátis";
-});
-
-// ---------- liberar material ----------
-document.getElementById("fLiberar").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const f = ev.target, m = document.getElementById("mLiberar"), b = f.querySelector("button");
-  const d = Object.fromEntries(new FormData(f));
-  if (!d.email || !d.pagador) return msg(m, "erro", "Preencha o e-mail e o nome de quem pagou.");
-  b.disabled = true; b.textContent = "Conferindo o pagamento…"; msg(m, "info", "Conferindo no Mercado Pago. Leva alguns segundos.");
-  try {
-    const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador, instagram: d.instagram });
-    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", "✅ " + r.msg); location.href = AREA + encodeURIComponent(r.t); }
-    else msg(m, "erro", r.erro || "Não consegui liberar agora. Tente de novo em 2 minutos.");
-  } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Conferir e abrir minha área";
-});
-
-// ---------- comprar: vai para o Mercado Pago e volta direto para a área ----------
-document.getElementById("fComprar").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const f = ev.target, m = document.getElementById("mComprar"), b = document.getElementById("btnPagar");
+  const f = ev.target, m = $("mComprar"), b = $("btnPagar");
   const d = Object.fromEntries(new FormData(f));
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o material e as devolutivas.");
-  b.disabled = true; b.firstChild.textContent = "Abrindo o pagamento…"; msg(m, "info", "Abrindo o Mercado Pago com segurança…");
+  b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
     const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram });
     if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
-    if (r.ok && r.jaAluno) msg(m, "ok", "✅ " + r.msg);
+    if (r.ok && r.jaAluno) msg(m, "ok", r.msg);
     else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
-  } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.firstChild.textContent = "Comprar o pacote";
+  } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
+  b.disabled = false; b.textContent = "Ir para o pagamento";
 });
 
-// ---------- reenviar o link da área ----------
-document.getElementById("fLink").addEventListener("submit", async ev => {
+// reenviar o link da área
+$("fLink").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const f = ev.target, m = document.getElementById("mLink"), b = f.querySelector("button");
+  const f = ev.target, m = $("mLink"), b = f.querySelector("button");
   const d = Object.fromEntries(new FormData(f));
   b.disabled = true;
-  try { const r = await chama({ acao: "link", email: d.email }); msg(m, r.ok ? "ok" : "erro", r.ok ? "✅ " + r.msg : (r.erro || "Não deu certo.")); }
-  catch (e) { msg(m, "erro", "Falha de conexão. Tente de novo."); }
+  try { const r = await chama({ acao: "link", email: d.email }); msg(m, r.ok ? "ok" : "erro", r.ok ? r.msg : (r.erro || "Não deu certo. Tente de novo.")); }
+  catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
   b.disabled = false;
+});
+
+// pagou pelo direct ou link: confere e abre a área
+$("fLiberar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = $("mLiberar"), b = f.querySelector("button");
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.email || !d.pagador) return msg(m, "erro", "Preencha o e-mail e o nome de quem pagou.");
+  b.disabled = true; b.textContent = "Conferindo no Mercado Pago…";
+  try {
+    const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador });
+    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = AREA + encodeURIComponent(r.t); return; }
+    msg(m, "erro", r.erro || "Não consegui conferir agora. Tente de novo em 2 minutos.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false; b.textContent = "Conferir e abrir minha área";
 });
 </script>
 </body>

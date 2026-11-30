@@ -10,137 +10,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=2">
 <style>
-  :root{--navy:#2A3544;--navy2:#36445a;--laranja:#F04E23;--creme:#F6F2EC;--linha:#E4DDD2;--suave:#5B6676;--verde:#1f8a4c;--erro:#b42318}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--creme);color:var(--navy);font-family:Lato,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--laranja)}
-  .wrap{max-width:560px;margin:0 auto;padding:0 18px}
-  /* topo */
-  .topo{background:var(--navy);color:#fff;padding:22px 0 34px}
-  .marca{font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--laranja);text-decoration:none}
-  .selo{display:inline-block;margin-top:18px;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(240,78,35,.15);color:#ffb59f;border:1px solid rgba(240,78,35,.5);border-radius:999px;padding:5px 12px}
-  h1{font-family:Poppins,sans-serif;font-weight:800;font-size:30px;line-height:1.15;margin-top:12px}
-  h1 em{font-style:normal;color:var(--laranja)}
-  .lead{font-size:17px;color:#d7dde6;margin-top:12px}
-  .pontos{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:15px}
-  .pontos li{display:flex;gap:10px;align-items:flex-start}
-  .pontos li::before{content:"✓";color:var(--laranja);font-weight:900}
-  .botoes{display:grid;gap:10px;margin-top:22px}
-  .btn{display:block;text-align:center;text-decoration:none;border:0;cursor:pointer;font-family:Poppins,sans-serif;font-weight:800;font-size:16px;border-radius:14px;padding:16px 18px;width:100%}
-  .btn.pri{background:var(--laranja);color:#fff;box-shadow:0 6px 18px rgba(240,78,35,.28)}
-  .btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
-  .btn.claro{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-  .btn small{display:block;font-family:Lato,sans-serif;font-weight:400;font-size:13px;opacity:.9;margin-top:2px}
-  .btn[disabled]{opacity:.6;cursor:wait}
-  /* seções */
-  section{padding:34px 0 6px}
-  h2{font-family:Poppins,sans-serif;font-weight:800;font-size:22px;line-height:1.2;margin-bottom:6px}
-  .kicker{font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--laranja);text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:6px}
-  .kicker::before{content:"";width:18px;height:3px;background:var(--laranja);border-radius:2px}
-  .explica{color:var(--suave);font-size:15px;margin-bottom:14px}
-  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px}
-  .passos{counter-reset:p;display:grid;gap:10px}
-  .passo{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
-  .passo::before{counter-increment:p;content:counter(p);flex:0 0 32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;font-weight:800;display:grid;place-items:center}
-  .passo b{font-family:Poppins,sans-serif;font-weight:700;display:block}
-  .passo span{font-size:14px;color:var(--suave)}
-  .lista{list-style:none;display:grid;gap:8px}
-  .lista li{display:flex;gap:10px;font-size:15px}
-  .lista li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--laranja)}
-  .preco{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
-  .preco .de{text-decoration:line-through;color:var(--suave);font-size:16px}
-  .preco .por{font-family:Poppins,sans-serif;font-weight:800;font-size:40px;color:var(--navy)}
-  .preco .obs{font-size:13px;color:var(--suave)}
-  .faixa{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
-  .faixa .lista li{color:#e6ebf2}
-  .faixa h3{font-family:Poppins,sans-serif;font-weight:800;font-size:18px;margin-bottom:10px}
-  .aviso{font-size:13px;color:var(--suave);margin-top:10px}
-  /* formulários */
-  form{display:grid;gap:14px}
-  label{font-weight:700;font-size:14px;display:grid;gap:6px}
-  label small{font-weight:400;color:var(--suave)}
-  input[type=text],input[type=email],select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--navy);width:100%}
-  input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,78,35,.15)}
-  .arquivo{border:2px dashed #cdbfae;border-radius:14px;padding:18px;text-align:center;background:#fffdf9;cursor:pointer;display:block}
-  .arquivo input{display:none}
-  .arquivo b{font-family:Poppins,sans-serif;display:block}
-  .arquivo span{font-size:13px;color:var(--suave)}
-  .miniaturas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-  .miniaturas img,.miniaturas .pdf{width:64px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--linha);background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
-  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
-  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--laranja)}
-  .msg{display:none;border-radius:12px;padding:14px 16px;font-size:15px}
-  .msg.ok{display:block;background:#e9f7ef;border:1px solid #b6e2c7;color:#14532d}
-  .msg.erro{display:block;background:#fdecea;border:1px solid #f5c2bd;color:var(--erro)}
-  .msg.info{display:block;background:#eef2f8;border:1px solid #cfd9e8;color:var(--navy)}
-  .oculto{display:none!important}
-  /* quem */
-  .quem{display:flex;gap:14px;align-items:center}
-  .quem img{width:76px;height:76px;border-radius:50%;border:3px solid var(--laranja);object-fit:cover}
-  .quem b{font-family:Poppins,sans-serif;font-size:17px;display:block}
-  .quem span{font-size:14px;color:var(--suave)}
-  details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin-bottom:8px}
-  summary{font-family:Poppins,sans-serif;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
-  summary::after{content:"+";color:var(--laranja);font-weight:800}
-  details[open] summary::after{content:"–"}
-  details p{font-size:15px;color:var(--suave);margin-top:8px}
-  footer{text-align:center;font-size:12px;color:var(--suave);padding:30px 0 40px}
-  .fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(42,53,68,.97);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5;transform:translateY(110%);transition:transform .25s}
-  .fixo.on{transform:none}
-  .fixo a{flex:1;padding:12px 8px;font-size:14px}
+  .topo{background:var(--navy);color:#fff;padding:40px 0 46px}
+  .topo .lead{font-size:18px;color:#d7dde6;margin-top:12px;max-width:52ch}
+  .bloco{padding:34px 0;border-bottom:1px solid var(--linha)}
+  .bloco:last-of-type{border-bottom:0}
+  .bloco h2{font-size:24px}
+  .explica{color:var(--suave);margin-bottom:16px}
   .env{list-style:none;display:grid;gap:8px}
-  .env li{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:14px}
-  .env li b{font-family:Poppins,sans-serif;font-weight:700;display:block;font-size:14px}
-  .giro{width:38px;height:38px;border-radius:50%;border:4px solid var(--linha);border-top-color:var(--laranja);animation:g 1s linear infinite;margin:6px auto 12px}
+  .env li{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--suave)}
+  .env li b{font-family:Poppins,sans-serif;font-weight:700;display:block;font-size:15px;color:var(--tinta)}
+  .env li.vazio{border-left-color:var(--linha)}
+  .giro{width:40px;height:40px;border-radius:50%;border:4px solid var(--linha);border-top-color:var(--laranja);animation:g 1s linear infinite;margin:6px auto 14px}
   @keyframes g{to{transform:rotate(360deg)}}
   .centro{text-align:center}
+  .guarde{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:20px;font-size:15px;color:var(--suave)}
+  .guarde b{color:var(--tinta);font-family:Poppins,sans-serif}
 </style>
 </head>
 <body>
-<header class="topo" style="padding-bottom:26px">
+<header class="barra">
   <div class="wrap">
-    <a class="marca" href="../">AUDITOR DISCURSIVAS</a><br>
-    <span class="selo">TREINO DE DISCURSIVA · SEFAZ-AL</span>
-    <h1 id="titulo">Sua área do aluno</h1>
-    <p class="lead" id="sub">Carregando…</p>
+    <a class="logo" href="../">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos"><a href="../">Treino SEFAZ-AL</a></nav>
   </div>
 </header>
+<section class="topo">
+  <div class="wrap estreito">
+    <h1 id="titulo" style="font-size:clamp(28px,4.4vw,40px)">Sua área do aluno</h1>
+    <p class="lead" id="sub">Carregando…</p>
+  </div>
+</section>
 
-<main class="wrap">
+<main class="wrap estreito">
 
-  <section id="espera" class="oculto">
-    <div class="card centro">
+  <section id="espera" class="oculto bloco">
+    <div class="painel centro">
       <div class="giro"></div>
       <h2 id="esperaTit">Confirmando o seu pagamento…</h2>
       <p class="explica" id="esperaTxt">Leva alguns segundos. Não precisa fazer nada: a sua área abre sozinha.</p>
-      <div class="botoes"><a class="btn claro" href="../#pacote">Voltar para a página do treino</a></div>
+      <a class="btn claro" href="../#pacote">Voltar para a página do treino</a>
     </div>
   </section>
 
-  <section id="erro" class="oculto">
-    <div class="card">
+  <section id="erro" class="oculto bloco">
+    <div class="painel">
       <h2>Não encontrei o seu acesso</h2>
       <p class="explica" id="erroTxt">Abra o link da sua área que chegou no seu e-mail, ou peça um novo na página do treino.</p>
-      <div class="botoes"><a class="btn pri" href="../#jaAluno">Pedir o link de novo</a></div>
+      <a class="btn pri" href="../#ja-aluno">Pedir o link de novo</a>
     </div>
   </section>
 
   <div id="area" class="oculto">
-    <section>
-      <div class="kicker">Passo 1</div>
-      <h2>Baixe o material do pacote</h2>
+    <section class="bloco">
+      <h2>1. Baixe o material</h2>
       <p class="explica">Aula de método (como o Cebraspe corrige e como montar a resposta) + enunciados dos 10 temas, com a folha de 30 linhas. Uma cópia também foi para o seu e-mail.</p>
-      <button class="btn pri" id="btnPdf" type="button">📥 Baixar o material (PDF)</button>
+      <button class="btn pri" id="btnPdf" type="button">Baixar o material (PDF)</button>
       <div class="msg" id="mPdf" role="status"></div>
     </section>
 
-    <section id="enviar">
-      <div class="kicker">Passo 2</div>
-      <h2>Escreva à mão e envie cada tema</h2>
+    <section class="bloco" id="enviar">
+      <h2>2. Escreva à mão e envie cada tema</h2>
       <p class="explica">Em até 60 minutos, na folha de 30 linhas. A devolutiva chega em <b id="emailAluno"></b> em até 2 horas. Você tem 1 correção e 1 reescrita por tema.</p>
-      <form id="fEnviar" class="card" novalidate>
+      <form id="fEnviar" class="painel" novalidate>
         <label>Tema
           <select name="tema" required>
             <option value="">Escolha o tema…</option>
@@ -164,31 +97,25 @@
         </label>
         <label class="arquivo">
           <input type="file" id="arq" accept="image/*,application/pdf" multiple>
-          <b>📷 Tirar foto ou escolher arquivo</b>
+          <b>Tirar foto ou escolher arquivo</b>
           <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
           <div class="miniaturas" id="mini"></div>
         </label>
         <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva por e-mail.</span></label>
-        <button class="btn pri" type="submit" id="btnEnviar">Enviar para correção</button>
+        <button class="btn pri cheio" type="submit" id="btnEnviar">Enviar para correção</button>
         <div class="msg" id="mEnviar" role="status"></div>
       </form>
     </section>
 
-    <section>
-      <div class="kicker">Seus envios</div>
-      <h2>O que você já mandou</h2>
+    <section class="bloco">
+      <h2>Seus envios</h2>
       <ul class="env" id="envios"></ul>
     </section>
 
-    <section>
-      <div class="card">
-        <b style="font-family:Poppins,sans-serif">Guarde este link</b>
-        <p class="explica" style="margin:6px 0 0">Esta página é a sua área e não tem senha: o link fica salvo neste aparelho e também está no seu e-mail. Não repasse o link, porque ele dá acesso às suas correções. Bônus do pacote: R$ 50 de desconto no recurso da discursiva da SEFAZ-AL. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p>
-      </div>
-    </section>
+    <section class="bloco"><div class="guarde"><b>Guarde este link.</b> Esta página é a sua área e não tem senha: o link fica salvo neste aparelho e também está no seu e-mail. Não repasse o link, porque ele dá acesso às suas correções. Bônus do pacote: R$ 50 de desconto no recurso da discursiva da SEFAZ-AL. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div></section>
   </div>
 
-  <footer>© 2026 Auditor Discursivas · <a href="../">Treino de Discursiva SEFAZ-AL</a></footer>
+  <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas · <a href="../">Treino de Discursiva SEFAZ-AL</a></footer>
 </main>
 
 <script>
@@ -228,11 +155,11 @@ async function carregar(){
     mostra("espera");
     return setTimeout(carregar, tentativas < 30 ? 4000 : 15000);
   }
-  $("titulo").textContent = "Olá, " + (r.nome || "aluno") + "! Seu acesso está liberado ✅";
+  $("titulo").textContent = "Olá, " + (r.nome || "aluno") + ". Seu acesso está liberado.";
   $("sub").textContent = "Baixe o material, escreva cada tema à mão e envie a foto aqui. As devolutivas chegam no seu e-mail.";
   $("emailAluno").textContent = r.email || "seu e-mail";
   const ul = $("envios"); ul.innerHTML = "";
-  if (!r.envios || !r.envios.length) ul.innerHTML = '<li>Nenhum envio ainda. Comece pelo tema 1!</li>';
+  if (!r.envios || !r.envios.length) ul.innerHTML = '<li class="vazio">Nenhum envio ainda. Comece pelo tema 1.</li>';
   else r.envios.slice().reverse().forEach(e => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = e.tema; li.appendChild(b); li.appendChild(document.createTextNode(e.versao + " · enviado em " + e.quando)); ul.appendChild(li); });
   mostra("area");
 }
@@ -251,7 +178,7 @@ $("btnPdf").addEventListener("click", async () => {
       m.className = "msg ok"; m.innerHTML = '✅ Download iniciado. Se não começou, <a href="' + url + '" download="' + (r.arquivo || "Pacote SEFAZ-AL.pdf") + '">toque aqui</a>.';
     } else msg(m, "erro", r.erro || "Não consegui gerar o PDF. Use a cópia que foi para o seu e-mail.");
   } catch (e) { msg(m, "erro", "Falha de conexão. Tente de novo."); }
-  b.disabled = false; b.textContent = "📥 Baixar o material (PDF)";
+  b.disabled = false; b.textContent = "Baixar o material (PDF)";
 });
 
 // ---------- fotos ----------
