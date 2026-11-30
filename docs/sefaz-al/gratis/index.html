@@ -43,57 +43,42 @@
 <section class="topo">
   <div class="wrap estreito">
     <h1>Teste grátis: 1 tema, correção completa</h1>
-    <p class="lead">Escreva uma questão no padrão Cebraspe e receba no e-mail a mesma devolutiva do pacote, em até 2 horas. Sem cadastro e sem cartão. Uma correção grátis por e-mail.</p>
+    <p class="lead">Escreva uma questão no padrão Cebraspe e receba no e-mail a mesma devolutiva do pacote, em até 2 horas. Sem cartão e sem senha: você cria a sua área com nome e e-mail. Uma correção grátis por e-mail.</p>
   </div>
 </section>
 
 <main class="wrap estreito">
 
-  <div class="passo">
+  <div class="passo" id="cadastro">
     <span class="n">1</span>
-    <h2>Baixe o tema e a folha</h2>
-    <p class="txt">O PDF traz o enunciado, as instruções e a folha de 30 linhas para imprimir ou copiar.</p>
-    <div>
-      <div class="tema"><b>Finanças públicas: créditos adicionais</b>1 questão, até 30 linhas, 10 pontos.</div>
-      <a class="btn claro" href="https://drive.google.com/file/d/1ILC3ED1LQVDLWasNWdA6iTcqYxq9ViNW/view" target="_blank" rel="noopener">Baixar o tema (PDF)</a>
-    </div>
+    <h2>Crie a sua área do aluno</h2>
+    <p class="txt">Só nome e e-mail, sem senha. A área abre na hora e o link dela também vai para o seu e-mail.</p>
+    <form id="fCadastro" class="painel" novalidate>
+      <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Seu e-mail <small>(o link da área e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+      <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
+      <label class="check"><input type="checkbox" name="aceite"> <span>Autorizo o uso dos meus dados e da minha redação para a correção e o envio da devolutiva.</span></label>
+      <button class="btn pri cheio" type="submit" id="btnCadastro">Criar minha área e começar</button>
+      <div class="msg" id="mCadastro" role="status"></div>
+    </form>
   </div>
 
   <div class="passo">
     <span class="n">2</span>
-    <h2>Escreva à mão, em até 60 minutos</h2>
-    <p class="txt">Como na prova. A correção lê a sua letra; texto digitado não é aceito.</p>
-    <ul class="dicas">
-      <li>Use caneta e respeite o limite de 30 linhas.</li>
-      <li>Planeje antes de escrever: os quesitos estão no enunciado.</li>
-      <li>Na foto, pegue a folha inteira, de cima e com boa luz.</li>
-    </ul>
+    <h2>Na sua área, baixe o tema e escreva</h2>
+    <p class="txt">Finanças públicas: créditos adicionais. 1 questão, até 30 linhas, 10 pontos. À mão, em até 60 minutos, como na prova.</p>
   </div>
 
-  <div class="passo" id="enviar">
+  <div class="passo">
     <span class="n">3</span>
-    <h2>Envie a foto</h2>
-    <p class="txt">A devolutiva chega no e-mail que você informar, em até 2 horas.</p>
-    <form id="fEnviar" class="painel" novalidate>
-      <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
-      <label>Seu e-mail <small>(a devolutiva chega nele)</small><input type="email" name="email" autocomplete="email" required></label>
-      <label>Seu @ no Instagram <small>(opcional)</small><input type="text" name="instagram" placeholder="@seuperfil"></label>
-      <label class="arquivo">
-        <input type="file" id="arq" accept="image/*,application/pdf" multiple>
-        <b>Tirar foto ou escolher arquivo</b>
-        <span>Até 4 fotos ou um PDF.</span>
-        <div class="miniaturas" id="mini"></div>
-      </label>
-      <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva por e-mail.</span></label>
-      <button class="btn pri cheio" type="submit" id="btnEnviar">Enviar para a correção grátis</button>
-      <div class="msg" id="mEnviar" role="status"></div>
-    </form>
+    <h2>Envie a foto e baixe a devolutiva</h2>
+    <p class="txt">Em até 2 horas a devolutiva fica pronta na sua área, para baixar quando quiser, e também chega no seu e-mail.</p>
   </div>
 
   <div class="depois">
-    <h2 style="font-size:22px">Gostou da devolutiva?</h2>
-    <p>O pacote tem 10 temas inéditos, 10 correções e 10 reescritas até a prova, mais a aula de método.</p>
-    <a class="btn pri" href="../#pacote">Ver o pacote</a>
+    <h2 style="font-size:22px">Já tem cadastro?</h2>
+    <p>Abra o link da sua área que está no seu e-mail. Se não encontrar, peça um novo link.</p>
+    <a class="btn pri" href="../#ja-aluno">Entrar na minha área</a>
   </div>
 </main>
 
@@ -103,52 +88,26 @@
 const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xsZOz4js1RBaGB7RgXGVcaxikH8OueI_CfzS1oGKBK/exec";
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-async function chama(dados){
-  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
-  return r.json();
-}
 
-let arquivos = [];
-const inArq = $("arq"), mini = $("mini");
-inArq.addEventListener("change", () => {
-  arquivos = Array.from(inArq.files).slice(0, 4);
-  mini.innerHTML = "";
-  for (const f of arquivos) {
-    if (f.type === "application/pdf") { const d = document.createElement("div"); d.className = "pdf"; d.textContent = "PDF"; mini.appendChild(d); }
-    else { const i = document.createElement("img"); i.src = URL.createObjectURL(f); i.alt = ""; mini.appendChild(i); }
-  }
-});
-function base64DeBlob(blob){ return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = erro; r.readAsDataURL(blob); }); }
-async function prepara(f){
-  if (f.type === "application/pdf") return { nome: f.name, tipo: f.type, base64: await base64DeBlob(f) };
-  try {
-    const bmp = await createImageBitmap(f);
-    const lado = 2200, esc = Math.min(1, lado / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * esc); c.height = Math.round(bmp.height * esc);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.86));
-    return { nome: f.name.replace(/\.\w+$/, "") + ".jpg", tipo: "image/jpeg", base64: await base64DeBlob(blob) };
-  } catch (e) {
-    return { nome: f.name, tipo: f.type || "image/jpeg", base64: await base64DeBlob(f) };
-  }
-}
+// quem já tem a área salva neste aparelho vai direto para ela
+(function(){ let t = ""; try { t = localStorage.getItem("sefazal_t") || ""; } catch (e) {}
+  if (t) { const a = document.querySelector(".depois a"); a.href = "../aluno/?t=" + encodeURIComponent(t); a.textContent = "Abrir a minha área"; } })();
 
-$("fEnviar").addEventListener("submit", async ev => {
+$("fCadastro").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const f = ev.target, m = $("mEnviar"), b = $("btnEnviar");
+  const f = ev.target, m = $("mCadastro"), b = $("btnCadastro");
   const d = Object.fromEntries(new FormData(f));
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chega a devolutiva.");
-  if (!arquivos.length) return msg(m, "erro", "Anexe a foto da folha da sua redação.");
-  if (!f.autorizo.checked) return msg(m, "erro", "Marque a autorização para podermos corrigir a sua redação.");
-  b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o link da área e as devolutivas.");
+  if (!f.aceite.checked) return msg(m, "erro", "Marque a autorização para criarmos a sua área.");
+  b.disabled = true; b.textContent = "Criando a sua área…";
   try {
-    const fotos = []; for (const a of arquivos) fotos.push(await prepara(a));
-    const r = await chama({ acao: "envio", nome: d.nome, email: d.email, instagram: d.instagram, pagador: "", tema: "Amostra grátis · Créditos adicionais", versao: "1ª versão", autorizo: true, fotos });
-    if (r.ok) { msg(m, "ok", r.msg + " Confira também o spam e a aba Promoções."); f.reset(); arquivos = []; mini.innerHTML = ""; }
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao: "cadastro", nome: d.nome, email: d.email, instagram: d.instagram, aceite: true }) }).then(x => x.json());
+    if (r.ok && r.t) { try { localStorage.setItem("sefazal_t", r.t); } catch (e) {} location.href = "../aluno/?t=" + encodeURIComponent(r.t); return; }
+    if (r.ok && r.jaCadastrado) msg(m, "ok", r.msg);
     else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
   } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Enviar para a correção grátis";
+  b.disabled = false; b.textContent = "Criar minha área e começar";
 });
 </script>
 </body>

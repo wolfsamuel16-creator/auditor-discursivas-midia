@@ -5,26 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Minha área · Treino de Discursiva SEFAZ-AL</title>
+<title>Minha área: Treino de Discursiva SEFAZ-AL</title>
 <link rel="icon" href="../../foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../estilo.css?v=2">
+<link rel="stylesheet" href="../estilo.css?v=3">
 <style>
-  .topo{background:var(--navy);color:#fff;padding:40px 0 46px}
+  .topo{background:var(--navy);color:#fff;padding:38px 0 44px}
   .topo .lead{font-size:18px;color:#d7dde6;margin-top:12px;max-width:52ch}
+  .plano{display:inline-block;margin-top:14px;font:700 13px/1 Poppins,sans-serif;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#d7dde6}
+  .plano.pago{background:rgba(31,122,71,.25);color:#b9ecd0}
   .bloco{padding:34px 0;border-bottom:1px solid var(--linha)}
   .bloco:last-of-type{border-bottom:0}
   .bloco h2{font-size:24px}
   .explica{color:var(--suave);margin-bottom:16px}
-  .env{list-style:none;display:grid;gap:8px}
-  .env li{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--suave)}
-  .env li b{font-family:Poppins,sans-serif;font-weight:700;display:block;font-size:15px;color:var(--tinta)}
-  .env li.vazio{border-left-color:var(--linha)}
   .giro{width:40px;height:40px;border-radius:50%;border:4px solid var(--linha);border-top-color:var(--laranja);animation:g 1s linear infinite;margin:6px auto 14px}
   @keyframes g{to{transform:rotate(360deg)}}
   .centro{text-align:center}
+  .centro .btn{margin-top:8px}
+
+  /* correções */
+  .corr{list-style:none;display:grid;gap:10px}
+  .corr li{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;display:grid;gap:4px 14px;grid-template-columns:1fr auto;align-items:center}
+  .corr .tema{font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+  .corr .meta{color:var(--suave);font-size:14px;grid-column:1}
+  .corr .estado{grid-column:1;font-size:14px;font-weight:700}
+  .corr .estado.espera{color:#8A5A00}
+  .corr .estado.pronta{color:var(--verde)}
+  .corr .btn{grid-column:2;grid-row:1/span 3;min-height:44px;padding:10px 14px;font-size:14px}
+  @media (max-width:560px){.corr li{grid-template-columns:1fr}.corr .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}}
+  .corr .vazio{display:block;color:var(--suave);border-style:dashed}
+
+  /* oferta do pacote dentro da área */
+  .oferta{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px}
+  .oferta p{color:#c9d2de}
+  .oferta ul{list-style:none;display:grid;gap:8px;margin:14px 0 18px;color:#e6ebf2;font-size:16px}
+  .oferta li{padding-left:16px;border-left:3px solid var(--laranja)}
+  .oferta .preco{font:800 36px/1 Poppins,sans-serif;margin:4px 0}
+  .oferta .preco s{font:400 17px Lato,sans-serif;color:#aeb8c6;margin-left:8px}
+  .usada{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:18px;color:var(--suave)}
   .guarde{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:20px;font-size:15px;color:var(--suave)}
   .guarde b{color:var(--tinta);font-family:Poppins,sans-serif}
 </style>
@@ -40,6 +60,7 @@
   <div class="wrap estreito">
     <h1 id="titulo" style="font-size:clamp(28px,4.4vw,40px)">Sua área do aluno</h1>
     <p class="lead" id="sub">Carregando…</p>
+    <span class="plano oculto" id="plano"></span>
   </div>
 </section>
 
@@ -49,34 +70,58 @@
     <div class="painel centro">
       <div class="giro"></div>
       <h2 id="esperaTit">Confirmando o seu pagamento…</h2>
-      <p class="explica" id="esperaTxt">Leva alguns segundos. Não precisa fazer nada: a sua área abre sozinha.</p>
-      <a class="btn claro" href="../#pacote">Voltar para a página do treino</a>
+      <p class="explica" id="esperaTxt">Leva alguns segundos. Não precisa fazer nada: o pacote é liberado aqui mesmo.</p>
+      <button class="btn claro" type="button" id="btnVoltarArea">Voltar para a minha área</button>
     </div>
   </section>
 
   <section id="erro" class="oculto bloco">
     <div class="painel">
-      <h2>Não encontrei o seu acesso</h2>
-      <p class="explica" id="erroTxt">Abra o link da sua área que chegou no seu e-mail, ou peça um novo na página do treino.</p>
+      <h2>Não encontrei a sua área</h2>
+      <p class="explica" id="erroTxt">Abra o link da sua área que chegou no seu e-mail, ou peça um novo.</p>
       <a class="btn pri" href="../#ja-aluno">Pedir o link de novo</a>
     </div>
   </section>
 
-  <div id="area" class="oculto">
+  <!-- área de quem ainda não comprou: correção grátis -->
+  <div id="areaGratis" class="oculto">
+    <section class="bloco" id="gratis">
+      <h2>Correção grátis</h2>
+      <div id="gratisLivre">
+        <p class="explica">Baixe o tema, escreva à mão em até 60 minutos, na folha de 30 linhas, e envie a foto aqui. A devolutiva fica pronta nesta página em até 2 horas.</p>
+        <a class="btn claro" href="https://drive.google.com/file/d/1ILC3ED1LQVDLWasNWdA6iTcqYxq9ViNW/view" target="_blank" rel="noopener" style="margin-bottom:18px">Baixar o tema e a folha (PDF)</a>
+        <form id="fGratis" class="painel" novalidate>
+          <label class="arquivo">
+            <input type="file" accept="image/*,application/pdf" multiple data-mini="miniG">
+            <b>Tirar foto ou escolher arquivo</b>
+            <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
+            <div class="miniaturas" id="miniG"></div>
+          </label>
+          <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva.</span></label>
+          <button class="btn pri cheio" type="submit">Enviar para a correção grátis</button>
+          <div class="msg" role="status"></div>
+        </form>
+      </div>
+      <p class="usada oculto" id="gratisUsada">Você já usou a correção grátis deste e-mail. A devolutiva está logo abaixo, em “Suas correções”.</p>
+    </section>
+  </div>
+
+  <!-- área de quem comprou -->
+  <div id="areaPaga" class="oculto">
     <section class="bloco">
-      <h2>1. Baixe o material</h2>
-      <p class="explica">Aula de método (como o Cebraspe corrige e como montar a resposta) + enunciados dos 10 temas, com a folha de 30 linhas. Uma cópia também foi para o seu e-mail.</p>
+      <h2>Material do pacote</h2>
+      <p class="explica">Aula de método e enunciados dos 10 temas, com a folha de 30 linhas. Uma cópia também foi para o seu e-mail.</p>
       <button class="btn pri" id="btnPdf" type="button">Baixar o material (PDF)</button>
-      <div class="msg" id="mPdf" role="status"></div>
+      <div class="msg" id="mPdf" role="status" style="margin-top:12px"></div>
     </section>
 
     <section class="bloco" id="enviar">
-      <h2>2. Escreva à mão e envie cada tema</h2>
-      <p class="explica">Em até 60 minutos, na folha de 30 linhas. A devolutiva chega em <b id="emailAluno"></b> em até 2 horas. Você tem 1 correção e 1 reescrita por tema.</p>
-      <form id="fEnviar" class="painel" novalidate>
+      <h2>Enviar um tema</h2>
+      <p class="explica">À mão, em até 60 minutos. Você tem 1 correção e 1 reescrita por tema; a devolutiva fica pronta aqui em até 2 horas.</p>
+      <form id="fPacote" class="painel" novalidate>
         <label>Tema
           <select name="tema" required>
-            <option value="">Escolha o tema…</option>
+            <option value="">Escolha o tema</option>
             <option>1 · Sustentabilidade fiscal, metas e contingenciamento</option>
             <option>2 · Tributação, equidade e neutralidade no IBS e na CBS</option>
             <option>3 · Política fiscal × política monetária, juros e dívida</option>
@@ -96,26 +141,45 @@
           </select>
         </label>
         <label class="arquivo">
-          <input type="file" id="arq" accept="image/*,application/pdf" multiple>
+          <input type="file" accept="image/*,application/pdf" multiple data-mini="miniP">
           <b>Tirar foto ou escolher arquivo</b>
           <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
-          <div class="miniaturas" id="mini"></div>
+          <div class="miniaturas" id="miniP"></div>
         </label>
-        <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva por e-mail.</span></label>
-        <button class="btn pri cheio" type="submit" id="btnEnviar">Enviar para correção</button>
-        <div class="msg" id="mEnviar" role="status"></div>
+        <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso da minha redação para a correção e o envio da devolutiva.</span></label>
+        <button class="btn pri cheio" type="submit">Enviar para correção</button>
+        <div class="msg" role="status"></div>
       </form>
     </section>
-
-    <section class="bloco">
-      <h2>Seus envios</h2>
-      <ul class="env" id="envios"></ul>
-    </section>
-
-    <section class="bloco"><div class="guarde"><b>Guarde este link.</b> Esta página é a sua área e não tem senha: o link fica salvo neste aparelho e também está no seu e-mail. Não repasse o link, porque ele dá acesso às suas correções. Bônus do pacote: R$ 50 de desconto no recurso da discursiva da SEFAZ-AL. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div></section>
   </div>
 
-  <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas · <a href="../">Treino de Discursiva SEFAZ-AL</a></footer>
+  <section class="bloco oculto" id="correcoes">
+    <h2>Suas correções</h2>
+    <p class="explica" id="corrTxt">Cada devolutiva fica guardada aqui para baixar quando quiser.</p>
+    <ul class="corr" id="lista"></ul>
+  </section>
+
+  <section class="bloco oculto" id="ofertaBox">
+    <div class="oferta">
+      <h2 style="font-size:24px">Treine até a prova com o pacote</h2>
+      <p>Tudo fica nesta mesma área, com o mesmo login.</p>
+      <ul>
+        <li>Aula de método: como o Cebraspe corrige e como montar a resposta</li>
+        <li>10 temas inéditos, com 10 correções e 10 reescritas</li>
+        <li>R$ 50 de desconto no recurso da discursiva da SEFAZ-AL</li>
+      </ul>
+      <div class="preco" id="ofPreco">R$ 67<s>R$ 97</s></div>
+      <p style="font-size:14px;margin-bottom:16px" id="ofObs">Pré-venda até 13/12/2026. Pix ou cartão, pelo Mercado Pago.</p>
+      <button class="btn pri" type="button" id="btnComprar">Comprar o pacote</button>
+      <div class="msg" id="mComprar" role="status" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="bloco oculto" id="guardeBox">
+    <div class="guarde"><b>Guarde o link desta página.</b> Ela é a sua área e não tem senha: o link fica salvo neste aparelho e também está no seu e-mail. Não repasse o link, porque ele dá acesso às suas correções. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div>
+  </section>
+
+  <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="../">Treino de Discursiva SEFAZ-AL</a></footer>
 </main>
 
 <script>
@@ -126,44 +190,98 @@ async function chama(dados){
   const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
   return r.json();
 }
-function mostra(id){ ["espera", "erro", "area"].forEach(x => $(x).classList.toggle("oculto", x !== id)); }
+const mostrar = (id, sim) => $(id).classList.toggle("oculto", !sim);
 
-// token: vem no link (?t=) ou fica salvo neste aparelho
+// preço vigente
+if (new Date() >= new Date("2026-12-14T00:00:00-03:00")) { $("ofPreco").textContent = "R$ 97"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
+
+// link pessoal: vem no endereço (?t=) ou fica salvo neste aparelho
 const q = new URLSearchParams(location.search);
 let T = q.get("t") || q.get("external_reference") || "";
 try { if (T) localStorage.setItem("sefazal_t", T); else T = localStorage.getItem("sefazal_t") || ""; } catch (e) {}
-if (T && location.search.indexOf("payment_id") >= 0) history.replaceState(null, "", location.pathname + "?t=" + encodeURIComponent(T));
+let pagando = q.has("collection_status") || q.has("payment_id") || q.has("status");
+try { if (sessionStorage.getItem("sefazal_pagando") === "1") pagando = true; } catch (e) {}
+if (T && pagando) history.replaceState(null, "", location.pathname + "?t=" + encodeURIComponent(T));
+function paraDePagar(){ pagando = false; try { sessionStorage.removeItem("sefazal_pagando"); } catch (e) {} }
 
-let tentativas = 0;
+let tentativas = 0, timer = null;
+function agenda(ms){ clearTimeout(timer); timer = setTimeout(carregar, ms); }
+
+function desenhaLista(envios){
+  const ul = $("lista"); ul.innerHTML = "";
+  let pendente = false;
+  if (!envios || !envios.length) { ul.innerHTML = '<li class="vazio">Nenhuma redação enviada ainda.</li>'; return false; }
+  envios.slice().reverse().forEach(e => {
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.className = "tema"; t.textContent = e.tema.replace(/^Amostra grátis · /, "Correção grátis: "); li.appendChild(t);
+    const m = document.createElement("span"); m.className = "meta"; m.textContent = e.versao + ", enviada em " + e.quando; li.appendChild(m);
+    const s = document.createElement("span");
+    if (e.pronta) {
+      s.className = "estado pronta"; s.textContent = "Devolutiva pronta" + (e.nota ? ": nota estimada " + e.nota : "");
+      const a = document.createElement("a"); a.className = "btn pri"; a.href = e.pdf; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Baixar a devolutiva";
+      li.appendChild(s); li.appendChild(a);
+    } else {
+      pendente = true;
+      s.className = "estado espera"; s.textContent = e.situacao && e.situacao !== "entregue" ? "Situação: " + e.situacao : "Em correção: fica pronta em até 2 horas";
+      li.appendChild(s);
+    }
+    ul.appendChild(li);
+  });
+  return pendente;
+}
+
 async function carregar(){
-  if (!T) { $("sub").textContent = "Acesso não encontrado."; return mostra("erro"); }
+  if (!T) { $("sub").textContent = "Link não encontrado."; return mostrar("erro", true); }
   let r;
   try { r = await chama({ acao: "area", t: T }); }
-  catch (e) { $("sub").textContent = "Sem conexão. Tentando de novo…"; return setTimeout(carregar, 5000); }
-  if (!r.ok) { $("sub").textContent = "Acesso não encontrado."; $("erroTxt").textContent = r.erro || $("erroTxt").textContent; return mostra("erro"); }
-  if (!r.pago) {
+  catch (e) { $("sub").textContent = "Sem conexão. Tentando de novo…"; return agenda(5000); }
+  if (!r.ok) { $("sub").textContent = "Link não encontrado."; $("erroTxt").textContent = r.erro || $("erroTxt").textContent; return mostrar("erro", true); }
+
+  // voltou do Mercado Pago e o pagamento ainda não apareceu: espera aqui
+  if (!r.pago && pagando) {
     tentativas++;
-    $("titulo").textContent = "Quase lá" + (r.nome ? ", " + r.nome : "") + "!";
-    $("sub").textContent = "Assim que o Mercado Pago aprovar, a sua área abre aqui mesmo.";
-    if (r.pendente) {
-      $("esperaTit").textContent = "Aguardando a confirmação do Pix…";
-      $("esperaTxt").textContent = "Se você já pagou, pode deixar esta página aberta: ela confere sozinha a cada poucos segundos. Quando aprovar, o link da sua área também chega no seu e-mail.";
-    } else if (tentativas > 6) {
-      $("esperaTit").textContent = "Ainda não vi o seu pagamento";
-      $("esperaTxt").textContent = "Se você ainda não concluiu o pagamento, volte e conclua. Se já pagou, deixe esta página aberta: ela continua conferindo. Quando aprovar, o link da sua área chega no seu e-mail.";
-    }
-    mostra("espera");
-    return setTimeout(carregar, tentativas < 30 ? 4000 : 15000);
+    $("titulo").textContent = "Quase lá" + (r.nome ? ", " + r.nome : "");
+    $("sub").textContent = "Assim que o Mercado Pago aprovar, o pacote é liberado aqui mesmo.";
+    if (r.pendente) { $("esperaTit").textContent = "Aguardando a confirmação do Pix…"; $("esperaTxt").textContent = "Se você já pagou, deixe esta página aberta: ela confere sozinha a cada poucos segundos. Quando aprovar, você também recebe um e-mail."; }
+    else if (tentativas > 8) { $("esperaTit").textContent = "Ainda não vi o seu pagamento"; $("esperaTxt").textContent = "Se ainda não concluiu, volte e conclua o pagamento. Se já pagou, deixe esta página aberta: ela continua conferindo."; }
+    ["areaGratis", "areaPaga", "correcoes", "ofertaBox", "guardeBox", "erro"].forEach(x => mostrar(x, false));
+    mostrar("espera", true);
+    return agenda(tentativas < 40 ? 4000 : 15000);
   }
-  $("titulo").textContent = "Olá, " + (r.nome || "aluno") + ". Seu acesso está liberado.";
-  $("sub").textContent = "Baixe o material, escreva cada tema à mão e envie a foto aqui. As devolutivas chegam no seu e-mail.";
-  $("emailAluno").textContent = r.email || "seu e-mail";
-  const ul = $("envios"); ul.innerHTML = "";
-  if (!r.envios || !r.envios.length) ul.innerHTML = '<li class="vazio">Nenhum envio ainda. Comece pelo tema 1.</li>';
-  else r.envios.slice().reverse().forEach(e => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = e.tema; li.appendChild(b); li.appendChild(document.createTextNode(e.versao + " · enviado em " + e.quando)); ul.appendChild(li); });
-  mostra("area");
+  if (r.pago) paraDePagar();
+  mostrar("espera", false);
+
+  $("plano").textContent = r.pago ? "Pacote completo" : "Cadastro gratuito";
+  $("plano").className = "plano" + (r.pago ? " pago" : "");
+  $("titulo").textContent = "Olá, " + (r.nome || "aluno") + (r.pago ? ". Seu pacote está liberado." : ". Esta é a sua área.");
+  $("sub").textContent = r.pago ? "Baixe o material, envie cada tema e baixe as devolutivas aqui. Elas também chegam em " + r.email + "." : "Faça a correção grátis e baixe a devolutiva aqui. Ela também chega em " + r.email + ".";
+
+  mostrar("areaPaga", r.pago);
+  mostrar("areaGratis", !r.pago);
+  mostrar("ofertaBox", !r.pago);
+  mostrar("gratisLivre", !r.gratisUsada);
+  mostrar("gratisUsada", !!r.gratisUsada);
+  mostrar("correcoes", true);
+  mostrar("guardeBox", true);
+  const pend = desenhaLista(r.envios);
+  if (pend) agenda(60000); // atualiza sozinha quando a devolutiva ficar pronta
 }
 carregar();
+
+$("btnVoltarArea").addEventListener("click", () => { paraDePagar(); tentativas = 0; carregar(); });
+
+// ---------- comprar o pacote de dentro da área ----------
+$("btnComprar").addEventListener("click", async () => {
+  const b = $("btnComprar"), m = $("mComprar");
+  b.disabled = true; b.textContent = "Abrindo o pagamento…";
+  try {
+    const r = await chama({ acao: "iniciar", t: T });
+    if (r.ok && r.url) { try { sessionStorage.setItem("sefazal_pagando", "1"); } catch (e) {} location.href = r.url; return; }
+    if (r.ok && r.jaAluno) { carregar(); }
+    else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false; b.textContent = "Comprar o pacote";
+});
 
 // ---------- material ----------
 $("btnPdf").addEventListener("click", async () => {
@@ -175,23 +293,22 @@ $("btnPdf").addEventListener("click", async () => {
       const bytes = Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       const a = document.createElement("a"); a.href = url; a.download = r.arquivo || "Pacote SEFAZ-AL.pdf"; document.body.appendChild(a); a.click(); a.remove();
-      m.className = "msg ok"; m.innerHTML = '✅ Download iniciado. Se não começou, <a href="' + url + '" download="' + (r.arquivo || "Pacote SEFAZ-AL.pdf") + '">toque aqui</a>.';
+      m.className = "msg ok"; m.innerHTML = 'Download iniciado. Se não começou, <a href="' + url + '" download="' + (r.arquivo || "Pacote SEFAZ-AL.pdf") + '">toque aqui</a>.';
     } else msg(m, "erro", r.erro || "Não consegui gerar o PDF. Use a cópia que foi para o seu e-mail.");
-  } catch (e) { msg(m, "erro", "Falha de conexão. Tente de novo."); }
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
   b.disabled = false; b.textContent = "Baixar o material (PDF)";
 });
 
 // ---------- fotos ----------
-let arquivos = [];
-const inArq = $("arq"), mini = $("mini");
-inArq.addEventListener("change", () => {
-  arquivos = Array.from(inArq.files).slice(0, 4);
-  mini.innerHTML = "";
-  for (const f of arquivos) {
+const arquivos = {};
+document.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
+  const lista = Array.from(inp.files).slice(0, 4), mini = $(inp.dataset.mini);
+  arquivos[inp.dataset.mini] = lista; mini.innerHTML = "";
+  for (const f of lista) {
     if (f.type === "application/pdf") { const d = document.createElement("div"); d.className = "pdf"; d.textContent = "PDF"; mini.appendChild(d); }
-    else { const i = document.createElement("img"); i.src = URL.createObjectURL(f); mini.appendChild(i); }
+    else { const i = document.createElement("img"); i.src = URL.createObjectURL(f); i.alt = ""; mini.appendChild(i); }
   }
-});
+}));
 function base64DeBlob(blob){ return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = erro; r.readAsDataURL(blob); }); }
 async function prepara(f){
   if (f.type === "application/pdf") return { nome: f.name, tipo: f.type, base64: await base64DeBlob(f) };
@@ -207,23 +324,28 @@ async function prepara(f){
   }
 }
 
-// ---------- enviar redação ----------
-$("fEnviar").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const f = ev.target, m = $("mEnviar"), b = $("btnEnviar");
-  const d = Object.fromEntries(new FormData(f));
-  if (!d.tema) return msg(m, "erro", "Escolha o tema da sua redação.");
-  if (!arquivos.length) return msg(m, "erro", "Anexe a foto da folha da sua redação.");
-  if (!f.autorizo.checked) return msg(m, "erro", "Marque a autorização para podermos corrigir a sua redação.");
-  b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
-  try {
-    const fotos = []; for (const a of arquivos) fotos.push(await prepara(a));
-    const r = await chama({ acao: "envio", t: T, tema: d.tema, versao: d.versao || "1ª versão", autorizo: true, fotos });
-    if (r.ok) { msg(m, "ok", "✅ " + r.msg + " Confira também o spam e a aba Promoções."); f.reset(); arquivos = []; mini.innerHTML = ""; carregar(); }
-    else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
-  } catch (e) { msg(m, "erro", "Falha de conexão. Confira a internet e tente de novo."); }
-  b.disabled = false; b.textContent = "Enviar para correção";
-});
+// ---------- enviar redação (grátis ou do pacote) ----------
+function ligaEnvio(formId, miniId, temaFixo){
+  const f = $(formId), b = f.querySelector("button[type=submit]"), m = f.querySelector(".msg"), rotulo = b.textContent;
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const tema = temaFixo || d.tema, lista = arquivos[miniId] || [];
+    if (!tema) return msg(m, "erro", "Escolha o tema da sua redação.");
+    if (!lista.length) return msg(m, "erro", "Anexe a foto da folha da sua redação.");
+    if (!f.autorizo.checked) return msg(m, "erro", "Marque a autorização para podermos corrigir a sua redação.");
+    b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
+    try {
+      const fotos = []; for (const a of lista) fotos.push(await prepara(a));
+      const r = await chama({ acao: "envio", t: T, tema, versao: temaFixo ? "1ª versão" : (d.versao || "1ª versão"), autorizo: true, fotos });
+      if (r.ok) { msg(m, "ok", r.msg + " Ela vai aparecer em “Suas correções”, logo abaixo."); f.reset(); arquivos[miniId] = []; $(miniId).innerHTML = ""; carregar(); }
+      else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+    } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
+    b.disabled = false; b.textContent = rotulo;
+  });
+}
+ligaEnvio("fGratis", "miniG", "Amostra grátis · Créditos adicionais");
+ligaEnvio("fPacote", "miniP", "");
 </script>
 </body>
 </html>
