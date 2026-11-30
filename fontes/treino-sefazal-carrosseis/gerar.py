@@ -33,7 +33,7 @@ def top(n, t=5):
 
 
 CTA = '<div class="cta"><div class="a">Mande <b>SEFAZ ALAGOAS</b> no direct 👇</div><div class="b">e comece pela correção grátis.</div></div>'
-ROD = '<div class="rod"><span>treino de discursiva · SEFAZ-AL</span><b>→</b></div>'
+ROD = '<div class="rod"><span>treino de discursiva · SEFAZ ALAGOAS</span><b>→</b></div>'
 AUTOR = f'''<div class="slide dark" data-n="05">{top(5)}
  <div class="corpo">
   <div class="eb">Comece pela correção grátis</div>
@@ -50,14 +50,15 @@ AUTOR = f'''<div class="slide dark" data-n="05">{top(5)}
 A = f'''
 <div class="slide dark" data-n="01">{top(1)}
  <div class="corpo" style="top:150px">
-  <div class="eb2">SEFAZ-AL · AUDITOR FISCAL · CEBRASPE</div>
-  <div class="h1" style="margin-top:40px;font-size:88px">Treino de<br><span>Discursiva</span></div>
+  <div class="eb2">AUDITOR FISCAL · CEBRASPE · PROVA 10/01</div>
+  <div class="h2" style="margin-top:34px;color:#fff;font-size:58px">Treino de Discursiva</div>
+  <div class="h1" style="margin-top:4px;font-size:128px;line-height:.95"><span>SEFAZ<br>ALAGOAS</span></div>
   <div class="ofer">
    <div class="of"><div class="n">10</div><div class="l">temas inéditos</div></div>
    <div class="mais">+</div>
    <div class="of"><div class="n">10</div><div class="l">correções do<br>seu texto</div></div>
   </div>
-  <div class="sub" style="margin-top:28px">Você escreve, manda a foto e recebe a <b>correção em até 2 horas</b>. Por <b>R$ 67</b> na pré-venda.</div>
+  <div class="sub" style="margin-top:24px">Correção em até 2 horas, <b>por R$ 67</b> na pré-venda.</div>
  </div>
  <div class="cta"><div class="a">1ª correção <b>GRÁTIS</b> 👇</div><div class="b">Mande SEFAZ ALAGOAS no direct.</div></div>
  <div class="rod"><span>@auditor_discursivas</span><b>arraste →</b></div>
@@ -65,10 +66,10 @@ A = f'''
 
 <div class="slide" data-n="02">{top(2)}
  <div class="corpo">
-  <div class="eb">O que você recebe</div>
-  <div class="h2" style="margin-top:18px">Tudo isso por <span>R$ 67</span></div>
+  <div class="eb">Treino de Discursiva SEFAZ Alagoas</div>
+  <div class="h2" style="margin-top:18px">O que você recebe<br>por <span>R$ 67</span></div>
   <div class="ck">
-   <div class="c"><span>✓</span><div><b>10 temas inéditos</b> no padrão Cebraspe, para escrever à mão</div></div>
+   <div class="c"><span>✓</span><div><b>10 temas inéditos</b> da SEFAZ-AL, no padrão Cebraspe</div></div>
    <div class="c"><span>✓</span><div><b>10 correções</b> do seu texto, entregues em até 2 horas</div></div>
    <div class="c"><span>✓</span><div><b>Reescrita corrigida</b> de cada tema, para ver o que melhorou</div></div>
    <div class="c"><span>✓</span><div><b>Aula de método:</b> como fazer a discursiva da SEFAZ-AL</div></div>
@@ -88,7 +89,7 @@ A = f'''
    <div class="cl"><div class="d">02</div><div class="t"><b>Tire a foto</b> e envie pelo formulário</div></div>
    <div class="cl on"><div class="d">03</div><div class="t"><b>Receba a correção</b> no e-mail, em até 2 horas</div></div>
   </div>
-  <div class="dica">Repita com os <b>10 temas</b> até a prova de 10/01. Correção por IA com supervisão do Samuel.</div>
+  <div class="dica">Repita com os <b>10 temas</b> até a prova da SEFAZ-AL, em 10/01. Correção por IA com supervisão do Samuel.</div>
  </div>
  {ROD}
 </div>
@@ -108,7 +109,7 @@ A = f'''
  <div class="corpo">
   <div class="eb">Teste antes de comprar</div>
   <div class="h2" style="margin-top:18px">A 1ª correção<br>é <span>grátis</span></div>
-  <div class="preco2"><div class="p">R$ 67</div><div class="t">10 temas + 10 correções<br><small>pré-venda até 13/12 · depois R$ 97 · Pix ou cartão</small></div></div>
+  <div class="preco2"><div class="p">R$ 67</div><div class="t">Treino SEFAZ Alagoas<br>10 temas + 10 correções<br><small>pré-venda até 13/12 · depois R$ 97 · Pix ou cartão</small></div></div>
   <div class="autor" style="margin-top:44px"><div class="foto">SW</div>
    <div><div class="n">Samuel Wolf</div>
    <ul><li>🎓 Engenheiro pelo ITA</li><li>🏛️ Auditor de Controle Externo do TCE-RJ</li><li>💼 Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</li></ul></div></div>
@@ -120,10 +121,10 @@ A = f'''
 B = f'''
 <div class="slide dark" data-n="01">{top(1)}
  <div class="corpo" style="top:170px">
-  <div class="eb2">SEFAZ-AL · DISCURSIVA EM 10/01</div>
-  <div class="h1" style="margin-top:56px;font-size:104px">Quem treina<br>sem correção,<br><span>treina o erro</span></div>
+  <div class="selo">VAI FAZER SEFAZ ALAGOAS?<small>DISCURSIVA EM 10/01 · CEBRASPE</small></div>
+  <div class="h1" style="margin-top:52px;font-size:100px">Quem treina<br>sem correção,<br><span>treina o erro</span></div>
   <div class="sub" style="margin-top:30px">Você escreve 30 linhas, acha que foi bem e leva <b>o mesmo deslize</b> para as quatro questões da prova.</div>
-  <div class="ofer" style="margin-top:34px"><div class="of sm"><div class="n">10</div><div class="l">temas</div></div><div class="mais">+</div><div class="of sm"><div class="n">10</div><div class="l">correções</div></div></div>
+  <div class="ofer" style="margin-top:34px"><div class="of sm"><div class="n">10</div><div class="l">temas</div></div><div class="mais">+</div><div class="of sm"><div class="n">10</div><div class="l">correções</div></div><div class="sub" style="color:#fff;font-family:Poppins;font-weight:800;font-size:34px;line-height:1.2">Treino de<br>Discursiva<br><span style="color:#F04E23">SEFAZ-AL</span></div></div>
  </div>
  <div class="cta"><div class="a">Arraste e veja uma <b>correção</b> 👉</div><div class="b">Mande SEFAZ ALAGOAS no direct: a 1ª é grátis.</div></div>
  <div class="rod"><span>@auditor_discursivas</span><b>arraste →</b></div>
@@ -151,10 +152,10 @@ B = f'''
 
 <div class="slide dark" data-n="04">{top(4)}
  <div class="corpo">
-  <div class="eb">Treino de Discursiva SEFAZ-AL</div>
-  <div class="h2" style="margin-top:18px">O que você recebe<br>por <span>R$ 67</span></div>
+  <div class="eb">Treino de Discursiva</div>
+  <div class="h2" style="margin-top:18px"><span>SEFAZ Alagoas</span><br>por R$ 67</div>
   <div class="ck dk">
-   <div class="c"><span>✓</span><div><b>10 temas inéditos</b> no padrão Cebraspe</div></div>
+   <div class="c"><span>✓</span><div><b>10 temas inéditos</b> da SEFAZ-AL, padrão Cebraspe</div></div>
    <div class="c"><span>✓</span><div><b>10 correções</b> do seu texto, em até 2 horas</div></div>
    <div class="c"><span>✓</span><div><b>Reescrita corrigida</b> de cada tema</div></div>
    <div class="c"><span>✓</span><div><b>Aula de método</b>, padrão de resposta e proposta de solução</div></div>
