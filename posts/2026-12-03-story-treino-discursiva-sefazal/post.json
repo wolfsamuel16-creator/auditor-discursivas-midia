@@ -1,1 +1,13 @@
-{"publicar_em":"2026-12-03T12:15:00","tipo":"stories","origem":"Central de Marketing · vídeos do Treino de Discursiva SEFAZ-AL (30/11/2026)","ordem_arquivos":["story_video_01.mp4"],"primeiro_comentario":"","status":"aguardando","metricool_id":null}
+{
+ "publicar_em": "2026-12-03T12:15:00",
+ "tipo": "stories",
+ "origem": "Central de Marketing · vídeos do Treino de Discursiva SEFAZ-AL (30/11/2026)",
+ "ordem_arquivos": [
+  "story_video_01.mp4"
+ ],
+ "primeiro_comentario": "",
+ "status": "agendado",
+ "metricool_id": 448350272,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-5919803131708553252",
+ "agendado_em": "2026-11-30T16:53:00"
+}
