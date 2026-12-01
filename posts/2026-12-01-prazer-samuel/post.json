@@ -3,8 +3,9 @@
  "tipo": "carrossel",
  "origem": "Central — post de apresentação fixado (pedido do Samuel 01/12/2026 09h51)",
  "primeiro_comentario": "",
- "status": "agendado",
+ "status": "descartado",
  "metricool_id": 449365992,
  "agendado_em": "2026-12-01T09:58:00",
- "fixar_no_perfil": true
+ "fixar_no_perfil": true,
+ "obs": "publicado 01/12 10h05 e apagado; substituído pela v2"
 }
