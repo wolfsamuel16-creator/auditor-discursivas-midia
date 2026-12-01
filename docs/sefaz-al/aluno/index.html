@@ -36,6 +36,23 @@
   .corr .btn{grid-column:2;grid-row:1/span 3;min-height:44px;padding:10px 14px;font-size:14px}
   @media (max-width:560px){.corr li{grid-template-columns:1fr}.corr .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}}
   .corr .vazio{display:block;color:var(--suave);border-style:dashed}
+  /* avaliação da correção */
+  .aval{grid-column:1/-1;margin-top:10px;border-top:1px dashed var(--linha);padding-top:10px}
+  .aval summary{cursor:pointer;font:700 14px/1.4 Poppins,sans-serif;color:var(--laranja-esc)}
+  .aval form{margin-top:12px;gap:12px}
+  .aval fieldset{border:0;display:grid;gap:8px}
+  .aval legend{font-weight:700;font-size:15px;margin-bottom:6px}
+  .escala{display:flex;gap:6px;flex-wrap:wrap}
+  .escala label,.opcoes label{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:1.5px solid #D6CCBD;border-radius:10px;background:#fff;cursor:pointer;padding:8px 12px;min-width:44px;min-height:44px}
+  .escala input,.opcoes input{position:absolute;opacity:0;width:1px;height:1px}
+  .escala label:has(input:checked),.opcoes label:has(input:checked){border-color:var(--laranja);background:#FFF1EC;color:var(--laranja-esc)}
+  .escala label:has(input:focus-visible),.opcoes label:has(input:focus-visible){outline:3px solid var(--laranja);outline-offset:2px}
+  .opcoes{display:flex;gap:6px;flex-wrap:wrap}
+  .opcoes label{font-weight:400;font-size:14px}
+  .aval textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D6CCBD;border-radius:10px;background:#fff;width:100%;min-height:96px;resize:vertical}
+  .aval textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,78,35,.18)}
+  .aval .feito{color:var(--verde);font-size:14px;font-weight:700}
+  .aval .btn{min-height:46px}
 
   /* oferta do pacote dentro da área */
   .oferta{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px}
@@ -224,6 +241,8 @@ let tentativas = 0, timer = null;
 function agenda(ms){ clearTimeout(timer); timer = setTimeout(carregar, ms); }
 
 function desenhaLista(envios){
+  // não apaga uma avaliação que o aluno está escrevendo (a lista se atualiza sozinha)
+  if (document.querySelector(".aval details[open]")) return true;
   const ul = $("lista"); ul.innerHTML = "";
   let pendente = false;
   if (!envios || !envios.length) { ul.innerHTML = '<li class="vazio">Nenhuma redação enviada ainda.</li>'; return false; }
@@ -236,6 +255,7 @@ function desenhaLista(envios){
       s.className = "estado pronta"; s.textContent = "Devolutiva pronta" + (e.nota ? ": nota estimada " + e.nota : "");
       const a = document.createElement("a"); a.className = "btn pri"; a.href = e.pdf; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Baixar a devolutiva";
       li.appendChild(s); li.appendChild(a);
+      li.appendChild(blocoAvaliacao(e));
     } else {
       pendente = true;
       s.className = "estado espera"; s.textContent = e.situacao && e.situacao !== "entregue" ? "Situação: " + e.situacao : "Em correção: fica pronta em até 2 horas";
@@ -244,6 +264,44 @@ function desenhaLista(envios){
     ul.appendChild(li);
   });
   return pendente;
+}
+
+// ---------- avaliação de cada devolutiva ----------
+let nAval = 0;
+function blocoAvaliacao(e){
+  const box = document.createElement("div"); box.className = "aval";
+  if (e.avaliada) { box.innerHTML = '<span class="feito">✓ Você avaliou esta correção. Obrigado!</span>'; return box; }
+  const id = "av" + (++nAval);
+  const det = document.createElement("details");
+  det.innerHTML = '<summary>Avaliar esta correção</summary>' +
+    '<form novalidate>' +
+    '<fieldset><legend>De 1 a 5, quanto esta correção te ajudou?</legend><div class="escala">' +
+    [1,2,3,4,5].map(n => '<label><input type="radio" name="util" value="' + n + '">' + n + '</label>').join("") +
+    '</div></fieldset>' +
+    '<fieldset><legend>A nota estimada pareceu justa?</legend><div class="opcoes">' +
+    ["Sim, pareceu justa", "Achei alta demais", "Achei baixa demais", "Não sei dizer"].map(o => '<label><input type="radio" name="justa" value="' + o + '">' + o + '</label>').join("") +
+    '</div></fieldset>' +
+    '<label for="' + id + '">O que a correção errou, deixou de ver ou poderia explicar melhor? <small>(opcional)</small></label>' +
+    '<textarea id="' + id + '" name="texto" maxlength="2000" placeholder="Ex.: o quesito 2 considerou que eu não citei a lei, mas citei na linha 12."></textarea>' +
+    '<button class="btn pri" type="submit">Enviar avaliação</button>' +
+    '<div class="msg" role="status"></div>' +
+    '</form>';
+  const f = det.querySelector("form"), m = f.querySelector(".msg"), b = f.querySelector("button");
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.util) return msg(m, "erro", "Escolha de 1 a 5 o quanto a correção ajudou.");
+    if (!d.justa) return msg(m, "erro", "Diga se a nota estimada pareceu justa.");
+    b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await chama({ acao: "feedback", t: T, chave: e.chave, util: Number(d.util), justa: d.justa, texto: d.texto || "" });
+      if (r.ok) { box.innerHTML = ""; const ok = document.createElement("span"); ok.className = "feito"; ok.textContent = "✓ " + r.msg; box.appendChild(ok); return; }
+      msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+    } catch (err) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+    b.disabled = false; b.textContent = "Enviar avaliação";
+  });
+  box.appendChild(det);
+  return box;
 }
 
 async function carregar(){
