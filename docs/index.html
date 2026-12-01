@@ -2,93 +2,452 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samuel Wolf · Discursivas</title>
-<meta name="description" content="Discursivas de concurso: do estudo ao recurso. Aulas, materiais e análise de viabilidade gratuita.">
-<meta property="og:title" content="Samuel Wolf · Discursivas">
-<meta property="og:description" content="Aulas gratuitas de discursiva por concurso e análise de viabilidade de recurso gratuita.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel Wolf · Discursivas para concursos</title>
+<meta name="description" content="Discursivas de concurso, do estudo ao recurso: Treino de Discursiva SEFAZ-AL com correção em até 2 horas, recurso com análise de viabilidade gratuita, rodadas e aulas gratuitas.">
+<meta property="og:title" content="Samuel Wolf · Discursivas para concursos">
+<meta property="og:description" content="Treino SEFAZ-AL com correção em até 2 horas, recurso com análise gratuita e aulas grátis de discursiva.">
 <meta property="og:image" content="https://auditordiscursivas.com.br/foto.jpg">
+<meta name="theme-color" content="#2A3544">
 <link rel="icon" href="foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#2A3544;--laranja:#F04E23;--creme:#F6F2EC;--linha:#E4DDD2;--suave:#5B6676}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--creme);color:var(--navy);font-family:Lato,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
-  .topo{background:var(--navy);color:#fff;padding:28px 20px 64px;text-align:center}
-  .marca{font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--laranja)}
-  .wrap{max-width:480px;margin:0 auto;padding:0 18px 40px}
-  .perfil{margin-top:-52px;text-align:center}
-  .perfil img{width:104px;height:104px;border-radius:50%;border:4px solid var(--laranja);object-fit:cover;background:#fff}
-  h1{font-family:Poppins,sans-serif;font-weight:800;font-size:24px;margin-top:10px}
-  .sub{font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:var(--laranja);margin-top:2px}
-  .cred{list-style:none;margin:14px auto 0;font-size:14px;color:var(--suave);display:grid;gap:3px}
-  .cta{display:block;margin:24px 0 8px;background:var(--laranja);color:#fff;text-decoration:none;border-radius:16px;padding:18px 18px;text-align:center;box-shadow:0 6px 18px rgba(240,78,35,.25)}
-  .cta b{display:block;font-family:Poppins,sans-serif;font-weight:800;font-size:18px}
-  .cta span{font-size:14px;opacity:.95}
-  .nota{font-size:13px;color:var(--suave);text-align:center}
-  h2{font-family:Poppins,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:30px 0 4px;display:flex;align-items:center;gap:8px}
-  h2::before{content:"";width:18px;height:3px;background:var(--laranja);border-radius:2px}
-  .explica{font-size:14px;color:var(--suave);margin-bottom:12px}
-  .aula{width:100%;display:flex;text-decoration:none;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin-bottom:10px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .1s,border-color .1s}
-  .aula:hover{border-color:var(--laranja)}
-  .aula:active{transform:scale(.99)}
-  .aula .txt{flex:1}
-  .aula strong{display:block;font-family:Poppins,sans-serif;font-weight:700;font-size:15px}
-  .aula small{font-size:13px;color:var(--suave)}
-  .chave{font-family:Poppins,sans-serif;font-weight:800;font-size:13px;color:var(--laranja);border:2px solid var(--laranja);border-radius:8px;padding:5px 8px;white-space:nowrap}
-  .sec{display:block;text-align:center;margin-top:10px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px;text-decoration:none;color:var(--navy);font-family:Poppins,sans-serif;font-weight:700;font-size:15px}
-  footer{text-align:center;font-size:12px;color:var(--suave);margin-top:28px}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:transform .25s,opacity .25s;max-width:90%;text-align:center;z-index:9;opacity:0;visibility:hidden}
-  .toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+:root{
+  --navy:#2A3544;--tinta:#1F2835;--laranja:#F04E23;--laranja-esc:#C93A14;--pessego:#FFB59F;
+  --creme:#F6F2EC;--papel:#FFFDF8;--pauta:#D9E1EA;--linha:#E4DDD2;--suave:#5B6676;--verde:#1F7A47;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--creme);color:var(--tinta);font:17px/1.6 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.12;letter-spacing:-.015em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.oculto{display:none!important}
+.selo{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
+.selo::before{content:"";width:22px;height:3px;border-radius:2px;background:currentColor}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:20;background:rgba(42,53,68,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{font:800 15px/1 Poppins,sans-serif;letter-spacing:.03em;text-decoration:none;color:#fff;white-space:nowrap}
+.logo span{color:var(--laranja)}
+.barra nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.barra nav a{text-decoration:none;color:#d7dde6}
+.barra nav a:hover{color:#fff}
+.barra nav .entrar{color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-weight:700}
+.barra nav .entrar:hover{border-color:#fff}
+@media (max-width:760px){.barra nav .largo{display:none}}
+
+/* botões */
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:0;cursor:pointer;
+  font:700 16px/1.25 Poppins,sans-serif;border-radius:14px;padding:15px 22px;min-height:56px;transition:transform .12s,background .12s,box-shadow .12s}
+.btn small{font:400 13px/1.3 Lato,sans-serif;opacity:.9;margin-top:3px}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--laranja);color:#fff;box-shadow:0 10px 24px -10px rgba(240,78,35,.7)}
+.btn.pri:hover{background:var(--laranja-esc)}
+.btn.vazado{color:#fff;border:2px solid rgba(255,255,255,.55);background:transparent}
+.btn.vazado:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--tinta)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.acoes .btn{flex:1 1 100%}}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:56px 0 88px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;
+  background:repeating-linear-gradient(to bottom,transparent 0 33px,#fff 33px 34px);
+  -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 75%);mask-image:linear-gradient(100deg,transparent 35%,#000 75%)}
+.hero::after{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-220px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(240,78,35,.30),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:44px;align-items:center}
+@media (min-width:920px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,60px);margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--laranja);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.02em;height:.16em;background:var(--laranja);opacity:.28;border-radius:4px}
+.hero .lead{font-size:19px;color:#d7dde6;max-width:48ch;margin-bottom:28px}
+.quem-mini{display:flex;align-items:center;gap:14px;margin-top:30px}
+.quem-mini img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--laranja)}
+.quem-mini b{font-family:Poppins,sans-serif;display:block;font-size:16px}
+.quem-mini span{font-size:14px;color:#c9d2de;line-height:1.4;display:block}
+
+/* card do lançamento dentro do hero */
+.lanc{position:relative;background:var(--papel);color:var(--tinta);border-radius:22px;padding:26px 24px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);transform:rotate(-1.2deg)}
+@media (max-width:919px){.lanc{transform:none}}
+.lanc .fita{position:absolute;top:-14px;right:22px;background:var(--laranja);color:#fff;font:800 12px/1 Poppins,sans-serif;letter-spacing:.12em;padding:9px 12px;border-radius:8px;transform:rotate(3deg);box-shadow:0 8px 16px -8px rgba(240,78,35,.8)}
+.lanc .conc{font:700 13px/1.3 Poppins,sans-serif;color:var(--suave);text-transform:uppercase;letter-spacing:.08em}
+.lanc h2{font-size:26px;margin:6px 0 10px}
+.lanc p{font-size:15.5px;color:var(--suave)}
+.lanc ul{list-style:none;margin:14px 0 16px;display:grid;gap:7px;font-size:15px}
+.lanc li{display:flex;gap:10px;align-items:flex-start}
+.lanc li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--linha);padding-top:14px}
+.preco .por{font:800 38px/1 Poppins,sans-serif;color:var(--navy)}
+.preco .de{text-decoration:line-through;color:var(--suave)}
+.preco .obs{flex-basis:100%;font-size:13.5px;color:var(--suave)}
+.lanc .acoes{margin-top:16px}
+.lanc .btn{flex:1 1 180px}
+.lanc .btn.leve{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.lanc .btn.leve:hover{background:var(--navy);color:#fff}
+.contagem{margin-top:14px;font-size:14px;color:var(--suave);text-align:center}
+.contagem b{color:var(--laranja-esc);font-family:Poppins,sans-serif}
+.nota-mao{position:absolute;left:-8px;bottom:-46px;font:700 22px/1.05 Caveat,cursive;color:var(--pessego);transform:rotate(-4deg)}
+@media (max-width:919px){.nota-mao{display:none}}
+
+/* faixa de credenciais */
+.creds{background:var(--tinta);color:#c9d2de;font-size:14px}
+.creds .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:14px 20px}
+.creds b{color:#fff;font-weight:700}
+@media (max-width:560px){.creds .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:12.5px;line-height:1.3;text-align:left}.creds b{display:block;font-size:14px}.creds span{border-left:2px solid var(--laranja);padding-left:9px}}
+
+/* seções */
+.secao{padding:76px 0}
+.secao.papel{background:var(--papel);border-block:1px solid var(--linha)}
+.cab{max-width:640px;margin-bottom:34px}
+.cab h2{font-weight:800;font-size:clamp(28px,4vw,40px);margin:12px 0 10px}
+.cab p{color:var(--suave)}
+
+/* vitrine de produtos */
+.vitrine{display:grid;gap:18px}
+@media (min-width:720px){.vitrine{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.vitrine{grid-template-columns:repeat(4,1fr)}}
+.prod{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:24px 22px;text-decoration:none;
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(31,40,53,.55);border-color:#d6ccbd}
+.prod .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--creme);margin-bottom:18px}
+.prod .ico svg{width:26px;height:26px;stroke:var(--laranja);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prod .tipo{font:800 11px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.prod h3{font-size:20px;margin:8px 0 8px}
+.prod p{font-size:15px;color:var(--suave);flex:1}
+.prod .ir{margin-top:18px;font:700 15px/1 Poppins,sans-serif;color:var(--laranja-esc);display:flex;align-items:center;gap:6px}
+.prod .ir::after{content:"→";transition:transform .15s}
+.prod:hover .ir::after{transform:translateX(4px)}
+.prod.destaque{background:var(--navy);border-color:var(--navy);color:#fff}
+.prod.destaque .ico{background:rgba(255,255,255,.08)}
+.prod.destaque .tipo{color:var(--pessego)}
+.prod.destaque p{color:#c9d2de}
+.prod.destaque .ir{color:#fff}
+.tag{position:absolute;top:18px;right:18px;font:800 11px/1 Poppins,sans-serif;letter-spacing:.1em;padding:6px 9px;border-radius:999px}
+.tag.novo{background:var(--laranja);color:#fff}
+.tag.gratis{background:#E8F5EE;color:var(--verde)}
+
+/* recurso */
+.recurso{display:grid;gap:40px;align-items:start}
+@media (min-width:920px){.recurso{grid-template-columns:1fr 1fr}}
+.passos{list-style:none;counter-reset:p;display:grid;gap:22px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:46px 1fr;gap:4px 16px}
+.passos li::before{content:counter(p);grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px/46px Poppins,sans-serif;text-align:center}
+.passos h3{font-size:18px;align-self:end}
+.passos p{color:var(--suave);font-size:15.5px}
+.docs{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:26px 24px}
+.docs h3{font-size:18px;margin-bottom:4px}
+.docs .sub{font-size:14.5px;color:var(--suave);margin-bottom:14px}
+.docs ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.docs li{display:flex;gap:12px;align-items:center;font-size:15.5px;padding:10px 12px;border-radius:10px;background:var(--creme)}
+.docs li svg{flex:0 0 20px;width:20px;height:20px;stroke:var(--laranja);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.docs .btn{width:100%}
+.docs .ou{font-size:14px;color:var(--suave);text-align:center;margin-top:12px}
+
+/* gratuitos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filtros button{font:700 14px/1 Poppins,sans-serif;padding:11px 16px;border-radius:999px;border:1.5px solid #D6CCBD;background:#fff;color:var(--navy);cursor:pointer}
+@media (max-width:560px){.filtros{gap:6px}.filtros button{padding:10px 12px;font-size:13px}.prod{padding:20px 18px}.prod .ico{width:40px;height:40px;margin-bottom:12px}.secao{padding:60px 0}}
+.filtros button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bloco-tit{font:800 13px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:28px 0 12px}
+.lista{display:grid;gap:12px}
+@media (min-width:720px){.lista{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.lista{grid-template-columns:1fr 1fr 1fr}}
+.item{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;text-decoration:none;transition:border-color .12s,transform .12s}
+.item:hover{border-color:var(--laranja);transform:translateY(-2px)}
+.item .pdf{flex:0 0 42px;height:52px;border-radius:6px;background:var(--creme);border:1px solid var(--linha);display:grid;place-items:center;font:800 10px/1 Poppins,sans-serif;color:var(--laranja);position:relative}
+.item .pdf::before{content:"";position:absolute;top:-1px;right:-1px;border:7px solid transparent;border-top-color:var(--creme);border-right-color:var(--creme);box-shadow:-1px 1px 0 var(--linha)}
+.item .txt{flex:1;min-width:0}
+.item strong{display:block;font:700 15.5px/1.3 Poppins,sans-serif}
+.item small{display:block;font-size:13.5px;color:var(--suave);line-height:1.35;margin-top:2px}
+.item .tri{font:800 10px/1 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);border:1px solid var(--linha);border-radius:999px;padding:5px 8px;white-space:nowrap}
+
+/* samuel */
+.sobre{display:grid;gap:30px;align-items:center}
+@media (min-width:860px){.sobre{grid-template-columns:220px 1fr}}
+.sobre img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid var(--laranja);box-shadow:0 20px 40px -20px rgba(31,40,53,.6)}
+.sobre h2{font-size:clamp(28px,4vw,38px);margin:10px 0 12px}
+.sobre p{color:var(--suave);max-width:62ch}
+.marcos{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.marcos li{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font:700 14px/1.2 Poppins,sans-serif;color:var(--navy)}
+
+/* rodapé */
+.rodape{background:var(--navy);color:#c9d2de;padding:48px 0 120px;font-size:15px}
+@media (min-width:760px){.rodape{padding-bottom:48px}}
+.rodape .wrap{display:grid;gap:26px}
+@media (min-width:760px){.rodape .wrap{grid-template-columns:1.2fr 1fr 1fr}}
+.rodape h3{color:#fff;font-size:15px;margin-bottom:10px}
+.rodape a{color:#c9d2de;text-decoration:none;display:block;padding:3px 0}
+.rodape a:hover{color:#fff}
+.rodape .fim{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:13px}
+
+/* barra fixa no celular */
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(31,40,53,.97);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;transform:translateY(110%);transition:transform .25s}
+.fixo.on{transform:none}
+.fixo .btn{flex:1;padding:8px 6px;min-height:50px;font-size:14.5px}
+@media (min-width:760px){.fixo{display:none}}
+
+/* entrada suave */
+.surge{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.surge.vis{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<header class="topo"><div class="marca">AUDITOR DISCURSIVAS</div></header>
-<main class="wrap">
-  <section class="perfil">
-    <img src="foto.jpg" alt="Samuel Wolf">
-    <h1>Samuel Wolf</h1>
-    <div class="sub">Discursivas para concursos</div>
-    <ul class="cred">
-      <li>Engenheiro pelo ITA</li>
-      <li>Auditor de Controle Externo do TCE-RJ</li>
-      <li>Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</li>
-    </ul>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="#topo">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Menu">
+      <a class="largo" href="#produtos">Produtos</a>
+      <a class="largo" href="#recurso">Recurso</a>
+      <a class="largo" href="#gratis">Grátis</a>
+      <a class="entrar" href="sefaz-al/entrar/">Área do aluno</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="selo">Discursivas para concursos</span>
+      <h1>Da primeira linha <em>ao recurso.</em></h1>
+      <p class="lead">Treino com correção no padrão da banca, recurso contra a nota da discursiva e material gratuito para você escrever melhor.</p>
+      <div class="acoes">
+        <a class="btn pri" href="sefaz-al/">Treino SEFAZ-AL<small>Correção em até 2 horas</small></a>
+        <a class="btn vazado" href="#recurso">Recebeu a nota?<small>Análise de viabilidade gratuita</small></a>
+      </div>
+      <div class="quem-mini">
+        <img src="foto.jpg" alt="Samuel Wolf" width="58" height="58">
+        <div><b>Samuel Wolf</b><span>Engenheiro pelo ITA · Auditor de Controle Externo do TCE-RJ</span></div>
+      </div>
+    </div>
+
+    <article class="lanc" aria-labelledby="t-lanc">
+      <span class="fita" id="fita">LANÇAMENTO</span>
+      <p class="conc">SEFAZ-AL · Auditor Fiscal · Cebraspe</p>
+      <h2 id="t-lanc">Treino de Discursiva SEFAZ-AL</h2>
+      <p>Escreva à mão, envie a foto e receba a devolutiva no formato do Cebraspe.</p>
+      <ul>
+        <li>Aula de método + 10 temas inéditos</li>
+        <li>10 correções e 10 reescritas, em até 2 horas</li>
+        <li>Nota estimada por quesito e parágrafo reescrito</li>
+        <li>R$ 50 de desconto no recurso da SEFAZ-AL</li>
+      </ul>
+      <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span><span class="obs" id="precoObs">Pré-estreia até 09/12 · depois, R$ 147 · Pix ou cartão</span></div>
+      <div class="acoes">
+        <a class="btn pri" href="sefaz-al/#pacote">Quero o pacote</a>
+        <a class="btn leve" href="sefaz-al/gratis/">Teste grátis</a>
+      </div>
+      <p class="contagem" id="contagem">Prova discursiva em <b>10/01/2027</b></p>
+      <span class="nota-mao" aria-hidden="true">1ª correção é grátis ↗</span>
+    </article>
+  </div>
+</section>
+
+<div class="creds"><div class="wrap">
+  <span><b>ITA</b> · Engenheiro</span>
+  <span><b>TCE-RJ</b> · Auditor de Controle Externo</span>
+  <span><b>SEFAZ-RS</b> · Nomeado Auditor Fiscal</span>
+  <span><b>SEFIN Manaus</b> · Nomeado Auditor Fiscal</span>
+</div></div>
+
+<main>
+  <section class="secao" id="produtos">
+    <div class="wrap">
+      <div class="cab surge">
+        <span class="selo">Produtos</span>
+        <h2>Tudo o que você precisa para a discursiva</h2>
+        <p>Do treino antes da prova ao recurso depois da nota.</p>
+      </div>
+      <div class="vitrine">
+        <a class="prod destaque surge" href="sefaz-al/">
+          <span class="tag novo">NOVO</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+          <span class="tipo">Treino · SEFAZ-AL</span>
+          <h3>Treino de Discursiva com correção</h3>
+          <p>10 temas inéditos no padrão Cebraspe, 10 correções e 10 reescritas. Devolutiva em PDF em até 2 horas.</p>
+          <span class="ir" id="irTreino">A partir de R$ 67</span>
+        </a>
+        <a class="prod surge" href="#recurso">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="tipo">Serviço</span>
+          <h3>Recurso de discursiva</h3>
+          <p>Recebeu a nota e acha que merecia mais? Primeiro a análise de viabilidade, gratuita. Você só paga se decidir seguir.</p>
+          <span class="ir">Enviar minha prova</span>
+        </a>
+        <a class="prod surge" href="#rodadas">
+          <span class="tag gratis">GRÁTIS</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span>
+          <span class="tipo">Toda semana</span>
+          <h3>Rodadas de Discursiva</h3>
+          <p>Mini-aula e 2 temas inéditos com espelho e texto definitivo. Trilhas Controle, Fiscal e Policial.</p>
+          <span class="ir">Ver as rodadas</span>
+        </a>
+        <a class="prod surge" href="#aulas">
+          <span class="tag gratis">GRÁTIS</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/></svg></span>
+          <span class="tipo">PDF</span>
+          <h3>Aulas por concurso</h3>
+          <p>Como a banca corrige, o que costuma cair e como montar a resposta. Abre na hora, sem cadastro.</p>
+          <span class="ir">Ver as aulas</span>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <a class="cta" href="https://forms.gle/zVCxX76bcE7frtS58" target="_blank" rel="noopener">
-    <b>Recebeu a nota da discursiva?</b>
-    <span>Envie sua prova para a análise de viabilidade gratuita</span>
-  </a>
-  <p class="nota">Você só paga se decidir seguir depois da análise. Prefere conversar? Mande RECURSO no direct do @auditor_discursivas.</p>
+  <section class="secao papel" id="recurso">
+    <div class="wrap recurso">
+      <div>
+        <div class="cab surge">
+          <span class="selo">Recurso de discursiva</span>
+          <h2>A nota não veio? Vamos ver se cabe recurso.</h2>
+          <p>Cada questão, peça ou redação é analisada contra o padrão de resposta e o espelho da banca.</p>
+        </div>
+        <ol class="passos surge">
+          <li><h3>Envie a sua prova</h3><p>Pelo formulário, com os documentos ao lado.</p></li>
+          <li><h3>Receba a análise de viabilidade</h3><p>Gratuita. Você fica sabendo onde há argumento para recorrer.</p></li>
+          <li><h3>Decida se segue</h3><p>Só paga se quiser o recurso. O texto fica pronto antes do fim do prazo da banca.</p></li>
+        </ol>
+      </div>
+      <div class="docs surge">
+        <h3>O que enviar</h3>
+        <p class="sub">Não precisa transcrever a sua resposta.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Folha de resposta</li>
+          <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h4"/></svg>Espelho com a nota por quesito</li>
+          <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11l2 2 4-4"/></svg>Padrão de resposta da banca</li>
+          <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7"/></svg>Enunciado da questão</li>
+        </ul>
+        <a class="btn pri" href="https://forms.gle/zVCxX76bcE7frtS58" target="_blank" rel="noopener">Enviar para a análise gratuita</a>
+        <p class="ou">Prefere conversar? Mande <b>RECURSO</b> no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>Rodadas de Discursiva</h2>
-  <p class="explica">Treino gratuito toda semana: mini-aula + 2 temas inéditos com espelho e texto definitivo. Trilhas Controle, Fiscal e Policial.</p>
-  <div id="rodadas">
-    <!-- RODADAS: a mais nova no topo -->
-    <a class="aula" href="rodadas/policial-1.pdf" target="_blank" rel="noopener"><div class="txt"><strong>Rodada 1 · Policial</strong><small>Medidas protetivas de urgência · Câmeras corporais</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="rodadas/fiscal-1.pdf" target="_blank" rel="noopener"><div class="txt"><strong>Rodada 1 · Fiscal</strong><small>Reforma tributária (IBS, CBS e IS) · Planejamento × evasão</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="rodadas/controle-1.pdf" target="_blank" rel="noopener"><div class="txt"><strong>Rodada 1 · Controle</strong><small>Controle externo e interno · Governança pública</small></div><span class="chave">ABRIR PDF</span></a>
-  </div>
+  <section class="secao" id="gratis">
+    <div class="wrap">
+      <div class="cab surge">
+        <span class="selo">Gratuito</span>
+        <h2>Rodadas e aulas em PDF</h2>
+        <p>Toque e o PDF abre na hora. Filtre pela sua área.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por área">
+        <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-f="controle" aria-pressed="false">Controle</button>
+        <button type="button" data-f="fiscal" aria-pressed="false">Fiscal</button>
+        <button type="button" data-f="policial" aria-pressed="false">Policial</button>
+      </div>
 
-  <h2>Aulas gratuitas</h2>
-  <p class="explica">Toque no concurso e a aula abre na hora, em PDF.</p>
+      <p class="bloco-tit" id="rodadas">Rodadas de Discursiva · a mais nova primeiro</p>
+      <div class="lista" id="listaRodadas">
+        <!-- RODADAS: a mais nova no topo; data-a = controle | fiscal | policial -->
+        <a class="item" data-a="policial" href="rodadas/policial-1.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>Rodada 1 · Policial</strong><small>Medidas protetivas de urgência · Câmeras corporais</small></span></a>
+        <a class="item" data-a="fiscal" href="rodadas/fiscal-1.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>Rodada 1 · Fiscal</strong><small>Reforma tributária (IBS, CBS e IS) · Planejamento × evasão</small></span></a>
+        <a class="item" data-a="controle" href="rodadas/controle-1.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>Rodada 1 · Controle</strong><small>Controle externo e interno · Governança pública</small></span></a>
+      </div>
 
-  <div id="aulas">
-    <a class="aula" href="aulas/cgu.pdf" target="_blank" rel="noopener"><div class="txt"><strong>CGU 2026</strong><small>Auditor Federal de Finanças e Controle · Cebraspe</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="aulas/tcdf.pdf" target="_blank" rel="noopener"><div class="txt"><strong>TCDF 2026</strong><small>Analista · Cebraspe</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="aulas/tcema.pdf" target="_blank" rel="noopener"><div class="txt"><strong>TCE-MA 2026</strong><small>Auditor Estadual de Controle Externo · Cebraspe</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="aulas/sefazsp.pdf" target="_blank" rel="noopener"><div class="txt"><strong>SEFAZ-SP 2026</strong><small>APOFP · FCC</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="https://drive.google.com/file/d/1tUPO8FGRP6Jb3Qf-9yTwg4sNPtgK5RZo/view" target="_blank" rel="noopener"><div class="txt"><strong>PM-PE e PC-PE 2026</strong><small>Soldado, Agente e Escrivão (redação) · AOCP e Cebraspe</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="https://drive.google.com/file/d/1p-ajI3t_ONnkMXRi8XAM4XcmMnBOov9e/view" target="_blank" rel="noopener"><div class="txt"><strong>PM-SC 2026</strong><small>Soldado (redação) · Instituto AOCP</small></div><span class="chave">ABRIR PDF</span></a>
-    <a class="aula" href="aulas/sefazal.pdf" target="_blank" rel="noopener"><div class="txt"><strong>SEFAZ-AL 2026</strong><small>Auditor Fiscal · Cebraspe</small></div><span class="chave">ABRIR PDF</span></a>
-  </div>
+      <p class="bloco-tit" id="aulas">Aulas por concurso</p>
+      <div class="lista" id="listaAulas">
+        <!-- AULAS: data-a = controle | fiscal | policial -->
+        <a class="item" data-a="controle" href="aulas/cgu.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>CGU 2026</strong><small>Auditor Federal de Finanças e Controle · Cebraspe</small></span><span class="tri">Controle</span></a>
+        <a class="item" data-a="controle" href="aulas/tcdf.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>TCDF 2026</strong><small>Analista · Cebraspe</small></span><span class="tri">Controle</span></a>
+        <a class="item" data-a="controle" href="aulas/tcema.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>TCE-MA 2026</strong><small>Auditor Estadual de Controle Externo · Cebraspe</small></span><span class="tri">Controle</span></a>
+        <a class="item" data-a="fiscal" href="aulas/sefazsp.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>SEFAZ-SP 2026</strong><small>APOFP · FCC</small></span><span class="tri">Fiscal</span></a>
+        <a class="item" data-a="fiscal" href="aulas/sefazal.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>SEFAZ-AL 2026</strong><small>Auditor Fiscal · Cebraspe</small></span><span class="tri">Fiscal</span></a>
+        <a class="item" data-a="policial" href="https://drive.google.com/file/d/1tUPO8FGRP6Jb3Qf-9yTwg4sNPtgK5RZo/view" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>PM-PE e PC-PE 2026</strong><small>Soldado, Agente e Escrivão (redação) · AOCP e Cebraspe</small></span><span class="tri">Policial</span></a>
+        <a class="item" data-a="policial" href="https://drive.google.com/file/d/1p-ajI3t_ONnkMXRi8XAM4XcmMnBOov9e/view" target="_blank" rel="noopener"><span class="pdf">PDF</span><span class="txt"><strong>PM-SC 2026</strong><small>Soldado (redação) · Instituto AOCP</small></span><span class="tri">Policial</span></a>
+      </div>
+    </div>
+  </section>
 
-  <a class="sec" href="https://www.instagram.com/auditor_discursivas/">Acompanhe no Instagram: novas aulas saem lá</a>
-
-  <footer>@auditor_discursivas</footer>
+  <section class="secao papel" id="samuel">
+    <div class="wrap sobre surge">
+      <img src="foto.jpg" alt="Samuel Wolf" width="200" height="200">
+      <div>
+        <span class="selo">Quem corrige e recorre</span>
+        <h2>Samuel Wolf</h2>
+        <p>Engenheiro pelo ITA e Auditor de Controle Externo do TCE-RJ. Passou por discursivas de controle e de fisco e hoje trabalha com elas do outro lado: corrige, analisa espelhos e escreve recursos para concurseiros de diversas bancas.</p>
+        <ul class="marcos">
+          <li>Engenheiro · ITA</li>
+          <li>Auditor · TCE-RJ</li>
+          <li>Nomeado · SEFAZ-RS</li>
+          <li>Nomeado · SEFIN Manaus</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#topo" style="display:inline-block;margin-bottom:12px">AUDITOR <span>DISCURSIVAS</span></a>
+      <p>Discursivas para concursos, do estudo ao recurso.</p>
+    </div>
+    <div>
+      <h3>Produtos</h3>
+      <a href="sefaz-al/">Treino de Discursiva SEFAZ-AL</a>
+      <a href="#recurso">Recurso de discursiva</a>
+      <a href="#gratis">Rodadas e aulas gratuitas</a>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <a href="sefaz-al/entrar/">Área do aluno</a>
+      <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">Instagram @auditor_discursivas</a>
+      <a href="https://forms.gle/zVCxX76bcE7frtS58" target="_blank" rel="noopener">Enviar prova para análise</a>
+    </div>
+    <p class="fim">© 2026 Auditor Discursivas · auditordiscursivas.com.br</p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo">
+  <a class="btn pri" href="sefaz-al/">Treino SEFAZ-AL</a>
+  <a class="btn navy" href="#recurso" style="border:1.5px solid rgba(255,255,255,.35)">Recebi a nota</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const agora = new Date();
+
+// preço do Treino SEFAZ-AL: pré-estreia R$ 67 até 09/12/2026; R$ 147 a partir de 10/12 (Brasília) — igual à página /sefaz-al
+if (agora >= new Date("2026-12-10T00:00:00-03:00")) {
+  $("precoDe").classList.add("oculto");
+  $("precoPor").textContent = "R$ 147";
+  $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago";
+  $("irTreino").textContent = "Ver o pacote";
+  $("fita").textContent = "NOVO";
+}
+// contagem até a prova (10/01/2027)
+const dias = Math.ceil((new Date("2027-01-10T08:00:00-03:00") - agora) / 864e5);
+if (dias > 1) $("contagem").innerHTML = "Faltam <b>" + dias + " dias</b> para a discursiva (10/01/2027)";
+else if (dias === 1) $("contagem").innerHTML = "A discursiva é <b>amanhã</b>";
+else $("contagem").textContent = "Prova discursiva aplicada em 10/01/2027";
+
+// filtro por área
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".lista .item").forEach(i => i.classList.toggle("oculto", f !== "todas" && i.dataset.a !== f));
+}));
+
+// barra fixa no celular depois do topo
+const fixo = $("fixo"), heroFim = () => $("topo").getBoundingClientRect().bottom;
+addEventListener("scroll", () => fixo.classList.toggle("on", heroFim() < 0), { passive: true });
+
+// entrada suave
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".surge").forEach(el => io.observe(el));
+} else document.querySelectorAll(".surge").forEach(el => el.classList.add("vis"));
+</script>
 </body>
 </html>
