@@ -7,8 +7,12 @@
   "2026-12-03T12:25:00"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
- "stories_metricool": [],
- "observacao": "Só a arte: o vídeo já está agendado em posts/2026-12-03-story-treino-discursiva-sefazal (12h15)."
+ "stories_metricool": [
+  449952005
+ ],
+ "observacao": "Só a arte: o vídeo já está agendado em posts/2026-12-03-story-treino-discursiva-sefazal (12h15).",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=2925769826203160354",
+ "agendado_em": "2026-12-01T16:29:00"
 }
