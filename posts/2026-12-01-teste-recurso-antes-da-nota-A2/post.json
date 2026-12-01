@@ -1,0 +1,37 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-12-01T19:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-17-reel-recurso-antes-da-nota",
+ "gancho": "Não está no padrão? / Não pontua.",
+ "isAiGenerated": false,
+ "montagem": {
+  "trechos": [
+   [
+    51.85,
+    58.95
+   ],
+   [
+    6.45,
+    13.35
+   ],
+   [
+    13.7,
+    27.0
+   ],
+   [
+    59.45,
+    76.3
+   ],
+   [
+    76.45,
+    78.83
+   ]
+  ],
+  "duracao": 46.6,
+  "enquadramento": "punch-in alternado 116/110/118/113% com posições diferentes, ancorado no topo (títulos queimados inteiros); cartão final 100%; gancho no peito"
+ }
+}
