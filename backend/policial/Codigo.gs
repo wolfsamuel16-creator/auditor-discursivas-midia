@@ -233,9 +233,9 @@ function area_(d) {
   var envios = enviosDo_(c.email);
   var linha = CONC[c.concurso] ? CONC[c.concurso].linha : 'civil';
   return { ok: true, nome: primeiro_(c.nome), email: c.email, pago: c.status === 'pago', pendente: pendente,
-    gratisUsada: envios.some(function (e) { return e.gratis; }), temSenha: !!c.hash,
+    gratisUsada: envios.some(function (e) { return e.gratis && !e.descartada; }), temSenha: !!c.hash,
     concurso: c.concurso, cargo: c.cargo, linha: linha, preco: preco_(c.concurso || 'PC-PE'),
-    envios: envios.map(function (e) { delete e.gratis; return e; }) };
+    envios: envios.map(function (e) { delete e.gratis; delete e.descartada; return e; }) };
 }
 
 function enviosDo_(email) {
@@ -251,7 +251,7 @@ function enviosDo_(email) {
       var sit = String(v[11] || 'na fila'), pdf = String(v[13] || '');
       return { tema: String(v[7]), versao: String(v[8]), quando: quando_(v[0]), pronta: sit === 'entregue' && !!pdf,
         nota: String(v[12] || ''), pdf: pdf, situacao: sit, chave: String(v[1]), avaliada: !!avaliadas[String(v[1])],
-        gratis: String(v[7]).indexOf('Amostra grátis') === 0 };
+        gratis: String(v[7]).indexOf('Amostra grátis') === 0, descartada: sit.indexOf('descartada') === 0 };
     });
 }
 
@@ -273,7 +273,7 @@ function envio_(d) {
   } else cargo = cargo || c.cargo || '';
   var fotos = (d.fotos || []).slice(0, 4);
   if (!fotos.length) return { ok: false, erro: 'Anexe a foto da folha da sua redação.' };
-  var envios = enviosDo_(c.email);
+  var envios = enviosDo_(c.email).filter(function (e) { return !e.descartada; });
   if (gratis && envios.some(function (e) { return e.gratis; })) return { ok: false, erro: 'Você já usou a sua correção grátis. Para continuar treinando, compre o pacote.' };
   if (!gratis) {
     var mesmos = envios.filter(function (e) { return e.tema === tema && e.versao === versao; });
