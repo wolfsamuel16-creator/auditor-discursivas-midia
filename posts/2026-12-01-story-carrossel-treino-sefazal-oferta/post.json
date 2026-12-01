@@ -1,11 +1,17 @@
 {
- "publicar_em": "2026-12-01T15:15:00",
+ "publicar_em": "2026-12-03T15:15:00",
  "tipo": "stories",
  "origem": "Central de Marketing · divulgação do Treino de Discursiva SEFAZ-AL (30/11/2026)",
  "ordem_arquivos": [
   "story_01.png"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": null,
+ "publicar_em_original": "2026-12-01T15:15:00",
+ "stories_metricool": [
+  449204332
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6506927438666120357",
+ "agendado_em": "2026-12-01T08:58:00"
 }

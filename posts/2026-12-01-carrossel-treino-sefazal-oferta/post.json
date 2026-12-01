@@ -1,8 +1,12 @@
 {
- "publicar_em": "2026-12-01T15:00:00",
+ "publicar_em": "2026-12-03T15:00:00",
  "tipo": "carrossel",
  "origem": "Central de Marketing · divulgação do Treino de Discursiva SEFAZ-AL (30/11/2026) · ângulo OFERTA",
  "primeiro_comentario": "📌 Mande SEFAZ ALAGOAS no direct e faça a 1ª correção grátis. Não apareceu a resposta? Olhe em \"Solicitações de mensagem\".",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 449204288,
+ "publicar_em_original": "2026-12-01T15:00:00",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=5584199836706687442",
+ "agendado_em": "2026-12-01T08:58:00",
+ "observacao": "Remarcado para o lançamento de 03/12 15h pela Central de Marketing (01/12 08h01); legenda sincronizada com o Metricool"
 }

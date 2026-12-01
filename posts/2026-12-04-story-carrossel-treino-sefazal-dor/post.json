@@ -6,6 +6,11 @@
   "story_01.png"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": null,
+ "stories_metricool": [
+  449204414
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=630069693567811625",
+ "agendado_em": "2026-12-01T08:58:00"
 }
