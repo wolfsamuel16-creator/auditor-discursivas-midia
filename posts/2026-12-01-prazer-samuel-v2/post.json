@@ -1,8 +1,10 @@
 {
- "publicar_em": "2026-12-01T11:20:00",
+ "publicar_em": "2026-12-01T11:15:00",
  "tipo": "carrossel",
  "origem": "Central — v2 do post de apresentação, slide 2 com fotos da família (pedido do Samuel 01/12/2026 11h03); substitui posts/2026-12-01-prazer-samuel (apagado do Instagram)",
  "primeiro_comentario": "",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 449465914,
+ "agendado_em": "2026-12-01T11:05:00",
+ "fixar_no_perfil": true
 }
