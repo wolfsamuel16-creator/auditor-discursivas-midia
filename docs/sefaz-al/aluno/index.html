@@ -198,8 +198,8 @@
         <li>10 temas inéditos, com 10 correções e 10 reescritas</li>
         <li>R$ 50 de desconto no recurso da discursiva da SEFAZ-AL</li>
       </ul>
-      <div class="preco" id="ofPreco">R$ 67<s>R$ 97</s></div>
-      <p style="font-size:14px;margin-bottom:16px" id="ofObs">Pré-estreia até 09/12/2026 (a partir de 10/12, R$ 97). Pix ou cartão, pelo Mercado Pago.</p>
+      <div class="preco" id="ofPreco">R$ 67<s>R$ 147</s></div>
+      <p style="font-size:14px;margin-bottom:16px" id="ofObs">Pré-estreia até 09/12/2026 (a partir de 10/12, R$ 147). Pix ou cartão, pelo Mercado Pago.</p>
       <button class="btn pri" type="button" id="btnComprar">Comprar o pacote</button>
       <div class="msg" id="mComprar" role="status" style="margin-top:12px"></div>
     </div>
@@ -223,7 +223,7 @@ async function chama(dados){
 const mostrar = (id, sim) => $(id).classList.toggle("oculto", !sim);
 
 // preço vigente
-if (new Date() >= new Date("2026-12-10T00:00:00-03:00")) { $("ofPreco").textContent = "R$ 97"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
+if (new Date() >= new Date("2026-12-10T00:00:00-03:00")) { $("ofPreco").textContent = "R$ 147"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
 
 // sessão: salva neste aparelho no login (ou trazida pelo retorno do Mercado Pago)
 const q = new URLSearchParams(location.search);

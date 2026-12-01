@@ -203,8 +203,8 @@
       </div>
 
       <div class="painel compra">
-        <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 97</span></div>
-        <p class="prazo" id="precoObs">Preço de pré-estreia até 09/12/2026 (a partir de 10/12, R$ 97). Pix ou cartão, pelo Mercado Pago.</p>
+        <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span></div>
+        <p class="prazo" id="precoObs">Preço de pré-estreia até 09/12/2026 (a partir de 10/12, R$ 147). Pix ou cartão, pelo Mercado Pago.</p>
         <form id="fComprar" novalidate>
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
           <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
@@ -288,12 +288,12 @@ const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xs
 const AREA = "aluno/?t=";
 const $ = id => document.getElementById(id);
 
-// preço vigente: pré-estreia de 03 a 09/12/2026; R$ 97 a partir de 10/12 (Brasília)
+// preço vigente: pré-estreia de 03 a 09/12/2026; R$ 147 a partir de 10/12 (Brasília)
 if (new Date() >= new Date("2026-12-10T00:00:00-03:00")) {
   $("precoDe").classList.add("oculto");
-  $("precoPor").textContent = "R$ 97";
+  $("precoPor").textContent = "R$ 147";
   $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago.";
-  $("fixoPreco").textContent = "R$ 97";
+  $("fixoPreco").textContent = "R$ 147";
 }
 
 // barra fixa no celular, depois do topo e fora da área de compra

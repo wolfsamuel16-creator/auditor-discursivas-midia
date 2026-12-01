@@ -43,7 +43,7 @@ AUTOR = f'''<div class="slide dark" data-n="05">{top(5)}
    <ul><li>🎓 Engenheiro pelo ITA</li><li>🏛️ Auditor de Controle Externo do TCE-RJ</li><li>💼 Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</li></ul></div></div>
   <div class="sub" style="margin-top:40px">Correção por IA com a minha supervisão, treinada com <b>centenas de provas e recursos</b> que eu já analisei. A nota é estimada: serve para você ver onde está perdendo ponto antes da prova.</div>
  </div>
- <div class="cta"><div class="a">Mande <b>SEFAZ ALAGOAS</b> 👇</div><div class="b">Pré-estreia: R$ 67 só até 09/12 (depois, R$ 97).</div></div>
+ <div class="cta"><div class="a">Mande <b>SEFAZ ALAGOAS</b> 👇</div><div class="b">Pré-estreia: R$ 67 só até 09/12 (depois, R$ 147).</div></div>
  <div class="rod"><span>@auditor_discursivas</span><b>salve e compartilhe</b></div>
 </div>'''
 
@@ -75,7 +75,7 @@ A = f'''
    <div class="c"><span>✓</span><div><b>Aula de método:</b> como fazer a discursiva da SEFAZ-AL</div></div>
    <div class="c"><span>✓</span><div><b>Padrão de resposta</b> e proposta de solução de cada tema</div></div>
   </div>
-  <div class="dica">Pré-estreia só até 09/12. Depois, <b>R$ 97</b>.</div>
+  <div class="dica">Pré-estreia só até 09/12. Depois, <b>R$ 147</b>.</div>
  </div>
  {ROD}
 </div>
@@ -109,7 +109,7 @@ A = f'''
  <div class="corpo">
   <div class="eb">Teste antes de comprar</div>
   <div class="h2" style="margin-top:18px">A 1ª correção<br>é <span>grátis</span></div>
-  <div class="preco2"><div class="p">R$ 67</div><div class="t">Treino SEFAZ Alagoas<br>10 temas + 10 correções<br><small>pré-estreia até 09/12 · depois R$ 97 · Pix ou cartão</small></div></div>
+  <div class="preco2"><div class="p">R$ 67</div><div class="t">Treino SEFAZ Alagoas<br>10 temas + 10 correções<br><small>pré-estreia até 09/12 · depois R$ 147 · Pix ou cartão</small></div></div>
   <div class="autor" style="margin-top:44px"><div class="foto">SW</div>
    <div><div class="n">Samuel Wolf</div>
    <ul><li>🎓 Engenheiro pelo ITA</li><li>🏛️ Auditor de Controle Externo do TCE-RJ</li><li>💼 Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</li></ul></div></div>
@@ -161,7 +161,7 @@ B = f'''
    <div class="c"><span>✓</span><div><b>Aula de método</b>, padrão de resposta e proposta de solução</div></div>
   </div>
  </div>
- <div class="cta preco"><div class="a">1ª correção <b>grátis</b></div><div class="b">Pré-estreia até 09/12 (depois, R$ 97) · Pix ou cartão</div></div>
+ <div class="cta preco"><div class="a">1ª correção <b>grátis</b></div><div class="b">Pré-estreia até 09/12 (depois, R$ 147) · Pix ou cartão</div></div>
  {ROD}
 </div>
 {AUTOR}'''
