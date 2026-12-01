@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-01T19:30:00",
  "tipo_versao": "A",
  "reel_original": "posts/2026-11-17-reel-recurso-antes-da-nota",
@@ -33,5 +33,9 @@
   ],
   "duracao": 46.6,
   "enquadramento": "punch-in alternado 116/110/118/113% com posições diferentes, ancorado no topo (títulos queimados inteiros); cartão final 100%; gancho no peito"
- }
+ },
+ "metricool_id": 449173836,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-5367461234195476678",
+ "agendado_em": "2026-12-01T07:38:00",
+ "shareTrialAutomatically": false
 }

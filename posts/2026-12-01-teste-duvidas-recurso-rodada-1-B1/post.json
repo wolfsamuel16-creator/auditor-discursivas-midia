@@ -2,12 +2,12 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-01T16:30:00",
  "tipo_versao": "B",
  "reel_original": "posts/2026-11-24-reel-duvidas-recurso-rodada-1",
  "gancho": "Recurso precisa de / texto acadêmico?",
- "isAiGenerated": false,
+ "isAiGenerated": true,
  "montagem": {
   "trechos": [
    [
@@ -33,5 +33,10 @@
   ],
   "duracao": 28.7,
   "enquadramento": "uma ideia (dúvida 2); punch-in alternado 114/110/118/112% com posições diferentes, ancorado no topo (títulos e legendas queimados inteiros); cartão final 100%; gancho no peito"
- }
+ },
+ "metricool_id": 449173805,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1153465791941329927",
+ "agendado_em": "2026-12-01T07:38:00",
+ "shareTrialAutomatically": false,
+ "observacao": "original tem cena de apoio gerada no Kling"
 }
