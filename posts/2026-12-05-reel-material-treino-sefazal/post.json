@@ -3,7 +3,9 @@
  "tipo": "reel",
  "origem": "Central de Marketing · vídeo 'por dentro do material' do Treino SEFAZ-AL (gravado pelo Samuel em 01/12/2026)",
  "primeiro_comentario": "📌 Mande SEFAZ ALAGOAS no direct e faça a 1ª correção grátis. Não apareceu a resposta? Olhe em \"Solicitações de mensagem\".",
- "status": "aguardando",
- "metricool_id": null,
- "capa": "capa.jpg"
+ "status": "agendado",
+ "metricool_id": 449421510,
+ "capa": "capa.jpg",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-5642889856040417895",
+ "agendado_em": "2026-12-01T10:36:00"
 }
