@@ -24,6 +24,10 @@
   .fatos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#c9d2de}
   .fatos b{color:#fff}
   @media (max-width:640px){.topo .acoes .btn{width:100%}}
+  .video-como{justify-self:center;width:100%;max-width:360px}
+  .video-como video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .video-como p{margin:12px 0 0;font-size:14px;color:#c9d1dc;text-align:center}
+  .video-como .btn{display:block;width:100%;margin-top:14px;color:#fff;text-align:center}
   .palco{position:relative;padding:8px 18px 30px 8px;max-width:470px;justify-self:center;width:100%}
 
   /* como funciona: linha do tempo */
@@ -115,27 +119,12 @@
       <p class="fatos"><span><b>Prova:</b> 10/01/2027</span><span><b>Formato:</b> 4 questões de até 30 linhas</span><span><b>Correção:</b> IA com supervisão do Samuel</span></p>
     </div>
 
-    <div class="palco" aria-hidden="true">
-      <div class="folha">
-        <div class="cab">Questão 1: créditos adicionais</div>
-        <ol>
-          <li><i class="tr" style="width:92%"></i></li>
-          <li><i class="tr" style="width:86%"></i></li>
-          <li><span class="marca" style="width:44%;display:block"><i class="tr" style="width:100%"></i></span></li>
-          <li><i class="tr" style="width:95%"></i></li>
-          <li><i class="tr" style="width:58%"></i></li>
-          <li><i class="tr" style="width:90%"></i></li>
-          <li class="sub"><i class="tr" style="width:88%"></i></li>
-          <li><i class="tr" style="width:93%"></i></li>
-          <li><i class="tr" style="width:72%"></i></li>
-          <li><i class="tr" style="width:89%"></i></li>
-          <li><i class="tr" style="width:40%"></i></li>
-        </ol>
-        <p class="nota-mao" style="right:-6px;top:72px">concordância: −0,25</p>
-        <p class="nota-mao" style="left:56px;bottom:68px">faltou classificar pelo art. 41 da Lei 4.320</p>
-        <div class="nota-quesito">Quesito 2.1<b>1,50 de 2,50</b>nota estimada</div>
-      </div>
-      <p class="legenda-folha">Exemplo das marcações da devolutiva</p>
+    <div class="video-como">
+      <video controls playsinline preload="metadata" poster="video/como-funciona-capa.jpg">
+        <source src="video/como-funciona.mp4" type="video/mp4">
+      </video>
+      <p>Assista: como funciona e tudo o que você recebe (2 min)</p>
+      <a class="btn contorno" href="gratis/">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
     </div>
   </div>
 </section>
