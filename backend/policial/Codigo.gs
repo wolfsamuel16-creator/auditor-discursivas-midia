@@ -392,7 +392,8 @@ function pacote_(d) {
   var usados = usados_(), alvoNome = sem_(pagador).split(' ');
   var achou = r.results.filter(function (p) {
     if (usados[String(p.id)] || VALORES_OK.indexOf(Math.round(p.transaction_amount)) < 0) return false;
-    if (p.external_reference && porToken_(p.external_reference)) return false; // já é de outra conta do site
+    if (p.external_reference) return false; // pagamento de checkout de site (este ou o da SEFAZ-AL): libera pelo próprio checkout
+    if (/sefaz/i.test(String(p.description || ''))) return false; // pacote SEFAZ-AL
     var pe = String((p.payer && p.payer.email) || '').toLowerCase();
     if (pe && pe === email) return true;
     var nm = sem_([(p.payer && p.payer.first_name) || '', (p.payer && p.payer.last_name) || '',
@@ -460,6 +461,9 @@ function configurar() {
     pasta.addEditor('wolfsamuel16@gmail.com');
     p.setProperty('PASTA_ID', pasta.getId());
   }
+  if (!p.getProperty('PDF_CIVIL')) p.setProperty('PDF_CIVIL', '1Lr_NLSUMSxDmIaylSI0rLinNqU4Qx2Yy');
+  if (!p.getProperty('PDF_MILITAR')) p.setProperty('PDF_MILITAR', '1BhG7_rLmw7fj4whIERB-I76qww0ZM3Ke');
+  console.log('PDFs acessíveis: ' + DriveApp.getFileById(p.getProperty('PDF_CIVIL')).getName() + ' | ' + DriveApp.getFileById(p.getProperty('PDF_MILITAR')).getName());
   console.log('Planilha: ' + planilha_().getUrl());
   console.log('Pasta: ' + DriveApp.getFolderById(p.getProperty('PASTA_ID')).getUrl());
   console.log('MP_TOKEN configurado: ' + (p.getProperty('MP_TOKEN') ? 'sim' : 'NÃO'));
