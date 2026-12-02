@@ -1,0 +1,34 @@
+{
+ "publicar_em": "2026-12-02T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-19-teste-stories-fiscal-controle-A1",
+ "gancho": "Qualquer formação serve / no controle externo?",
+ "isAiGenerated": false,
+ "montagem": {
+  "trechos": [
+   [
+    40.33,
+    47.38
+   ],
+   [
+    1.55,
+    6.2
+   ],
+   [
+    16.55,
+    26.6
+   ],
+   [
+    47.45,
+    50.1
+   ]
+  ],
+  "duracao": 24.5,
+  "enquadramento": "abre pela frase 'qualquer área, independente da formação'; punch-in alternado 110/108/110% com caixinha da pergunta inteira; cartão final 100%; gancho embaixo, abaixo da legenda queimada"
+ },
+ "observacao": "13h já ocupado por Reel de teste agendado em 25/11 (Esqueleto/rascunho) — hoje sem tipo D",
+ "status": "aguardando"
+}
