@@ -30,5 +30,9 @@
   "enquadramento": "abre pela frase 'qualquer área, independente da formação'; punch-in alternado 110/108/110% com caixinha da pergunta inteira; cartão final 100%; gancho embaixo, abaixo da legenda queimada"
  },
  "observacao": "13h já ocupado por Reel de teste agendado em 25/11 (Esqueleto/rascunho) — hoje sem tipo D",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 450762477,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=6523196037224550398",
+ "agendado_em": "2026-12-02T07:36:00",
+ "shareTrialAutomatically": false
 }

@@ -33,5 +33,9 @@
   "duracao": 30.4,
   "enquadramento": "abre pelo 'cada achado tem critério, condição, causa e efeito'; punch-in 115/110/118/112%, títulos e quadros do topo inteiros; cartão final 100%; gancho no rodapé"
  },
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 450762537,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6456078674636159620",
+ "agendado_em": "2026-12-02T07:36:00",
+ "shareTrialAutomatically": false
 }

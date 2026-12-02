@@ -1,6 +1,6 @@
 Achado de auditoria: o que você estuda é o que eu faço no TCE-RJ.
 .
-No relatório, cada achado tem critério, condição, causa e efeito. É a mesma estrutura que cai no seu concurso.
+No relatório, cada achado tem critério, condição, causa e efeito. É o que você estuda para o seu concurso.
 .
 Sou engenheiro e trabalho com auditoria de obras públicas. A pergunta é direta: o que foi pago foi executado? A gente compara projeto, medição e o que está em campo, e tudo vira evidência: foto, medida, documento.
 .
