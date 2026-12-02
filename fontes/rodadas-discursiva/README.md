@@ -50,3 +50,33 @@ Exceção da Rodada 1: anúncio sobe seg 16/11 18h47 (a semana 09–15/11 já es
 - Mini-aulas prontas: areas/controle.py, areas/fiscal.py (base: aulas SEFAZ-SP 2026 e SEFAZ-AL 2026) e areas/policial.py (base: aula PM-SC 2026; criada em 25/11/2026).
 - Policial 1 (27/11/2026): Tema 1 recortado para "Desafios para a efetividade das medidas protetivas de urgência" (a aula PM-SC já tinha o papel da PM na violência doméstica; incorpora Lei 14.994/2024 e Lei 15.125/2025). Carrossel às 21h (story 21h15) porque 27/11 já tinha carrossel às 18h e Reel às 19h30 — quando 19h30 também estiver ocupado, usar o próximo horário livre à noite.
 - Modelo de carrossel mais recente: carrossel/policial-1.html.
+
+## Calendário vigente (regra do Samuel, 26/11/2026 — substitui a tabela acima a partir da rodada 4)
+4 trilhas em rodízio: Controle → Fiscal → Policial → **Tribunais** (TRT, TRE, TRF — Analista e Técnico Judiciário). Publicação sexta 18h, story 18h15, Reel no dia seguinte 12h (fora da grade). Controle/Fiscal/Policial seguem os temas da tabela acima na ordem da trilha (rodada n da trilha = linha n da trilha).
+| # | Data | Trilha | Rodada | Temas |
+|---|---|---|---|---|
+| 4 | 04/12/2026 | Tribunais | 1 | Terceirização na Administração e responsabilidade subsidiária (estudo de caso) · IA no Judiciário (redação) — publicada 19h30 (story 19h45) e Reel 05/12 13h30, por causa de outros posts no horário |
+| 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal |
+| 6 | 18/12/2026 | Fiscal | 2 | Transação tributária · Conformidade cooperativa |
+| 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Susp e crime organizado · Saúde mental do policial |
+| 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | a pesquisar |
+| 9 | 08/01/2027 | Controle | 3 | |
+| 10 | 15/01/2027 | Fiscal | 3 | |
+| 11 | 22/01/2027 | Policial | 3 | |
+| 12 | 29/01/2027 | Tribunais | 3 | |
+| 13 | 05/02/2027 | Controle | 4 | |
+| 14 | 12/02/2027 | Fiscal | 4 | |
+| 15 | 19/02/2027 | Policial | 4 | |
+| 16 | 26/02/2027 | Tribunais | 4 | |
+Depois, o rodízio continua semanal (sexta) com os temas restantes e temas novos pesquisados.
+
+## Trilha Tribunais (criada em 02/12/2026, Rodada 4)
+- `areas/tribunais.py`: NOME "Tribunais", PALAVRA "TRIBUNAIS", PADRAO_BANCA "padrão FCC". Mini-aula: dois formatos (estudo de caso para Área Judiciária/Oficial de Justiça; redação para os demais), grade pública da redação FCC (Tema 7,00 = recorte 2,00 + interpretação 2,00 + progressão 3,00; norma-padrão 3,00), roteiro de 4 passos e o parágrafo resposta + fundamento + aplicação. Base: Edital n.º 01/2026 do TRT-4 (FCC; prova 31/01/2027), lido para a aula TRT-4 (Drive: Campanhas/Aulas PDF/2026-11-28 - Aula TRT-4, fontes.md).
+- Escolha dos temas da Rodada 1 (Tribunais): concurso de tribunal mais próximo = TRT-4 (FCC), que cobra estudo de caso (códigos 01 e 02) e redação (03 a 23). Por isso, 1 tema de cada formato, sem repetir os da aula TRT-4 (execução/grupo econômico, oficial de justiça, desconexão). Tema 1: terceirização e responsabilidade subsidiária — STF, Tema 1.118 (RE 1.298.647, 12/2/2025; ficha "Informação à sociedade" do STF), Lei 14.133/2021, art. 121 (legjur, texto conferido), Súmula 331 do TST. Tema 2: IA no Judiciário — Resolução CNJ n.º 615/2025 (atos.cnj.jus.br/atos/detalhar/6001: arts. 10, 19 e 33).
+- Nas próximas rodadas da trilha, alternar TRT (trabalhista), TRE (eleitoral) e TRF (administrativo/processual) e conferir o edital do tribunal mais próximo em concursos.md.
+- `build_aula.py` (02/12/2026): texto fala em 4 trilhas; capa sem "de 5"; `apresentacao=None` omite o quesito de apresentação (espelho FCC); `aspectos=[]` + `extra` para redação sem itens.
+- Palavra TRIBUNAIS → auditordiscursivas.com.br/rodadas/tribunais.pdf. Inrō: cenários "RODADAS TRIBUNAIS · Comentários" (43325) e "· Resposta em story" (43326), ligados pela Central de Marketing.
+- Modelo de carrossel mais recente: carrossel/tribunais-1.html (não existe controle-1-anuncio.html; usar este).
+
+## Anúncio (regra de 29/11/2026 — substitui a regra de R$ 100/rodada acima)
+Cada rodada ganha UM anúncio de 10 dias, cerca de R$ 150 no total, com o carrossel E o Reel no mesmo anúncio (Gerenciador, "Usar posts existentes", objetivo Mensagens). A tarefa "Rodadas de Discursiva" só registra a linha PLANEJADO na planilha; quem sobe, aumenta e pausa é a tarefa "Anúncios · acompanhamento diário".

@@ -59,13 +59,13 @@ add(f'''<section class="capa"><div class="barra"></div><div class="wm">AUDITOR D
 <div class="sub">{A_.SUBTITULO} Uma mini-aula de método e dois temas inéditos, cada um com padrão de resposta, espelho de correção e texto definitivo completo.</div>
 <div class="tag">{A_.PUBLICO}</div>
 <div class="data">{html.escape(C.TEMAS[0]['curto'])} · {html.escape(C.TEMAS[1]['curto'])}</div>
-<div class="rod"><span>Trilha {A_.NOME} · Rodada {C.N_AREA} de 5 · {C.DATA}</span><span>@auditor_discursivas</span></div></section>''')
+<div class="rod"><span>Trilha {A_.NOME} · Rodada {C.N_AREA} · {C.DATA}</span><span>@auditor_discursivas</span></div></section>''')
 
 # POR QUE
 add(f'''<section class="pb"><span class="eyebrow">Antes de começar</span><h2 class="sec">Como funcionam as Rodadas</h2>
 {AUTOR}
 <p>Eu sou o Samuel. Passei por concursos com prova discursiva e hoje, além do trabalho de auditor, ajudo concurseiros a escrever melhor na prova, com aulas e com recursos contra a nota da discursiva.</p>
-<p>As <b>Rodadas de Discursiva</b> são um treino semanal e gratuito, em três trilhas: <b>Controle</b>, <b>Fiscal</b> e <b>Policial</b>. Toda semana sai uma rodada nova, alternando as trilhas, com o mesmo formato: uma mini-aula curta de método e <b>dois temas inéditos</b>, cada um com o padrão de resposta, o espelho de correção e um <b>texto definitivo</b> completo para você comparar com o seu.</p>
+<p>As <b>Rodadas de Discursiva</b> são um treino semanal e gratuito, em quatro trilhas: <b>Controle</b>, <b>Fiscal</b>, <b>Policial</b> e <b>Tribunais</b>. Toda semana sai uma rodada nova, alternando as trilhas, com o mesmo formato: uma mini-aula curta de método e <b>dois temas inéditos</b>, cada um com o padrão de resposta, o espelho de correção e um <b>texto definitivo</b> completo para você comparar com o seu.</p>
 <table class="trilha"><thead><tr><th>Etapa</th><th>O que fazer</th></tr></thead><tbody>
 <tr><td>1</td><td>Leia a mini-aula ({A_.NOME.lower()}): como a banca cobra e o parágrafo que pontua.</td></tr>
 <tr><td>2</td><td>Leia só o enunciado do Tema 1, cronometre e escreva à mão, numa folha de {C.TEMAS[0]['linhas']} linhas.</td></tr>
@@ -88,15 +88,19 @@ for i, t in enumerate(C.TEMAS, 1):
 <div class="eixo"><b>Assunto:</b> {t['eixo']}. Enunciado inédito, elaborado para treino no {A_.PADRAO_BANCA}.</div>
 <div class="enun"><span class="eyebrow">Questão · inédita · {A_.PADRAO_BANCA} · {t['linhas']} linhas</span>
 {textos}
-<p class="comando">{t['comando']}</p><ol>{aspectos}</ol></div>
+<p class="comando">{t['comando']}</p>{'<ol>'+aspectos+'</ol>' if aspectos else ''}{t.get('extra','')}</div>
 <div class="pare">Pare aqui. Planeje e escreva a sua resposta em até {t['linhas']} linhas, cronometrando cerca de {t['minutos']} minutos, antes de virar a página. A solução começa na próxima página.</div>
 </section>''')
     esq = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in t['esqueleto'])
     pad = ''.join(f'<tr><td class="k">{a}</td><td>{ul(b)}</td></tr>' for a, b in t['padrao'])
-    esp = '<tr><td class="q">1</td><td>Apresentação e estrutura textual: legibilidade, respeito às margens e indicação de parágrafos</td><td>0,00 a ' + t['apresentacao'] + '</td></tr>'
+    if t.get('apresentacao'):
+        esp = '<tr><td class="q">1</td><td>Apresentação e estrutura textual: legibilidade, respeito às margens e indicação de parágrafos</td><td>0,00 a ' + t['apresentacao'] + '</td></tr>'
+        pref = '2.'
+    else:
+        esp = ''; pref = ''
     for q, (desc, conceitos, pts) in enumerate(t['espelho'], 1):
         cc = ''.join(f'<p class="cc">{c}</p>' for c in conceitos)
-        esp += f'<tr><td class="q">2.{q}</td><td><b>{desc}</b>{cc}</td><td>{pts}</td></tr>'
+        esp += f'<tr><td class="q">{pref}{q}</td><td><b>{desc}</b>{cc}</td><td>{pts}</td></tr>'
     add(f'''<section class="pb sol"><h3 style="margin-top:0">Tema {i} · Como montar o esqueleto</h3>
 <table class="esq"><thead><tr><th>Parágrafo</th><th>Palavras-chave do rascunho</th></tr></thead><tbody>{esq}</tbody></table>
 <h3>Padrão de resposta (do curso)</h3>
