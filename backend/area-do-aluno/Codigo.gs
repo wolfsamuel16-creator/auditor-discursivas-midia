@@ -477,6 +477,53 @@ function emailLiberado_(c, p) {
   if (!c.hash) enviarRedefinicao_(c, true);
 }
 
+// ------------------------------------------------------------------ reembolsos (acionador de hora em hora)
+/**
+ * Só LÊ o Mercado Pago: não devolve dinheiro. O estorno é feito pelo Samuel no Mercado Pago.
+ * Para cada pagamento da aba Pagamentos (últimos 60 dias) que o Mercado Pago mostra como devolvido
+ * (refunded / charged_back): matrícula volta a "gratis" (pode comprar de novo), "liberado em" vira
+ * "reembolsado em …", envios ainda na fila são descartados, e o aluno recebe um e-mail.
+ */
+function verificarReembolsos() {
+  var a = aba_('Pagamentos'), n = a.getLastRow();
+  if (n < 2) return;
+  var linhas = a.getRange(2, 1, n - 1, 7).getValues(), limite = new Date().getTime() - 60 * 24 * 3600 * 1000;
+  linhas.forEach(function (v, i) {
+    var id = String(v[0]), origem = String(v[6] || '');
+    if (!id || origem.indexOf('reembolsado') >= 0) return;
+    if (v[3] && new Date(v[3]).getTime() < limite) return;
+    var pg = mp_('get', '/v1/payments/' + encodeURIComponent(id));
+    if (!pg || !pg.status) return;
+    var total = Number(pg.transaction_amount || 0), devolvido = Number(pg.transaction_amount_refunded || 0);
+    var integral = pg.status === 'refunded' || pg.status === 'charged_back' || (total > 0 && devolvido >= total);
+    if (!integral) return;
+    var email = String(v[1]).toLowerCase(), p = String(v[5]), dia = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy');
+    trava_(function () {
+      a.getRange(i + 2, 7).setValue((origem ? origem + ' · ' : '') + 'reembolsado ' + dia);
+      var m = matricula_(email, p);
+      if (m && m.status === 'pago') { gravaMat_(m, 3, 'gratis'); gravaMat_(m, 7, 'reembolsado em ' + dia); }
+      var e = aba_('Envios'), ne = e.getLastRow();
+      if (ne >= 2) e.getRange(2, 1, ne - 1, 12).getValues().forEach(function (x, j) {
+        var sit = String(x[11] || 'na fila');
+        if (String(x[2]).toLowerCase() === email && String(x[4]) === p && String(x[7]).indexOf('Amostra grátis') !== 0 &&
+            sit !== 'entregue' && sit.indexOf('descartada') !== 0) e.getRange(j + 2, 12).setValue('descartada · reembolso');
+      });
+    });
+    var c = porEmail_(email);
+    if (c && TREINOS[p]) {
+      try { emailReembolso_(c, p, total); } catch (err) { console.error('e-mail de reembolso: ' + err); }
+    }
+    console.log('Reembolso registrado: ' + id + ' · ' + p);
+  });
+}
+function emailReembolso_(c, p, valor) {
+  email_(c.email, 'Reembolso confirmado · ' + TREINOS[p].titulo,
+    '<p>Olá, ' + esc_(primeiro_(c.nome)) + '! O seu pedido de cancelamento foi atendido e o reembolso de R$ ' + Math.round(valor) +
+    ' já foi feito pelo Mercado Pago, pelo mesmo meio de pagamento (no Pix, cai na conta de origem; no cartão, aparece na fatura, no prazo do banco).</p>' +
+    '<p>O acesso ao pacote do ' + esc_(TREINOS[p].titulo) + ' foi encerrado. A sua conta continua ativa: se quiser voltar a treinar, é só comprar de novo pela sua área.</p>' +
+    botao_(SITE + '/entrar/', 'Entrar na área do aluno'));
+}
+
 // ------------------------------------------------------------------ instalação (rodar pelo editor)
 function configurar() {
   var p = props_();
