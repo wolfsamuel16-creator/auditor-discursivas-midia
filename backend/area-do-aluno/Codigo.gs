@@ -31,7 +31,7 @@ var TREINOS = {
       'Clusterização e regras de associação na seleção de contribuintes', 'Big Data, data lake e dados abertos × sigilo fiscal']
   },
   'PC-PE': {
-    nome: 'PC-PE', titulo: 'Treino de Redação PC-PE', banca: 'Cebraspe', vitrine: 'pc-pe', preAte: '2026-12-21',
+    nome: 'PC-PE', titulo: 'Treino de Redação PC-PE', banca: 'Cebraspe', vitrine: 'pc-pe', preAte: '2026-12-16',
     pdfProp: 'PDF_CIVIL', arquivo: 'Treino de Redação - Polícia Civil - aula e temas.pdf', cargos: ['Agente', 'Escrivão'],
     gratis: 'Amostra grátis · Tráfico de pessoas',
     temas: ['A PEC da Segurança Pública e o Susp na Constituição', 'Gestão por resultados: metas, dados e monitoramento',
@@ -41,7 +41,7 @@ var TREINOS = {
       'Controle de armas de fogo e violência armada', 'Subnotificação, confiança e atendimento à vítima']
   },
   'PM-PE': {
-    nome: 'PM-PE', titulo: 'Treino de Redação PM-PE', banca: 'Instituto AOCP', vitrine: 'pm-pe', preAte: '2027-01-11',
+    nome: 'PM-PE', titulo: 'Treino de Redação PM-PE', banca: 'Instituto AOCP', vitrine: 'pm-pe', preAte: '2026-12-16',
     pdfProp: 'PDF_MILITAR', arquivo: 'Treino de Redação - Polícia Militar - aula e temas.pdf', cargos: ['Soldado', '2º Tenente'], cargoObrigatorio: true,
     gratis: 'Amostra grátis · Abandono escolar no ensino médio',
     temas: ['Feminicídio', 'Golpes digitais', 'Racismo', 'Crianças e adolescentes no ambiente digital',

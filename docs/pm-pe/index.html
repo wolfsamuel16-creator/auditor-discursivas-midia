@@ -208,7 +208,7 @@
 
       <div class="painel compra">
         <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span></div>
-        <p class="prazo" id="precoObs">Preço de pré-estreia até 11/01/2027 (a partir de 12/01, R$ 147). Pix ou cartão, pelo Mercado Pago.</p>
+        <p class="prazo" id="precoObs">Preço de pré-estreia até 16/12/2026 (a partir de 17/12, R$ 147). Pix ou cartão, pelo Mercado Pago.</p>
         <form id="fComprar" novalidate>
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
           <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
@@ -288,14 +288,14 @@
   <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
 </div>
 
-<script src="/treinos.js?v=1"></script>
+<script src="/treinos.js?v=2"></script>
 <script>
 const TREINO = "PM-PE";
 const AREA = "/aluno/?treino=" + TREINO;
 const $ = id => document.getElementById(id);
 
-// preço vigente: pré-estreia até 11/01/2027; R$ 147 a partir de 12/01 (Brasília)
-if (new Date() >= new Date("2027-01-12T00:00:00-03:00")) {
+// preço vigente: pré-estreia até 16/12/2026; R$ 147 a partir de 17/12 (Brasília)
+if (new Date() >= new Date("2026-12-17T00:00:00-03:00")) {
   $("precoDe").classList.add("oculto");
   $("precoPor").textContent = "R$ 147";
   $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago.";
