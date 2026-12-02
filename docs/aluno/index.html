@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Minha área · Auditor Discursivas</title>
+<link rel="icon" href="/foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sefaz-al/estilo.css?v=5">
+<style>
+  .topo{background:var(--navy);color:#fff;padding:38px 0 44px}
+  .topo .lead{font-size:18px;color:#d7dde6;margin-top:12px;max-width:52ch}
+  .plano{display:inline-block;margin-top:14px;font:700 13px/1 Poppins,sans-serif;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#d7dde6}
+  .plano.pago{background:rgba(31,122,71,.25);color:#b9ecd0}
+  .bloco{padding:34px 0;border-bottom:1px solid var(--linha)}
+  .bloco:last-of-type{border-bottom:0}
+  .bloco h2{font-size:24px}
+  .explica{color:var(--suave);margin-bottom:16px}
+  .giro{width:40px;height:40px;border-radius:50%;border:4px solid var(--linha);border-top-color:var(--laranja);animation:g 1s linear infinite;margin:6px auto 14px}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .centro{text-align:center}
+  .centro .btn{margin-top:8px}
+
+  /* correções */
+  .corr{list-style:none;display:grid;gap:10px}
+  .corr li{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;display:grid;gap:4px 14px;grid-template-columns:1fr auto;align-items:center}
+  .corr .tema{font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+  .corr .meta{color:var(--suave);font-size:14px;grid-column:1}
+  .corr .estado{grid-column:1;font-size:14px;font-weight:700}
+  .corr .estado.espera{color:#8A5A00}
+  .corr .estado.pronta{color:var(--verde)}
+  .corr .btn{grid-column:2;grid-row:1/span 3;min-height:44px;padding:10px 14px;font-size:14px}
+  @media (max-width:560px){.corr li{grid-template-columns:1fr}.corr .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}}
+  .corr .vazio{display:block;color:var(--suave);border-style:dashed}
+  /* avaliação da correção */
+  .aval{grid-column:1/-1;margin-top:10px;border-top:1px dashed var(--linha);padding-top:10px}
+  .aval summary{cursor:pointer;font:700 14px/1.4 Poppins,sans-serif;color:var(--laranja-esc)}
+  .aval form{margin-top:12px;gap:12px}
+  .aval fieldset{border:0;display:grid;gap:8px}
+  .aval legend{font-weight:700;font-size:15px;margin-bottom:6px}
+  .escala{display:flex;gap:6px;flex-wrap:wrap}
+  .escala label,.opcoes label{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:1.5px solid #D6CCBD;border-radius:10px;background:#fff;cursor:pointer;padding:8px 12px;min-width:44px;min-height:44px}
+  .escala input,.opcoes input{position:absolute;opacity:0;width:1px;height:1px}
+  .escala label:has(input:checked),.opcoes label:has(input:checked){border-color:var(--laranja);background:#FFF1EC;color:var(--laranja-esc)}
+  .escala label:has(input:focus-visible),.opcoes label:has(input:focus-visible){outline:3px solid var(--laranja);outline-offset:2px}
+  .opcoes{display:flex;gap:6px;flex-wrap:wrap}
+  .opcoes label{font-weight:400;font-size:14px}
+  .aval textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D6CCBD;border-radius:10px;background:#fff;width:100%;min-height:96px;resize:vertical}
+  .aval textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,78,35,.18)}
+  .aval .feito{color:var(--verde);font-size:14px;font-weight:700}
+  .aval .btn{min-height:46px}
+
+  /* oferta do pacote dentro da área */
+  .oferta{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px}
+  .oferta p{color:#c9d2de}
+  .oferta ul{list-style:none;display:grid;gap:8px;margin:14px 0 18px;color:#e6ebf2;font-size:16px}
+  .oferta li{padding-left:16px;border-left:3px solid var(--laranja)}
+  .oferta .preco{font:800 36px/1 Poppins,sans-serif;margin:4px 0}
+  .oferta .preco s{font:400 17px Lato,sans-serif;color:#aeb8c6;margin-left:8px}
+  .usada{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:18px;color:var(--suave)}
+  .guarde{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:20px;font-size:15px;color:var(--suave)}
+  .guarde b{color:var(--tinta);font-family:Poppins,sans-serif}
+  /* treinos */
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .aba{font:700 14px/1 Poppins,sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#d7dde6;cursor:pointer;min-height:44px}
+  .aba.ativa{background:#fff;color:var(--navy);border-color:#fff}
+  .aba small{font:400 12px Lato,sans-serif;margin-left:6px;opacity:.8}
+  .cat{display:grid;gap:10px}
+  .cat .item{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+  .cat .item b{font-family:Poppins,sans-serif}
+  .cat .item span{color:var(--suave);font-size:14px}
+  .cat .item .btn{grid-row:span 2}
+  .treino-cab{margin-top:26px;line-height:1.4;font:700 13px/1.4 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
+</style>
+
+</head>
+<body>
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="/">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos"><a href="#catalogoBox">Treinos</a><a href="#" id="sair">Sair</a></nav>
+  </div>
+</header>
+<section class="topo">
+  <div class="wrap estreito">
+    <h1 id="titulo" style="font-size:clamp(28px,4.4vw,40px)">Sua área do aluno</h1>
+    <p class="lead" id="sub">Carregando…</p>
+    <div class="abas" id="abas" role="tablist" aria-label="Seus treinos"></div>
+  </div>
+</section>
+
+<main class="wrap estreito">
+
+  <section id="espera" class="oculto bloco">
+    <div class="painel centro">
+      <div class="giro"></div>
+      <h2 id="esperaTit">Confirmando o seu pagamento…</h2>
+      <p class="explica" id="esperaTxt">Leva alguns segundos. Não precisa fazer nada: o pacote é liberado aqui mesmo.</p>
+      <button class="btn claro" type="button" id="btnVoltarArea">Voltar para a minha área</button>
+    </div>
+  </section>
+
+  <section id="erro" class="oculto bloco">
+    <div class="painel">
+      <h2>Entre de novo</h2>
+      <p class="explica" id="erroTxt">Sua sessão expirou. Entre com o seu e-mail e senha.</p>
+      <a class="btn pri" href="/entrar/">Entrar</a>
+    </div>
+  </section>
+
+  <section class="bloco oculto" id="senhaBox">
+    <div class="painel">
+      <h2 style="font-size:22px">Crie a sua senha</h2>
+      <p class="explica">Sua conta ainda não tem senha. Crie agora para entrar depois com o seu e-mail e esta senha.</p>
+      <form id="fSenha" novalidate>
+        <label>Nova senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
+        <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
+        <button class="btn pri" type="submit">Salvar a senha</button>
+        <div class="msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloco oculto" id="semTreino">
+    <h2>Escolha o seu treino</h2>
+    <p class="explica">Adicione o treino do seu concurso para fazer a correção grátis. Todos os treinos ficam nesta mesma área.</p>
+  </section>
+
+  <div id="painelTreino" class="oculto">
+    <p class="treino-cab" id="treinoCab"></p>
+
+    <!-- quem ainda não comprou este treino: correção grátis -->
+    <div id="areaGratis" class="oculto">
+      <section class="bloco" id="gratis">
+        <h2>Correção grátis</h2>
+        <div id="gratisLivre">
+          <p class="explica" id="gratisExplica"></p>
+          <a class="btn claro" id="gratisPdf" href="#" target="_blank" rel="noopener" style="margin-bottom:18px">Baixar o tema e a folha (PDF)</a>
+          <form id="fGratis" class="painel" novalidate>
+            <label class="cargo">Seu cargo<select name="cargo"></select></label>
+            <label class="arquivo">
+              <input type="file" accept="image/*,application/pdf" multiple data-mini="miniG">
+              <b>Tirar foto ou escolher arquivo</b>
+              <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
+              <div class="miniaturas" id="miniG"></div>
+            </label>
+            <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso do meu texto para a correção e o envio da devolutiva.</span></label>
+            <button class="btn pri cheio" type="submit">Enviar para a correção grátis</button>
+            <div class="msg" role="status"></div>
+          </form>
+        </div>
+        <p class="usada oculto" id="gratisUsada">Você já usou a correção grátis deste treino. A devolutiva está logo abaixo, em “Suas correções”.</p>
+      </section>
+    </div>
+
+    <!-- quem comprou este treino -->
+    <div id="areaPaga" class="oculto">
+      <section class="bloco">
+        <h2>Material do pacote</h2>
+        <p class="explica" id="materialTxt"></p>
+        <button class="btn pri" id="btnPdf" type="button">Baixar o material (PDF)</button>
+        <div class="msg" id="mPdf" role="status" style="margin-top:12px"></div>
+      </section>
+      <section class="bloco" id="enviar">
+        <h2>Enviar um texto</h2>
+        <p class="explica" id="enviarTxt"></p>
+        <form id="fPacote" class="painel" novalidate>
+          <label class="cargo">Seu cargo<select name="cargo"></select></label>
+          <label>Tema<select name="tema" id="selTema" required></select></label>
+          <label>É a primeira versão ou a reescrita?
+            <select name="versao">
+              <option>1ª versão</option>
+              <option>Reescrita (depois da devolutiva)</option>
+            </select>
+          </label>
+          <label class="arquivo">
+            <input type="file" accept="image/*,application/pdf" multiple data-mini="miniP">
+            <b>Tirar foto ou escolher arquivo</b>
+            <span>A folha inteira, de cima, com boa luz. Até 4 fotos ou um PDF.</span>
+            <div class="miniaturas" id="miniP"></div>
+          </label>
+          <label class="check"><input type="checkbox" name="autorizo"> <span>Autorizo o uso do meu texto para a correção e o envio da devolutiva.</span></label>
+          <button class="btn pri cheio" type="submit">Enviar para correção</button>
+          <div class="msg" role="status"></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="bloco" id="correcoes">
+      <h2>Suas correções</h2>
+      <p class="explica">Cada devolutiva fica guardada aqui para baixar quando quiser.</p>
+      <ul class="corr" id="lista"></ul>
+    </section>
+
+    <section class="bloco oculto" id="ofertaBox">
+      <div class="oferta">
+        <h2 style="font-size:24px">Treine até a prova com o pacote</h2>
+        <p>Tudo fica nesta mesma área, com o mesmo e-mail e senha.</p>
+        <ul id="ofLista"></ul>
+        <div class="preco" id="ofPreco">R$ 67<s>R$ 147</s></div>
+        <p style="font-size:14px;margin-bottom:16px" id="ofObs"></p>
+        <button class="btn pri" type="button" id="btnComprar">Comprar o pacote</button>
+        <div class="msg" id="mComprar" role="status" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bloco oculto" id="catalogoBox">
+    <h2 style="font-size:22px">Outros treinos</h2>
+    <p class="explica">Adicione o treino de outro concurso na mesma conta. Cada um tem a sua correção grátis.</p>
+    <div class="cat" id="catalogo"></div>
+    <div class="msg" id="mCat" role="status" style="margin-top:12px"></div>
+  </section>
+
+  <section class="bloco oculto" id="guardeBox">
+    <div class="guarde"><b>Para voltar depois:</b> entre em auditordiscursivas.com.br/entrar com o seu e-mail e senha. Neste aparelho você continua conectado até tocar em “Sair”. Dúvidas: responda ao e-mail da devolutiva ou chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</div>
+  </section>
+
+  <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
+</main>
+
+<script src="/treinos.js?v=1"></script>
+<script>
+const $ = id => document.getElementById(id);
+function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+async function chama(dados){
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+  return r.json();
+}
+const mostrar = (id, sim) => $(id).classList.toggle("oculto", !sim);
+
+// sessão: salva neste aparelho no login (ou trazida pelo retorno do Mercado Pago)
+const q = new URLSearchParams(location.search);
+const ref = (q.get("external_reference") || "").split("|");
+let T = q.get("t") || ref[0] || "";
+let ATUAL = q.get("treino") || ref[1] || "";
+try { if (T) localStorage.setItem("aluno_t", T); else T = localStorage.getItem("aluno_t") || ""; } catch (e) {}
+try { if (!ATUAL) ATUAL = localStorage.getItem("aluno_treino") || ""; } catch (e) {}
+let pagando = q.has("collection_status") || q.has("payment_id") || q.has("status");
+try { if (sessionStorage.getItem("aluno_pagando") === "1") pagando = true; } catch (e) {}
+if (location.search) history.replaceState(null, "", location.pathname);
+if (!T) location.replace("/entrar/" + (ATUAL ? "?treino=" + encodeURIComponent(ATUAL) : ""));
+function sair(){ try { localStorage.removeItem("aluno_t"); sessionStorage.removeItem("aluno_pagando"); } catch (e) {} location.replace("/entrar/"); }
+$("sair").addEventListener("click", ev => { ev.preventDefault(); sair(); });
+function paraDePagar(){ pagando = false; try { sessionStorage.removeItem("aluno_pagando"); } catch (e) {} }
+
+let R = null, tentativas = 0, timer = null, desenhado = "";
+function agenda(ms){ clearTimeout(timer); timer = setTimeout(carregar, ms); }
+const precoAgora = t => (new Date() >= new Date(TREINOS[t].preAte + "T23:59:59-03:00")) ? 147 : 67;
+
+function opcoes(sel, lista, vazio){ sel.innerHTML = ""; if (vazio) { const o = document.createElement("option"); o.value = ""; o.textContent = vazio; sel.appendChild(o); } lista.forEach(x => { const o = document.createElement("option"); o.textContent = x; sel.appendChild(o); }); }
+
+function desenhaAbas(){
+  const ab = $("abas"); ab.innerHTML = "";
+  R.treinos.forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "aba" + (t.treino === ATUAL ? " ativa" : "");
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", t.treino === ATUAL ? "true" : "false");
+    b.textContent = TREINOS[t.treino] ? TREINOS[t.treino].curto : t.treino;
+    const s = document.createElement("small"); s.textContent = t.pago ? "pacote" : "grátis"; b.appendChild(s);
+    b.addEventListener("click", () => { ATUAL = t.treino; try { localStorage.setItem("aluno_treino", ATUAL); } catch (e) {} desenhado = ""; desenha(); });
+    ab.appendChild(b);
+  });
+}
+
+function desenhaCatalogo(){
+  const cat = $("catalogo"); cat.innerHTML = "";
+  const tenho = new Set(R.treinos.map(t => t.treino));
+  const outros = Object.keys(TREINOS).filter(k => !tenho.has(k));
+  mostrar("catalogoBox", outros.length > 0);
+  outros.forEach(k => {
+    const C = TREINOS[k], div = document.createElement("div"); div.className = "item";
+    const b = document.createElement("b"); b.textContent = C.titulo; div.appendChild(b);
+    const bt = document.createElement("button"); bt.type = "button"; bt.className = "btn claro"; bt.textContent = "Adicionar"; div.appendChild(bt);
+    const s = document.createElement("span"); s.textContent = C.sub; div.appendChild(s);
+    bt.addEventListener("click", async () => {
+      bt.disabled = true; bt.textContent = "Adicionando…";
+      try { const r = await chama({ acao: "matricular", t: T, treino: k }); if (r.ok) { ATUAL = k; try { localStorage.setItem("aluno_treino", k); } catch (e) {} desenhado = ""; await carregar(); window.scrollTo({ top: 0, behavior: "smooth" }); return; } msg($("mCat"), "erro", r.erro || "Não deu certo."); }
+      catch (e) { msg($("mCat"), "erro", "Sem conexão. Tente de novo."); }
+      bt.disabled = false; bt.textContent = "Adicionar";
+    });
+    cat.appendChild(div);
+  });
+}
+
+function desenhaTreino(t){
+  const C = TREINOS[t.treino];
+  $("treinoCab").textContent = C.titulo + " · " + C.sub;
+  // textos e listas só mudam quando troca de treino (para não apagar o que o aluno preencheu)
+  if (desenhado !== t.treino) {
+    desenhado = t.treino;
+    $("gratisExplica").textContent = C.gratisDesc + " Escreva à mão em até " + C.minutos + " minutos, na folha de " + C.linhas + " linhas, e envie a foto aqui. A devolutiva fica pronta nesta página em até 2 horas.";
+    $("gratisPdf").href = C.gratisPdf;
+    $("materialTxt").textContent = C.material + " Uma cópia também foi para o seu e-mail.";
+    $("enviarTxt").textContent = "À mão, em até " + C.minutos + " minutos. Você tem 1 correção e 1 reescrita por tema; a devolutiva fica pronta aqui em até 2 horas.";
+    opcoes($("selTema"), C.temas.map((x, i) => (i + 1) + " · " + x), "Escolha o tema");
+    document.querySelectorAll("label.cargo").forEach(l => {
+      l.classList.toggle("oculto", !C.cargos.length);
+      const s = l.querySelector("select"); opcoes(s, C.cargos, C.cargoObrigatorio ? "Escolha o cargo" : "Cargo (opcional)");
+      if (t.cargo) s.value = t.cargo;
+    });
+    const ul = $("ofLista"); ul.innerHTML = "";
+    [C.metodo, "10 temas inéditos, com 10 correções e 10 reescritas", C.recurso].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    const p = precoAgora(t.treino);
+    if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix ou cartão, pelo Mercado Pago."; }
+    else { $("ofPreco").textContent = "R$ 147"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
+  }
+  mostrar("areaPaga", t.pago);
+  mostrar("areaGratis", !t.pago);
+  mostrar("ofertaBox", !t.pago);
+  mostrar("gratisLivre", !t.gratisUsada);
+  mostrar("gratisUsada", !!t.gratisUsada);
+  return desenhaLista(t.envios);
+}
+
+function desenha(){
+  if (!R) return;
+  desenhaAbas(); desenhaCatalogo();
+  const t = R.treinos.find(x => x.treino === ATUAL);
+  mostrar("semTreino", !t); mostrar("painelTreino", !!t);
+  $("titulo").textContent = "Olá, " + (R.nome || "aluno") + (t && t.pago ? ". Seu pacote está liberado." : ". Esta é a sua área.");
+  $("sub").textContent = t ? (t.pago ? "Baixe o material, envie cada tema e baixe as devolutivas aqui. Elas também chegam em " + R.email + "." : "Faça a correção grátis e baixe a devolutiva aqui. Ela também chega em " + R.email + ".") : "Escolha abaixo o treino do seu concurso.";
+  return t ? desenhaTreino(t) : false;
+}
+
+function desenhaLista(envios){
+  if (document.querySelector(".aval details[open]")) return true;
+  const ul = $("lista"); ul.innerHTML = "";
+  let pendente = false;
+  if (!envios || !envios.length) { ul.innerHTML = '<li class="vazio">Nenhum texto enviado neste treino ainda.</li>'; return false; }
+  envios.slice().reverse().forEach(e => {
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.className = "tema"; t.textContent = e.tema.replace(/^Amostra grátis · /, "Correção grátis: "); li.appendChild(t);
+    const m = document.createElement("span"); m.className = "meta"; m.textContent = e.versao + ", enviada em " + e.quando; li.appendChild(m);
+    const s = document.createElement("span");
+    if (e.pronta) {
+      s.className = "estado pronta"; s.textContent = "Devolutiva pronta" + (e.nota ? ": nota estimada " + e.nota : "");
+      const a = document.createElement("a"); a.className = "btn pri"; a.href = e.pdf; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Baixar a devolutiva";
+      li.appendChild(s); li.appendChild(a); li.appendChild(blocoAvaliacao(e));
+    } else {
+      if (!/^descartada/.test(e.situacao || "")) pendente = true;
+      s.className = "estado espera"; s.textContent = e.situacao && !/^na fila|^corrigindo/.test(e.situacao) ? "Situação: " + e.situacao : "Em correção: fica pronta em até 2 horas";
+      li.appendChild(s);
+    }
+    ul.appendChild(li);
+  });
+  return pendente;
+}
+
+let nAval = 0;
+function blocoAvaliacao(e){
+  const box = document.createElement("div"); box.className = "aval";
+  if (e.avaliada) { box.innerHTML = '<span class="feito">✓ Você avaliou esta correção. Obrigado!</span>'; return box; }
+  const id = "av" + (++nAval);
+  const det = document.createElement("details");
+  det.innerHTML = '<summary>Avaliar esta correção</summary><form novalidate>' +
+    '<fieldset><legend>De 1 a 5, quanto esta correção te ajudou?</legend><div class="escala">' +
+    [1,2,3,4,5].map(n => '<label><input type="radio" name="util" value="' + n + '">' + n + '</label>').join("") + '</div></fieldset>' +
+    '<fieldset><legend>A nota estimada pareceu justa?</legend><div class="opcoes">' +
+    ["Sim, pareceu justa", "Achei alta demais", "Achei baixa demais", "Não sei dizer"].map(o => '<label><input type="radio" name="justa" value="' + o + '">' + o + '</label>').join("") + '</div></fieldset>' +
+    '<label for="' + id + '">O que a correção errou, deixou de ver ou poderia explicar melhor? <small>(opcional)</small></label>' +
+    '<textarea id="' + id + '" name="texto" maxlength="2000" placeholder="Ex.: o item 2 considerou que eu não citei a lei, mas citei na linha 12."></textarea>' +
+    '<button class="btn pri" type="submit">Enviar avaliação</button><div class="msg" role="status"></div></form>';
+  const f = det.querySelector("form"), m = f.querySelector(".msg"), b = f.querySelector("button");
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.util) return msg(m, "erro", "Escolha de 1 a 5 o quanto a correção ajudou.");
+    if (!d.justa) return msg(m, "erro", "Diga se a nota estimada pareceu justa.");
+    b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await chama({ acao: "feedback", t: T, chave: e.chave, util: Number(d.util), justa: d.justa, texto: d.texto || "" });
+      if (r.ok) { box.innerHTML = ""; const ok = document.createElement("span"); ok.className = "feito"; ok.textContent = "✓ " + r.msg; box.appendChild(ok); return; }
+      msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+    } catch (err) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+    b.disabled = false; b.textContent = "Enviar avaliação";
+  });
+  box.appendChild(det);
+  return box;
+}
+
+async function carregar(){
+  if (!T) return;
+  let r;
+  try { r = await chama({ acao: "area", t: T }); }
+  catch (e) { $("sub").textContent = "Sem conexão. Tentando de novo…"; return agenda(5000); }
+  if (!r.ok) { if (r.sair) return sair(); $("sub").textContent = ""; $("erroTxt").textContent = r.erro || $("erroTxt").textContent; return mostrar("erro", true); }
+  R = r;
+  // veio de uma vitrine com um treino que a conta ainda não tem: adiciona
+  if (ATUAL && TREINOS[ATUAL] && !r.treinos.some(t => t.treino === ATUAL)) {
+    try { const m = await chama({ acao: "matricular", t: T, treino: ATUAL }); if (m.ok) return carregar(); } catch (e) {}
+  }
+  if (!ATUAL || !r.treinos.some(t => t.treino === ATUAL)) ATUAL = r.treinos.length ? r.treinos[0].treino : "";
+  try { if (ATUAL) localStorage.setItem("aluno_treino", ATUAL); } catch (e) {}
+  const t = r.treinos.find(x => x.treino === ATUAL);
+  if (pagando && t && !t.pago) {
+    tentativas++;
+    $("titulo").textContent = "Quase lá" + (r.nome ? ", " + r.nome : "");
+    $("sub").textContent = "Assim que o Mercado Pago aprovar, o pacote é liberado aqui mesmo.";
+    if (r.pendente) { $("esperaTit").textContent = "Aguardando a confirmação do Pix…"; $("esperaTxt").textContent = "Se você já pagou, deixe esta página aberta: ela confere sozinha a cada poucos segundos. Quando aprovar, você também recebe um e-mail."; }
+    else if (tentativas > 8) { $("esperaTit").textContent = "Ainda não vi o seu pagamento"; $("esperaTxt").textContent = "Se ainda não concluiu, volte e conclua o pagamento. Se já pagou, deixe esta página aberta: ela continua conferindo."; }
+    ["painelTreino", "catalogoBox", "guardeBox", "erro", "senhaBox", "semTreino"].forEach(x => mostrar(x, false));
+    mostrar("espera", true);
+    return agenda(tentativas < 40 ? 4000 : 15000);
+  }
+  if (t && t.pago) paraDePagar();
+  mostrar("espera", false);
+  mostrar("guardeBox", true);
+  mostrar("senhaBox", !r.temSenha);
+  const pend = desenha();
+  if (pend) agenda(60000);
+}
+carregar();
+
+$("btnVoltarArea").addEventListener("click", () => { paraDePagar(); tentativas = 0; carregar(); });
+
+$("btnComprar").addEventListener("click", async () => {
+  const b = $("btnComprar"), m = $("mComprar");
+  b.disabled = true; b.textContent = "Abrindo o pagamento…";
+  try {
+    const r = await chama({ acao: "iniciar", t: T, treino: ATUAL });
+    if (r.ok && r.url) { try { sessionStorage.setItem("aluno_pagando", "1"); } catch (e) {} location.href = r.url; return; }
+    if (r.ok && r.jaAluno) { carregar(); }
+    else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false; b.textContent = "Comprar o pacote";
+});
+
+$("btnPdf").addEventListener("click", async () => {
+  const b = $("btnPdf"), m = $("mPdf");
+  b.disabled = true; b.textContent = "Preparando o PDF…";
+  try {
+    const r = await chama({ acao: "pdf", t: T, treino: ATUAL });
+    if (r.ok && r.pdf) {
+      const bytes = Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      const nome = r.arquivo || "Pacote.pdf";
+      const a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      m.className = "msg ok"; m.textContent = "Download iniciado. Se não começou, "; const l = document.createElement("a"); l.href = url; l.download = nome; l.textContent = "toque aqui"; m.appendChild(l); m.appendChild(document.createTextNode("."));
+    } else msg(m, "erro", r.erro || "Não consegui gerar o PDF. Use a cópia que foi para o seu e-mail.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false; b.textContent = "Baixar o material (PDF)";
+});
+
+const arquivos = {};
+document.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
+  const lista = Array.from(inp.files).slice(0, 4), mini = $(inp.dataset.mini);
+  arquivos[inp.dataset.mini] = lista; mini.innerHTML = "";
+  for (const f of lista) {
+    if (f.type === "application/pdf") { const d = document.createElement("div"); d.className = "pdf"; d.textContent = "PDF"; mini.appendChild(d); }
+    else { const i = document.createElement("img"); i.src = URL.createObjectURL(f); i.alt = ""; mini.appendChild(i); }
+  }
+}));
+function base64DeBlob(blob){ return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = erro; r.readAsDataURL(blob); }); }
+async function prepara(f){
+  if (f.type === "application/pdf") return { nome: f.name, tipo: f.type, base64: await base64DeBlob(f) };
+  try {
+    const bmp = await createImageBitmap(f);
+    const lado = 2200, esc = Math.min(1, lado / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * esc); c.height = Math.round(bmp.height * esc);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.86));
+    return { nome: f.name.replace(/\.\w+$/, "") + ".jpg", tipo: "image/jpeg", base64: await base64DeBlob(blob) };
+  } catch (e) { return { nome: f.name, tipo: f.type || "image/jpeg", base64: await base64DeBlob(f) }; }
+}
+
+function ligaEnvio(formId, miniId, gratis){
+  const f = $(formId), b = f.querySelector("button[type=submit]"), m = f.querySelector(".msg"), rotulo = b.textContent;
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const C = TREINOS[ATUAL], d = Object.fromEntries(new FormData(f));
+    const tema = gratis ? C.gratisTema : d.tema, lista = arquivos[miniId] || [];
+    if (C.cargoObrigatorio && !d.cargo) return msg(m, "erro", "Escolha o seu cargo: a nota sai na escala dele.");
+    if (!tema) return msg(m, "erro", "Escolha o tema.");
+    if (!lista.length) return msg(m, "erro", "Anexe a foto da folha.");
+    if (!f.autorizo.checked) return msg(m, "erro", "Marque a autorização para podermos corrigir o seu texto.");
+    b.disabled = true; b.textContent = "Enviando…"; msg(m, "info", "Preparando as fotos e enviando. Não feche a página.");
+    try {
+      const fotos = []; for (const a of lista) fotos.push(await prepara(a));
+      const r = await chama({ acao: "envio", t: T, treino: ATUAL, tema, cargo: d.cargo || "", versao: gratis ? "1ª versão" : (d.versao || "1ª versão"), autorizo: true, fotos });
+      if (r.ok) { msg(m, "ok", r.msg + " Ela vai aparecer em “Suas correções”, logo abaixo."); f.reset(); arquivos[miniId] = []; $(miniId).innerHTML = ""; desenhado = ""; carregar(); }
+      else msg(m, "erro", r.erro || "Não deu certo. Tente de novo.");
+    } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
+    b.disabled = false; b.textContent = rotulo;
+  });
+}
+$("fSenha").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = f.querySelector(".msg"), b = f.querySelector("button"), d = Object.fromEntries(new FormData(f));
+  if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
+  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
+  b.disabled = true;
+  try { const r = await chama({ acao: "senha", t: T, senha: d.senha }); msg(m, r.ok ? "ok" : "erro", r.ok ? r.msg : (r.erro || "Não deu certo.")); if (r.ok) { f.reset(); setTimeout(() => mostrar("senhaBox", false), 2500); } }
+  catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false;
+});
+ligaEnvio("fGratis", "miniG", true);
+ligaEnvio("fPacote", "miniP", false);
+</script>
+</body>
+</html>

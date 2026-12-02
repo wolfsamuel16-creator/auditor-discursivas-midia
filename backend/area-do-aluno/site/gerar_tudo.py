@@ -133,3 +133,19 @@ print("ok vitrines")
 for slug in ("pc-pe", "pm-pe"):
     shutil.copy(os.path.join(AQUI, "tema-gratis-" + slug + ".pdf"), os.path.join(DOCS, slug, "tema-gratis.pdf"))
 print("ok PDFs grátis")
+
+# 7) página inicial: área única e cards dos treinos policiais
+p = os.path.join(DOCS, "index.html"); s = ler(p)
+s = s.replace('href="sefaz-al/entrar/"', 'href="entrar/"').replace('href="sefaz-al/gratis/"', 'href="cadastro/?treino=SEFAZ-AL"')
+if 'href="pc-pe/"' not in s:
+    ancora = '        <a class="prod surge" href="#recurso">'
+    cards = ''
+    for slug, tipo, h3, txt in (("pc-pe", "Treino · PC-PE", "Treino de Redação Polícia Civil", "Agente e Escrivão (Cebraspe). 10 temas inéditos de segurança pública, 10 correções e 10 reescritas. Devolutiva em até 2 horas."),
+                                ("pm-pe", "Treino · PM-PE", "Treino de Redação Polícia Militar", "Soldado e 2º Tenente (Instituto AOCP). 10 temas inéditos, 10 correções e 10 reescritas. Devolutiva em até 2 horas.")):
+        cards += ('        <a class="prod surge" href="' + slug + '/">\n          <span class="tag novo">NOVO</span>\n'
+                  '          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>\n'
+                  '          <span class="tipo">' + tipo + '</span>\n          <h3>' + h3 + '</h3>\n          <p>' + txt + '</p>\n'
+                  '          <span class="ir">Correção grátis</span>\n        </a>\n')
+    s = rep(s, ancora, cards + ancora)
+grava(p, s)
+print("ok home")

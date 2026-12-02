@@ -101,7 +101,7 @@
     <nav aria-label="Atalhos">
       <a class="so-largo" href="#como">Como funciona</a>
       <a class="so-largo" href="#pacote">Pacote</a>
-      <a href="entrar/">Entrar</a>
+      <a href="/entrar/?treino=SEFAZ-AL">Entrar</a>
     </nav>
   </div>
 </header>
@@ -114,7 +114,7 @@
       <p class="lead">Você escreve à mão, manda a foto e recebe no e-mail a correção no formato do Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito.</p>
       <div class="acoes">
         <a class="btn pri" href="#pacote">Comprar o pacote<small>10 temas, 10 correções e 10 reescritas</small></a>
-        <a class="btn contorno" href="gratis/">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
+        <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
       </div>
       <p class="fatos"><span><b>Prova:</b> 10/01/2027</span><span><b>Formato:</b> 4 questões de até 30 linhas</span><span><b>Correção:</b> IA com supervisão do Samuel</span></p>
     </div>
@@ -124,7 +124,7 @@
         <source src="video/como-funciona.mp4" type="video/mp4">
       </video>
       <p>Assista: como funciona e tudo o que você recebe (2 min)</p>
-      <a class="btn contorno" href="gratis/">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
+      <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
     </div>
   </div>
 </section>
@@ -170,7 +170,7 @@
         <h2>Teste antes de comprar</h2>
         <p>Um tema de finanças públicas (créditos adicionais), 1 questão de 30 linhas e 10 pontos. Você cria a sua área do aluno com nome e e-mail, envia a foto e baixa a devolutiva completa ali mesmo, igual à do pacote. Uma correção grátis por e-mail.</p>
       </div>
-      <a class="btn pri" href="gratis/">Fazer o teste grátis</a>
+      <a class="btn pri" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis</a>
     </div>
   </section>
 
@@ -214,7 +214,7 @@
           <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
           <div class="msg" id="mComprar" role="status"></div>
         </form>
-        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Depois, é só entrar com o seu e-mail e senha. Já tem conta? <a href="entrar/">Entre</a> e compre pela sua área.</p>
+        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Depois, é só entrar com o seu e-mail e senha. Já tem conta? <a href="/entrar/?treino=SEFAZ-AL">Entre</a> e compre pela sua área.</p>
       </div>
     </div>
   </section>
@@ -253,12 +253,12 @@
         <div class="painel">
           <h3>Entrar</h3>
           <p>Use o e-mail e a senha do seu cadastro.</p>
-          <a class="btn pri cheio" href="entrar/">Entrar na minha área</a>
+          <a class="btn pri cheio" href="/entrar/?treino=SEFAZ-AL">Entrar na minha área</a>
         </div>
         <div class="painel">
           <h3>Esqueci minha senha</h3>
           <p>Mandamos um link para o seu e-mail para você criar uma nova senha.</p>
-          <a class="btn claro cheio" href="entrar/#esqueci">Criar uma nova senha</a>
+          <a class="btn claro cheio" href="/entrar/?treino=SEFAZ-AL#esqueci">Criar uma nova senha</a>
         </div>
         <div class="painel">
           <h3>Paguei pelo direct</h3>
@@ -279,13 +279,14 @@
 <footer class="rodape">Os enunciados são inéditos e de autoria do curso; órgãos e valores dos casos são fictícios.<br>© 2026 Auditor Discursivas, <a href="../">auditordiscursivas.com.br</a></footer>
 
 <div class="fixo" id="fixo">
-  <a class="btn contorno" href="gratis/">Teste grátis</a>
+  <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Teste grátis</a>
   <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
 </div>
 
+<script src="/treinos.js?v=1"></script>
 <script>
-const API = "https://script.google.com/macros/s/AKfycbzoCCSV6Mby7zHqYniB0g1dp3xsZOz4js1RBaGB7RgXGVcaxikH8OueI_CfzS1oGKBK/exec";
-const AREA = "aluno/?t=";
+const TREINO = "SEFAZ-AL";
+const AREA = "/aluno/?treino=" + TREINO;
 const $ = id => document.getElementById(id);
 
 // preço vigente: pré-estreia de 03 a 09/12/2026; R$ 147 a partir de 10/12 (Brasília)
@@ -305,11 +306,11 @@ addEventListener("scroll", () => {
 
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
 async function chama(dados){
-  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ treino: TREINO }, dados)) });
   return r.json();
 }
-function lerToken(){ try { return localStorage.getItem("sefazal_t") || ""; } catch (e) { return ""; } }
-function salvarToken(t){ try { localStorage.setItem("sefazal_t", t); } catch (e) {} }
+function lerToken(){ try { return localStorage.getItem("aluno_t") || ""; } catch (e) { return ""; } }
+function salvarToken(t){ try { localStorage.setItem("aluno_t", t); localStorage.setItem("aluno_treino", TREINO); } catch (e) {} }
 
 
 // comprar: Mercado Pago e volta direto para a área
@@ -326,7 +327,7 @@ $("fComprar").addEventListener("submit", async ev => {
     const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha });
     if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
     msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
-    if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "entrar/"; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }
+    if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "/entrar/?treino=" + TREINO; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }
   } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
   b.disabled = false; b.textContent = "Ir para o pagamento";
 });
@@ -341,7 +342,7 @@ $("fLiberar").addEventListener("submit", async ev => {
   b.disabled = true; b.textContent = "Conferindo no Mercado Pago…";
   try {
     const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador });
-    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = "aluno/"; return; }
+    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = AREA; return; }
     msg(m, "erro", r.erro || "Não consegui conferir agora. Tente de novo em 2 minutos.");
   } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
   b.disabled = false; b.textContent = "Conferir e abrir minha área";
