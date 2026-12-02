@@ -3,9 +3,14 @@
  "tipo": "stories",
  "origem": "Central de Marketing · lançamento do Treino de Redação PC-PE e PM-PE (02/12/2026; lançamento 10/12, pré-estreia até 16/12)",
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
  "ordem_arquivos": [
   "story_01.png"
+ ],
+ "agendado_em": "2026-12-02T07:09:00",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=6651507871265279425",
+ "stories_metricool": [
+  450730619
  ]
 }
