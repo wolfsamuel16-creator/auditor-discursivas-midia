@@ -9,7 +9,17 @@
   "2026-12-10T20:05:00"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
- "stories_metricool": []
+ "stories_metricool": [
+  453083216,
+  453083061,
+  453083099
+ ],
+ "plannerUrl": [
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-2407583416329024822",
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1281763675373652712",
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4566741810064899137"
+ ],
+ "agendado_em": "2026-12-03T16:22:00"
 }
