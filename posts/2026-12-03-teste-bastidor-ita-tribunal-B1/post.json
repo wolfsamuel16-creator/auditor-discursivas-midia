@@ -1,0 +1,33 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-12-03T19:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-17-reel-bastidor-ita-tribunal",
+ "gancho": "Na discursiva, não é / sobre escrever mais.",
+ "isAiGenerated": true,
+ "montagem": {
+  "trechos": [
+   [
+    20.12,
+    26.4
+   ],
+   [
+    34.7,
+    39.85
+   ],
+   [
+    26.4,
+    34.7
+   ],
+   [
+    39.95,
+    42.77
+   ]
+  ],
+  "duracao": 22.6,
+  "enquadramento": "corte curto (quem pontua → não é escrever mais → caminho inverso → cartão); punch-in 112%/116%/110%/108%; trilha original mantida, nenhuma música nova"
+ }
+}

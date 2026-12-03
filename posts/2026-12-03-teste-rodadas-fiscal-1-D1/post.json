@@ -1,0 +1,16 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-12-03T13:00:00",
+ "tipo_versao": "D",
+ "reel_original": "posts/2026-11-20-rodadas-fiscal-1",
+ "gancho": "IBS, CBS e IS / em 3 linhas",
+ "isAiGenerated": false,
+ "montagem": {
+  "trechos": "quadro do gancho 2,5 s → slide 04 inteiro 6 s → slide 04 aproximação 115% nos quadros IBS/CBS/IS 4 s → slide 03 6,5 s → slide 03 aproximação 115% 4 s → cartão CTA novo (Mande FISCAL) 4,5 s; capa e slides 02/05 (datas vencidas) fora",
+  "duracao": 26.0,
+  "enquadramento": "fundo navy, zoom lento 100→104%, xfade 0,3 s, rodapé @auditor_discursivas"
+ }
+}
