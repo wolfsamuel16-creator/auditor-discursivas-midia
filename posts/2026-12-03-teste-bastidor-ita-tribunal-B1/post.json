@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-03T19:30:00",
  "tipo_versao": "B",
  "reel_original": "posts/2026-11-17-reel-bastidor-ita-tribunal",
@@ -29,5 +29,10 @@
   ],
   "duracao": 22.6,
   "enquadramento": "corte curto (quem pontua → não é escrever mais → caminho inverso → cartão); punch-in 112%/116%/110%/108%; trilha original mantida, nenhuma música nova"
- }
+ },
+ "metricool_id": 452326309,
+ "uuid": "-4854636003916037921",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4854636003916037921",
+ "agendado_em": "2026-12-03T07:38:00",
+ "shareTrialAutomatically": false
 }

@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-03T16:30:00",
  "tipo_versao": "A",
  "reel_original": "posts/2026-11-05-reel-verbo-de-comando",
@@ -33,5 +33,10 @@
   ],
   "duracao": 46.77,
   "enquadramento": "abre pelo erro que mais tira ponto; punch-in 112%/110%/108%/118%/112% com posições diferentes; títulos queimados inteiros; painel navy 'JUSTIFIQUE' nos 0,55 s em que o título anterior ainda aparecia; sem música"
- }
+ },
+ "metricool_id": 452326234,
+ "uuid": "2621419201196673769",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=2621419201196673769",
+ "agendado_em": "2026-12-03T07:38:00",
+ "shareTrialAutomatically": false
 }

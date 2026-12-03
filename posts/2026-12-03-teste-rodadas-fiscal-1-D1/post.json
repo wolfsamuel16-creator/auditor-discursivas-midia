@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-03T13:00:00",
  "tipo_versao": "D",
  "reel_original": "posts/2026-11-20-rodadas-fiscal-1",
@@ -12,5 +12,18 @@
   "trechos": "quadro do gancho 2,5 s → slide 04 inteiro 6 s → slide 04 aproximação 115% nos quadros IBS/CBS/IS 4 s → slide 03 6,5 s → slide 03 aproximação 115% 4 s → cartão CTA novo (Mande FISCAL) 4,5 s; capa e slides 02/05 (datas vencidas) fora",
   "duracao": 26.0,
   "enquadramento": "fundo navy, zoom lento 100→104%, xfade 0,3 s, rodapé @auditor_discursivas"
- }
+ },
+ "musica": {
+  "genero": "folk",
+  "faixa": "Riverbank — Goldenrod",
+  "via": "catalogo",
+  "audioId": "1011178941789966",
+  "audioVolume": 100,
+  "videoVolume": 0
+ },
+ "metricool_id": 452325777,
+ "uuid": "5119803686638602071",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=5119803686638602071",
+ "agendado_em": "2026-12-03T07:38:00",
+ "shareTrialAutomatically": false
 }
