@@ -37,5 +37,9 @@
   "enquadramento": "punch-in 112/119/109/116/111% com posições diferentes; abre por 'estudou um, dois, três, quatro anos'; card da caixa de perguntas coberto por painel navy opaco com a pergunta reescrita; cartão final 100%"
  },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 453887652,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-20902261270429487",
+ "agendado_em": "2026-12-04T07:31:00",
+ "shareTrialAutomatically": false
 }
