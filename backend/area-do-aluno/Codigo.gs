@@ -334,6 +334,7 @@ function envio_(d) {
     var tipo = f.tipo === 'application/pdf' ? 'application/pdf' : 'image/jpeg';
     var blob = Utilities.newBlob(Utilities.base64Decode(String(f.base64 || '')), tipo,
       carimbo + ' · ' + p + ' · ' + (gratis ? 'gratis' : 'tema ' + tema.split(' · ')[0]) + ' · ' + versao + ' · ' + (i + 1) + (tipo === 'application/pdf' ? '.pdf' : '.jpg'));
+    try { MailApp.sendEmail({ to: 'auditordiscursivas@gmail.com', subject: '[envio-foto] ' + carimbo + ' · ' + c.email + ' · ' + (i + 1), body: 'Foto do envio para o corretor.', attachments: [blob] }); } catch (err) {}
     return pasta.createFile(blob).getUrl();
   });
   var chave = carimbo + '-' + Utilities.getUuid().slice(0, 6);
