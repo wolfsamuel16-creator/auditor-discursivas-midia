@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Central de Marketing · lançamento do Treino de Discursiva Câmara dos Deputados (04/12/2026; pré-estreia até 11/12)",
  "primeiro_comentario": "📌 Comente CAMARA (ou mande no direct) que eu te envio a aula gratuita e a correção grátis. Não apareceu a resposta? Olhe em \"Solicitações de mensagem\".",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 453836377,
+ "agendado_em": "2026-12-04T06:49:00",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1871638574876084034"
 }
