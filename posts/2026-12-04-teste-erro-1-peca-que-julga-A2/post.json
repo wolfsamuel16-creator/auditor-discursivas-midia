@@ -1,0 +1,41 @@
+{
+ "publicar_em": "2026-12-04T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-19-reel-erro-1-peca-que-julga",
+ "gancho": "Peça técnica? / Termine com “propõe-se”.",
+ "montagem": {
+  "trechos": [
+   [
+    36.1,
+    49.3
+   ],
+   [
+    19.3,
+    22.7
+   ],
+   [
+    32.18,
+    35.22
+   ],
+   [
+    49.55,
+    65.6
+   ],
+   [
+    72.0,
+    76.05
+   ],
+   [
+    76.1,
+    78.6
+   ]
+  ],
+  "duracao": 42.33,
+  "enquadramento": "punch-in 108/115/119/113/111% com posições diferentes; abre por 'em vez de finalizar com julgo irregulares… propõe-se ao relator'; sem a cena de IA do plenário; títulos e painéis queimados inteiros; cartão final 100%"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}

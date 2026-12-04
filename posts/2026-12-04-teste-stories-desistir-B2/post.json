@@ -1,0 +1,41 @@
+{
+ "publicar_em": "2026-12-04T20:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "B",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-18-teste-stories-desistir-A1",
+ "gancho": "4 anos estudando sem resultado? / Não desista.",
+ "montagem": {
+  "trechos": [
+   [
+    18.5,
+    23.75
+   ],
+   [
+    23.8,
+    28.9
+   ],
+   [
+    29.8,
+    36.4
+   ],
+   [
+    36.5,
+    45.5
+   ],
+   [
+    46.3,
+    48.56
+   ],
+   [
+    48.6,
+    51.33
+   ]
+  ],
+  "duracao": 30.98,
+  "enquadramento": "punch-in 112/119/109/116/111% com posições diferentes; abre por 'estudou um, dois, três, quatro anos'; card da caixa de perguntas coberto por painel navy opaco com a pergunta reescrita; cartão final 100%"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
