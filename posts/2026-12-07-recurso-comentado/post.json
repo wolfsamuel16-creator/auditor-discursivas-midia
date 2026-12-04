@@ -1,8 +1,10 @@
 {
- "publicar_em": "2026-12-07T12:00:00",
- "tipo": "carrossel",
- "origem": "Recurso comentado",
- "primeiro_comentario": "Você teria apontado as linhas 5 a 10 no recurso? Comenta SIM ou NÃO 👇",
- "status": "aguardando",
- "metricool_id": null
+  "publicar_em": "2026-12-07T12:00:00",
+  "tipo": "carrossel",
+  "origem": "Recurso comentado",
+  "primeiro_comentario": "Você teria apontado as linhas 5 a 10 no recurso? Comenta SIM ou NÃO 👇",
+  "status": "agendado",
+  "metricool_id": 454585091,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4972668285488706254",
+  "agendado_em": "2026-12-04T15:59:00-03:00"
 }
