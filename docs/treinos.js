@@ -38,5 +38,18 @@ const TREINOS = {
     temas: ["Feminicídio", "Golpes digitais", "Racismo", "Crianças e adolescentes no ambiente digital",
       "Apostas online e endividamento das famílias", "Desinformação na era da inteligência artificial",
       "Inclusão das pessoas com deficiência", "Violência entre torcidas organizadas", "Trabalho infantil",
-      "Segurança alimentar e o Mapa da Fome"] }
+      "Segurança alimentar e o Mapa da Fome"] },
+  "CAMARA": { titulo: "Treino de Discursiva Câmara dos Deputados", curto: "Câmara", sub: "Analista Legislativo · Cebraspe · prova 17/01/2027", vitrine: "camara", banca: "Cebraspe",
+    texto: "resposta", minutos: 35, linhas: 20, gratisTema: "Amostra grátis · Iniciativa popular de leis",
+    gratisDesc: "Processo legislativo: iniciativa popular de leis. 1 questão de até 20 linhas, 15 pontos.",
+    gratisPdf: "/camara/tema-gratis.pdf",
+    material: "Aula de método e enunciados dos 10 temas (7 questões de 20 linhas e 3 pareceres de 50 linhas), com as folhas.",
+    metodo: "Aula de método: como o Cebraspe corrige a P3 e como montar a questão e o parecer",
+    recurso: "R$ 50 de desconto no recurso da discursiva da Câmara",
+    preAte: "2026-12-11", preAteTxt: "11/12/2026", cheioTxt: "12/12", cargos: [], cargoObrigatorio: false,
+    temas: ["Medida provisória: limites, prazos e trancamento de pauta", "Regimes de tramitação e urgência na Câmara",
+      "Veto: prazos, alcance e apreciação pelo Congresso", "Proposta de emenda à Constituição: iniciativa, rito e limites",
+      "Decoro parlamentar e perda do mandato", "Imunidades parlamentares: material e formal",
+      "Emendas ao projeto de lei orçamentária e emendas impositivas", "Parecer técnico: adequação financeira e orçamentária",
+      "Parecer técnico: vício de iniciativa", "Parecer técnico: sustação de ato normativo do Executivo"] }
 };

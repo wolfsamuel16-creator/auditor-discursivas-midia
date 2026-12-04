@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino de Discursiva Câmara dos Deputados: correção em até 2 horas | Samuel Wolf</title>
+<meta name="description" content="Discursiva da Câmara dos Deputados (Analista Legislativo, Cebraspe): questões de 20 linhas e parecer técnico de 50 linhas. Escreva à mão, envie a foto e receba em até 2 horas a correção. Teste grátis.">
+<meta property="og:title" content="Treino de Discursiva Câmara dos Deputados: correção em até 2 horas">
+<meta property="og:description" content="Correção no padrão Cebraspe em até 2 horas. Faça o teste grátis.">
+<meta property="og:image" content="https://auditordiscursivas.com.br/foto.jpg">
+<link rel="icon" href="../foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../sefaz-al/estilo.css?v=5">
+<style>
+  /* topo */
+  .topo{background:var(--navy);color:#fff;padding:48px 0 72px;overflow:hidden}
+  .topo .wrap{display:grid;gap:48px;align-items:center}
+  @media (min-width:900px){.topo .wrap{grid-template-columns:1.05fr .95fr}}
+  .concurso{color:#ffb59f;font-weight:700;font-size:15px;margin-bottom:14px}
+  .topo .lead{font-size:19px;color:#d7dde6;margin:18px 0 26px;max-width:46ch}
+  .topo .acoes .btn.contorno{color:#fff}
+  .fatos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#c9d2de}
+  .fatos b{color:#fff}
+  @media (max-width:640px){.topo .acoes .btn{width:100%}}
+  .video-como{justify-self:center;width:100%;max-width:360px}
+  .video-como video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .video-como p{margin:12px 0 0;font-size:14px;color:#c9d1dc;text-align:center}
+  .video-como .btn{display:block;width:100%;margin-top:14px;color:#fff;text-align:center}
+  .resumo{justify-self:center;width:100%;max-width:420px;color:var(--tinta)}
+  .palco{position:relative;padding:8px 18px 30px 8px;max-width:470px;justify-self:center;width:100%}
+
+  /* como funciona: linha do tempo */
+  .tempo{list-style:none;display:grid;gap:22px;counter-reset:p}
+  @media (min-width:860px){.tempo{grid-template-columns:repeat(4,1fr);gap:28px}}
+  .tempo li{counter-increment:p;position:relative;padding-top:56px}
+  .tempo li::before{content:counter(p);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--laranja);color:#fff;font:800 17px/40px Poppins,sans-serif;text-align:center}
+  @media (min-width:860px){.tempo li::after{content:"";position:absolute;top:19px;left:52px;right:-16px;height:2px;background:#D6CCBD}.tempo li:last-child::after{display:none}}
+  .tempo h3{margin-bottom:6px}
+  .tempo p{color:var(--suave);font-size:16px}
+
+  /* devolutiva: sumário de documento */
+  .devo{display:grid;gap:36px;align-items:start}
+  @media (min-width:900px){.devo{grid-template-columns:.9fr 1.1fr}}
+  .sumario{background:#fff;border:1px solid var(--linha);border-radius:6px;padding:26px 26px 20px;box-shadow:0 18px 40px -28px rgba(31,40,53,.5)}
+  .sumario .doc{font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:var(--suave);border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:6px}
+  .sumario ol{list-style:none;counter-reset:s}
+  .sumario li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px dashed var(--linha)}
+  .sumario li:last-child{border-bottom:0}
+  .sumario li::before{content:counter(s);font:800 15px/1.5 Poppins,sans-serif;color:var(--laranja)}
+  .sumario b{font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+  .sumario span{grid-column:2;color:var(--suave);font-size:15px}
+  .aviso{font-size:14px;color:var(--suave);margin-top:16px}
+
+  /* faixa do teste grátis */
+  .gratis{display:grid;gap:22px;align-items:center}
+  @media (min-width:860px){.gratis{grid-template-columns:1fr auto}}
+  .gratis p{color:#c9d2de;max-width:56ch}
+
+  /* pacote */
+  .pacote{display:grid;gap:28px;align-items:start}
+  @media (min-width:900px){.pacote{grid-template-columns:1.1fr .9fr}}
+  .inclui{list-style:none;display:grid;gap:18px}
+  .inclui li{padding-left:18px;border-left:3px solid var(--laranja)}
+  .inclui b{font-family:Poppins,sans-serif;font-weight:700;display:block;font-size:17px}
+  .inclui span{color:var(--suave);font-size:16px}
+  .temas{margin-top:26px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px}
+  .temas summary{font-family:Poppins,sans-serif;font-weight:700;cursor:pointer}
+  .temas ol{margin:12px 0 0 22px;color:var(--suave);font-size:15px;display:grid;gap:4px}
+  .compra{position:sticky;top:20px;border:2px solid var(--navy)}
+  .preco{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .preco .por{font:800 46px/1 Poppins,sans-serif;color:var(--navy)}
+  .preco .de{text-decoration:line-through;color:var(--suave);font-size:18px}
+  .prazo{font-size:14px;color:var(--suave);margin:6px 0 18px}
+  .depois{font-size:14px;color:var(--suave);margin-top:14px}
+
+  /* quem + dúvidas */
+  .quem{display:grid;gap:22px;align-items:center}
+  @media (min-width:760px){.quem{grid-template-columns:150px 1fr}}
+  .quem img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--laranja)}
+  .quem .cargo{color:var(--suave);font-size:16px;margin-top:4px}
+  details.faq{border-bottom:1px solid var(--linha);padding:16px 0}
+  details.faq summary{font-family:Poppins,sans-serif;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--laranja);font-weight:800;font-size:22px;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{color:var(--suave);margin-top:8px}
+
+  /* já é aluno */
+  .aluno{display:grid;gap:20px;align-items:start}
+  @media (min-width:860px){.aluno{grid-template-columns:1fr 1fr 1fr}}
+  .aluno .painel h3{margin-bottom:8px}
+  .aluno .painel p{font-size:15px;color:var(--suave);margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="../">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos">
+      <a class="so-largo" href="#como">Como funciona</a>
+      <a class="so-largo" href="#pacote">Pacote</a>
+      <a href="/entrar/?treino=CAMARA">Entrar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="topo">
+  <div class="wrap">
+    <div>
+      <p class="concurso">Câmara dos Deputados 2026, Analista Legislativo, banca Cebraspe</p>
+      <h1>Treine a discursiva da Câmara com correção em até 2 horas</h1>
+      <p class="lead">Sete questões de 20 linhas e três pareceres técnicos de 50 linhas, de Processo Legislativo e Regimentos. Você escreve à mão, manda a foto e recebe a correção no formato do Cebraspe: espelho com nota estimada por quesito, desconto por erros de língua, o que faltou e um parágrafo seu reescrito.</p>
+      <div class="acoes">
+        <a class="btn pri" href="#pacote">Comprar o pacote<small>10 temas, 10 correções e 10 reescritas</small></a>
+        <a class="btn contorno" href="/cadastro/?treino=CAMARA">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
+      </div>
+      <p class="fatos"><span><b>Prova:</b> 17/01/2027</span><span><b>Formato:</b> 2 questões de 20 linhas e 1 peça técnica de 50 linhas</span><span><b>Correção:</b> IA com supervisão do Samuel</span></p>
+    </div>
+
+    <div class="sumario resumo">
+      <p class="doc">Em até 2 horas, na sua área do aluno</p>
+      <ol>
+        <li><b>Nota estimada</b><span>Espelho no formato do Cebraspe, por quesito, com o desconto por erros de língua.</span></li>
+        <li><b>O seu texto transcrito</b><span>Com os erros marcados, linha a linha.</span></li>
+        <li><b>O que faltou</b><span>E um parágrafo seu reescrito do jeito que pontua.</span></li>
+        <li><b>Texto definitivo</b><span>A resposta-modelo completa, de 20 ou de 50 linhas.</span></li>
+      </ol>
+      <a class="btn pri cheio" href="/cadastro/?treino=CAMARA" style="margin-top:14px">Fazer o teste grátis</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="secao" id="como">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="intro">O mesmo ritmo da prova: um tema por vez, escrito à mão, no tempo da questão ou da peça.</p>
+      <ol class="tempo">
+        <li><h3>Baixe o tema</h3><p>Questão ou peça técnica inédita no padrão Cebraspe, com a folha de 20 ou de 50 linhas.</p></li>
+        <li><h3>Escreva no tempo da prova</h3><p>35 minutos na questão, 75 na peça, à mão. Na prova, são 3 horas para os três textos, à tarde, depois das objetivas.</p></li>
+        <li><h3>Envie a foto</h3><p>Pelo celular, na sua área do aluno. A folha inteira, de cima e com boa luz.</p></li>
+        <li><h3>Baixe a devolutiva</h3><p>Em PDF, em até 2 horas, na sua área do aluno e no seu e-mail.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao papel" id="devolutiva">
+    <div class="wrap devo">
+      <div>
+        <h2>Uma devolutiva completa, não só uma nota</h2>
+        <p class="intro">Cada correção vem num PDF com o seu nome, organizado na ordem em que você deve ler: primeiro onde perdeu ponto, depois como resolver.</p>
+      </div>
+      <div class="sumario">
+        <p class="doc">O que tem no PDF da devolutiva</p>
+        <ol>
+          <li><b>A questão ou a peça</b><span>Como no caderno de prova.</span></li>
+          <li><b>Padrão de resposta</b><span>Os quesitos que a banca cobra e os conceitos de 0 ao máximo.</span></li>
+          <li><b>Espelho com a sua nota</b><span>Nota estimada por quesito, em conceitos, e o desconto por erros de língua (NQ e NPT do edital).</span></li>
+          <li><b>O seu texto transcrito</b><span>A sua letra, digitada, com as marcações.</span></li>
+          <li><b>Orientações</b><span>Trechos que perderam ponto, o que faltou e um parágrafo seu reescrito.</span></li>
+          <li><b>Aula do tema</b><span>O assunto explicado, com a Constituição, o Regimento e o STF, e como montar as 20 ou as 50 linhas.</span></li>
+          <li><b>Texto definitivo</b><span>A resposta-modelo completa.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao escura" id="gratis">
+    <div class="wrap gratis">
+      <div>
+        <h2>Teste antes de comprar</h2>
+        <p>Uma questão de processo legislativo (iniciativa popular de leis), de até 20 linhas e 15 pontos. Você cria a sua área do aluno com nome, e-mail e senha, envia a foto e baixa a devolutiva completa ali mesmo, igual à do pacote. Uma correção grátis por treino.</p>
+      </div>
+      <a class="btn pri" href="/cadastro/?treino=CAMARA">Fazer o teste grátis</a>
+    </div>
+  </section>
+
+  <section class="secao" id="pacote">
+    <div class="wrap pacote">
+      <div>
+        <h2>O pacote: treino até a prova</h2>
+        <p class="intro">Tudo o que você precisa para chegar em 17/01 com 10 textos corrigidos e reescritos.</p>
+        <ul class="inclui">
+          <li><b>Aula de método</b><span>Como o Cebraspe corrige a P3 (quesitos, conceitos, NQ e NPT), a questão de 20 linhas, a moldura enxuta do parecer de 50 linhas, as três horas e o checklist do dia.</span></li>
+          <li><b>10 temas inéditos</b><span>Sete questões e três pareceres técnicos de Processo Legislativo e Regimentos, o bloco comum aos cargos 1, 2, 3 e 11. Nenhum repete a aula gratuita nem a prova de março de 2026.</span></li>
+          <li><b>10 correções e 10 reescritas</b><span>Uma de cada por tema, com devolutiva em até 2 horas e o checklist dos erros que se repetem.</span></li>
+          <li><b>Bônus no recurso</b><span>R$ 50 de desconto no recurso da discursiva da Câmara, feito pelo Samuel.</span></li>
+        </ul>
+        <details class="temas">
+          <summary>Ver os 10 temas</summary>
+          <ol>
+            <li>Medida provisória: limites, prazos e trancamento de pauta</li>
+            <li>Regimes de tramitação e urgência na Câmara</li>
+            <li>Veto: prazos, alcance e apreciação pelo Congresso</li>
+            <li>Proposta de emenda à Constituição: iniciativa, rito e limites</li>
+            <li>Decoro parlamentar e perda do mandato</li>
+            <li>Imunidades parlamentares: material e formal</li>
+            <li>Emendas ao projeto de lei orçamentária e emendas impositivas</li>
+            <li>Parecer técnico: adequação financeira e orçamentária</li>
+            <li>Parecer técnico: vício de iniciativa</li>
+            <li>Parecer técnico: sustação de ato normativo do Executivo</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="painel compra">
+        <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span></div>
+        <p class="prazo" id="precoObs">Preço de pré-estreia até 11/12/2026 (a partir de 12/12, R$ 147). Pix ou cartão.</p>
+        <form id="fComprar" novalidate>
+          <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+          <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+          <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
+          <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
+          <label>Seu @ no Instagram<input type="text" name="instagram" placeholder="@seuperfil"></label>
+          <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
+          <div class="msg" id="mComprar" role="status"></div>
+        </form>
+        <p class="depois">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Depois, é só entrar com o seu e-mail e senha. Já tem conta? <a href="/entrar/?treino=CAMARA">Entre</a> e compre pela sua área.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao papel" id="quem">
+    <div class="wrap estreito">
+      <div class="quem">
+        <img src="../foto.jpg" alt="Samuel Wolf" width="150" height="150">
+        <div>
+          <h2 style="margin-bottom:4px">Samuel Wolf</h2>
+          <p class="cargo">Engenheiro pelo ITA, Auditor de Controle Externo do TCE-RJ, nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus.</p>
+        </div>
+      </div>
+      <p class="intro" style="margin:22px 0 0">A correção é feita por IA com a supervisão do Samuel, treinada com centenas de provas, espelhos e recursos de discursivas de diversas bancas, e calibrada com os critérios do edital da Câmara e com o padrão do Cebraspe na prova de março de 2026. O Samuel calibra o corretor e revisa amostras das devolutivas toda semana.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="duvidas">
+    <div class="wrap estreito">
+      <h2>Dúvidas frequentes</h2>
+      <details class="faq"><summary>A nota da devolutiva é a nota que vou tirar?</summary><p>Não. É uma nota estimada pelo critério do Cebraspe: conteúdo por quesito, em conceitos, menos o desconto por erros de língua (NQ = NC − 3 × erros ÷ linhas na questão; NPT = NC − 6 × erros ÷ linhas na peça). Serve para você ver onde perde ponto e o que mudar.</p></details>
+      <details class="faq"><summary>Serve para o meu cargo?</summary><p>Os temas são de Processo Legislativo e Regimentos, que estão no programa dos cargos 1, 2 e 3 (Comunicação Social) e 11 (Registro e Redação), com o formato da P3 desses cargos: 2 questões de 20 linhas e 1 peça de 50. Para Arquivologia, Biblioteconomia e Museólogo, o método e o formato valem, mas os temas não são os do seu programa. As Engenharias têm outro formato (3 questões de 30 linhas).</p></details>
+      <details class="faq"><summary>Em quanto tempo chega a correção?</summary><p>Em até 2 horas depois do envio, no e-mail que você informar. Confira também o spam e a aba Promoções.</p></details>
+      <details class="faq"><summary>Posso digitar o texto?</summary><p>Não. Na prova você escreve à mão, então o treino também é à mão: a correção transcreve a sua letra e avalia o texto como a banca faria. Se algum trecho ficar ilegível, pedimos uma nova foto.</p></details>
+      <details class="faq"><summary>Como funciona a reescrita?</summary><p>Depois da devolutiva de um tema, você reescreve o texto e envia de novo pela sua área, marcando “Reescrita”. A nova devolutiva compara com a primeira versão.</p></details>
+      <details class="faq"><summary>Como entro na minha área?</summary><p>Com o seu e-mail e a senha que você criou no cadastro, em “Entrar”, no topo da página. Esqueceu a senha? Na tela de entrada, toque em “Esqueci minha senha” e mandamos um link para você criar uma nova.</p></details>
+      <details class="faq"><summary>E se a minha nota da prova vier baixa?</summary><p>Quem compra o pacote tem R$ 50 de desconto no recurso da discursiva da Câmara, feito pelo Samuel.</p></details>
+      <details class="faq"><summary>Ficou alguma dúvida?</summary><p>Chame no direct do <a href="https://www.instagram.com/auditor_discursivas/" target="_blank" rel="noopener">@auditor_discursivas</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="secao papel" id="ja-aluno">
+    <div class="wrap">
+      <h2>Área do aluno</h2>
+      <p class="intro">As suas correções e devolutivas ficam lá. Entre com o seu e-mail e senha.</p>
+      <div class="aluno">
+        <div class="painel">
+          <h3>Entrar</h3>
+          <p>Use o e-mail e a senha do seu cadastro.</p>
+          <a class="btn pri cheio" href="/entrar/?treino=CAMARA">Entrar na minha área</a>
+        </div>
+        <div class="painel">
+          <h3>Esqueci minha senha</h3>
+          <p>Mandamos um link para o seu e-mail para você criar uma nova senha.</p>
+          <a class="btn claro cheio" href="/entrar/?treino=CAMARA#esqueci">Criar uma nova senha</a>
+        </div>
+        <div class="painel">
+          <h3>Paguei pelo direct</h3>
+          <p>Ou por um link do Mercado Pago que recebeu de nós.</p>
+          <form id="fLiberar" novalidate>
+            <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
+            <label>Seu e-mail<input type="email" name="email" autocomplete="email" required></label>
+            <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
+            <button class="btn claro cheio" type="submit">Conferir e abrir minha área</button>
+            <div class="msg" id="mLiberar" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">Os temas e textos de apoio são inéditos e de autoria do curso; não são padrão oficial da banca. O edital prevalece.<br>© 2026 Auditor Discursivas, <a href="../">auditordiscursivas.com.br</a></footer>
+
+<div class="fixo" id="fixo">
+  <a class="btn contorno" href="/cadastro/?treino=CAMARA">Teste grátis</a>
+  <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
+</div>
+
+<script src="/treinos.js?v=3"></script>
+<script>
+const TREINO = "CAMARA";
+const AREA = "/aluno/?treino=" + TREINO;
+const $ = id => document.getElementById(id);
+
+// preço vigente: pré-estreia até 11/12/2026; R$ 147 a partir de 12/12 (Brasília)
+if (new Date() >= new Date("2026-12-12T00:00:00-03:00")) {
+  $("precoDe").classList.add("oculto");
+  $("precoPor").textContent = "R$ 147";
+  $("precoObs").textContent = "Pix ou cartão.";
+  $("fixoPreco").textContent = "R$ 147";
+}
+
+// barra fixa no celular, depois do topo e fora da área de compra
+const fixo = $("fixo"), pacote = $("pacote");
+addEventListener("scroll", () => {
+  const r = pacote.getBoundingClientRect();
+  fixo.classList.toggle("on", scrollY > 560 && !(r.top < innerHeight && r.bottom > 0));
+}, { passive: true });
+
+function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+async function chama(dados){
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ treino: TREINO }, dados)) });
+  return r.json();
+}
+function lerToken(){ try { return localStorage.getItem("aluno_t") || ""; } catch (e) { return ""; } }
+function salvarToken(t){ try { localStorage.setItem("aluno_t", t); localStorage.setItem("aluno_treino", TREINO); } catch (e) {} }
+
+
+// comprar: Mercado Pago e volta direto para a área
+$("fComprar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = $("mComprar"), b = $("btnPagar");
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o material e as devolutivas.");
+  if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
+  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
+  b.disabled = true; b.textContent = "Abrindo o pagamento…";
+  try {
+    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha });
+    if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
+    msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+    if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "/entrar/?treino=" + TREINO; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }
+  } catch (e) { msg(m, "erro", "Sem conexão. Confira a internet e tente de novo."); }
+  b.disabled = false; b.textContent = "Ir para o pagamento";
+});
+
+
+// pagou pelo direct ou link: confere e abre a área
+$("fLiberar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, m = $("mLiberar"), b = f.querySelector("button");
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.email || !d.pagador) return msg(m, "erro", "Preencha o e-mail e o nome de quem pagou.");
+  b.disabled = true; b.textContent = "Conferindo no Mercado Pago…";
+  try {
+    const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador });
+    if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = AREA; return; }
+    msg(m, "erro", r.erro || "Não consegui conferir agora. Tente de novo em 2 minutos.");
+  } catch (e) { msg(m, "erro", "Sem conexão. Tente de novo."); }
+  b.disabled = false; b.textContent = "Conferir e abrir minha área";
+});
+</script>
+</body>
+</html>
