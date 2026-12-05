@@ -9,5 +9,18 @@
   "status": "agendado",
   "metricool_id": 450785006,
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6247322267298674659",
-  "agendado_em": "2026-12-02T07:54:00"
+  "agendado_em": "2026-12-02T07:54:00",
+  "anuncio_meta": {
+    "campanha": "120255758272280416",
+    "conjunto": "120255758272310416",
+    "anuncio_video_rock": "120255758272290416",
+    "anuncio_carrossel_musica": "120255758272320416",
+    "orcamento_total": 150,
+    "inicio": "2026-12-05",
+    "fim": "2026-12-14 23:59",
+    "publico": "semelhantes, exclui seguidores, Instagram Direct",
+    "modelo_conversa": "Rodadas Tribunais - TRIBUNAIS",
+    "musica_video": "Action Rock (Pixabay)",
+    "inro_dm": 44757
+  }
 }
