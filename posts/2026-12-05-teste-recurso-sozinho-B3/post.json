@@ -1,0 +1,42 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-05T15:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-12-reel-recurso-sozinho",
+ "gancho": "Recurso sozinho? / A experiência conta.",
+ "montagem": {
+  "trechos": [
+   [
+    30.25,
+    32.45
+   ],
+   [
+    0.2,
+    7.55
+   ],
+   [
+    14.5,
+    23.6
+   ],
+   [
+    27.05,
+    30.2
+   ],
+   [
+    60.7,
+    69.55
+   ],
+   [
+    69.55,
+    72.22
+   ]
+  ],
+  "duracao": 33.39,
+  "enquadramento": "punch-in 116/110/118/112/114% com posições diferentes, cartão final 100%; ideia: a experiência conta (vale para qualquer profissional); painel do gancho embaixo cobrindo a legenda queimada nos 3,2 s iniciais"
+ },
+ "horario_obs": "16h30 movido para 15h30 (carrossel no feed às 17h)"
+}

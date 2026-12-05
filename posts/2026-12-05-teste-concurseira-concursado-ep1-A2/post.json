@@ -1,0 +1,51 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-05T18:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-21-reel-concurseira-concursado-ep1",
+ "gancho": "Escreveu sobre o tema? / Faltou o comando.",
+ "montagem": {
+  "trechos": [
+   [
+    61.78,
+    72.2
+   ],
+   [
+    14.62,
+    19.5
+   ],
+   [
+    21.98,
+    37.35
+   ],
+   [
+    38.5,
+    39.75
+   ],
+   [
+    41.05,
+    44.0
+   ],
+   [
+    45.68,
+    61.1
+   ],
+   [
+    73.48,
+    86.15
+   ],
+   [
+    164.85,
+    171.63
+   ]
+  ],
+  "duracao": 69.93,
+  "enquadramento": "punch-in 115/110/118/112/112/116/110% alternando posição, cartão final 100%; abre por 'responder ao tema é ser genérico'; parte tema × comando + 3 itens"
+ },
+ "runway_falhou": "tipo C planejado; Runway recusou (limite do workspace) → feito tipo A",
+ "horario_obs": "19h30 movido para 18h30 (Reel no feed às 19h30)"
+}
