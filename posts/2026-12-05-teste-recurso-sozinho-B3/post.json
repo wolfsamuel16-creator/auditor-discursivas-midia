@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-05T15:30:00",
  "tipo_versao": "B",
@@ -38,5 +38,9 @@
   "duracao": 33.39,
   "enquadramento": "punch-in 116/110/118/112/114% com posições diferentes, cartão final 100%; ideia: a experiência conta (vale para qualquer profissional); painel do gancho embaixo cobrindo a legenda queimada nos 3,2 s iniciais"
  },
- "horario_obs": "16h30 movido para 15h30 (carrossel no feed às 17h)"
+ "horario_obs": "16h30 movido para 15h30 (carrossel no feed às 17h)",
+ "metricool_id": 455254454,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6858921480739141839",
+ "agendado_em": "2026-12-05T07:32:00",
+ "shareTrialAutomatically": false
 }

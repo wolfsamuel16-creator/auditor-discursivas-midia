@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-05T18:30:00",
  "tipo_versao": "A",
@@ -47,5 +47,9 @@
   "enquadramento": "punch-in 115/110/118/112/112/116/110% alternando posição, cartão final 100%; abre por 'responder ao tema é ser genérico'; parte tema × comando + 3 itens"
  },
  "runway_falhou": "tipo C planejado; Runway recusou (limite do workspace) → feito tipo A",
- "horario_obs": "19h30 movido para 18h30 (Reel no feed às 19h30)"
+ "horario_obs": "19h30 movido para 18h30 (Reel no feed às 19h30)",
+ "metricool_id": 455254484,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-3294080090098350724",
+ "agendado_em": "2026-12-05T07:32:00",
+ "shareTrialAutomatically": false
 }

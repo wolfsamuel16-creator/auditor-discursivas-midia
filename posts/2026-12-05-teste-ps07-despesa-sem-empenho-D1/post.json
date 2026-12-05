@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-05T14:30:00",
  "tipo_versao": "D",
@@ -26,7 +26,14 @@
  "horario_obs": "13h movido para 14h30 (Reels do feed às 12h e 13h30)",
  "musica": {
   "genero": "rock",
-  "faixa": "(a definir)",
-  "via": "catalogo"
- }
+  "faixa": "Never Surrender (Instrumental) — Destroyer Creator",
+  "via": "catalogo",
+  "audioId": "862962901451127",
+  "audioVolume": 100,
+  "videoVolume": 0
+ },
+ "metricool_id": 455254435,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3122629963865606348",
+ "agendado_em": "2026-12-05T07:32:00",
+ "shareTrialAutomatically": false
 }
