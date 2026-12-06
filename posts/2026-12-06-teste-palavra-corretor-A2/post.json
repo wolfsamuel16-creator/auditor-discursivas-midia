@@ -1,0 +1,47 @@
+{
+  "publicar_em": "2026-12-06T18:30:00",
+  "tipo": "trial_reel",
+  "tipo_versao": "A",
+  "canal": "Metricool (TRIAL_REEL)",
+  "origem": "Reels de teste (diário)",
+  "reel_original": "posts/2026-11-26-reel-palavra-que-o-corretor-procura",
+  "gancho": "Explicou do seu jeito? / Nem sempre pontua.",
+  "montagem": {
+    "trechos": [
+      [
+        23.68,
+        28.45
+      ],
+      [
+        16.92,
+        23.45
+      ],
+      [
+        28.7,
+        41.45
+      ],
+      [
+        41.45,
+        47.2
+      ],
+      [
+        47.5,
+        60.2
+      ],
+      [
+        67.55,
+        72.4
+      ],
+      [
+        72.4,
+        75.06
+      ]
+    ],
+    "duracao": 50.13,
+    "enquadramento": "abre por 'Descrever com as suas palavras... nem sempre pontua', depois o padrão de resposta, o exemplo e o 'antes de escrever'; sem a abertura nem o 'acertar a ideia não basta'; punch-in 112%/108%/110%/114%/112%/109% ancorado à esquerda (legendas queimadas inteiras); gancho embaixo; cartão final 100%"
+  },
+  "isAiGenerated": false,
+  "runway_falhou": "tipo C planejado; Runway recusou (workspace_limit) em 06/12 — feito tipo A",
+  "observacao": "horário 19h30 movido para 18h30 (carrossel pós-prova policial às 20h)",
+  "status": "aguardando"
+}
