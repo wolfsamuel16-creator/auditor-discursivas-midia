@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Radar dos Concursos",
  "primeiro_comentario": "📅 Agenda completa (08/12 a 28/12): 08/12 padrão PC-MA (Inv.) e PC-AL · 09 e 10/12 recurso PC-MA · 09 a 15/12 recurso PC-AL · 10/12 fim das inscrições TJ-SP · 13/12 provas CGU, PC-MA (Delegado) e PM-SC · 14/12 fim das inscrições PC-AC · 15/12 padrão CGU (previsto) · 16/12 fim das inscrições PC-PE · 16 e 17/12 recurso CGU (previsto) · 20/12 provas SEFAZ-SP, PC-PR (Delegado) e objetiva SEFAZ-AL · 22/12 fim das inscrições PM-SP. Qual dessas é a sua?",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 456305817,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=6353548893005303106",
+ "agendado_em": "2026-12-06T08:49:00-03:00"
 }
