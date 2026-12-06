@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Radar dos Concursos · Semana 08/12/2026</title>
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Lato;font-weight:400;src:url(fonts/Lato-Regular.ttf)}
+@font-face{font-family:Lato;font-weight:700;src:url(fonts/Lato-Bold.ttf)}
+@font-face{font-family:Lato;font-weight:900;src:url(fonts/Lato-Black.ttf)}
+:root{--navy:#2A3544;--lar:#F04E23;--creme:#F6F2EC;--cinza:#5B6573}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ccc}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Lato;display:flex;flex-direction:column;padding:140px 84px 120px}
+.navy{background:var(--navy);color:#fff}
+.claro{background:var(--creme);color:var(--navy)}
+.top{position:absolute;top:48px;left:84px;right:84px;display:flex;justify-content:space-between;font-family:Poppins;font-weight:700;font-size:24px;letter-spacing:3px}
+.top .wm{color:var(--lar)}
+.top .ct{opacity:.6}
+.rod{position:absolute;bottom:46px;left:84px;right:84px;display:flex;justify-content:space-between;font-family:Poppins;font-weight:600;font-size:24px}
+.rod span:first-child{opacity:.7}
+.rod .sv{color:var(--lar)}
+.tag{align-self:flex-start;background:var(--lar);color:#fff;font-family:Poppins;font-weight:800;font-size:26px;letter-spacing:3px;border-radius:12px;padding:10px 24px;margin-bottom:30px}
+h1{font-family:Poppins;font-weight:800;font-size:86px;line-height:1.06;letter-spacing:-1px}
+h2{font-family:Poppins;font-weight:800;font-size:64px;line-height:1.08;letter-spacing:-.5px}
+em{font-style:normal;color:var(--lar)}
+.sub{font-size:38px;line-height:1.4;margin-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.chip{font-family:Poppins;font-weight:700;font-size:28px;border:3px solid var(--lar);color:#fff;border-radius:60px;padding:8px 26px}
+.org{font-family:Poppins;font-weight:700;font-size:28px;color:var(--cinza);letter-spacing:1px;margin-bottom:14px}
+.dados{list-style:none;margin-top:40px;display:flex;flex-direction:column;gap:22px}
+.dados li{background:#fff;border-radius:18px;padding:24px 30px;font-size:35px;line-height:1.3;display:flex;gap:22px;align-items:baseline}
+.dados li b.k{font-family:Poppins;font-weight:700;font-size:24px;letter-spacing:1px;color:var(--lar);flex:0 0 200px;text-transform:uppercase}
+.disc{margin-top:auto;border-radius:22px;padding:28px 34px;display:flex;gap:26px;align-items:center;font-size:32px;line-height:1.3}
+.disc .q{font-family:Poppins;font-weight:800;font-size:26px;letter-spacing:1px;flex:0 0 auto}
+.disc .r{font-family:Poppins;font-weight:800;font-size:40px;flex:0 0 auto}
+.disc.sim{background:var(--navy);color:#fff}
+.disc.sim .r{color:var(--lar)}
+.ag{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.ag li{display:flex;gap:24px;align-items:center;background:#fff;border-radius:16px;padding:14px 22px;font-size:29px;line-height:1.25}
+.ag li .d{flex:0 0 118px;font-family:Poppins;font-weight:800;font-size:34px;color:var(--lar)}
+.ag li .x{flex:1}
+.ag li .x b{font-family:Poppins;font-weight:700}
+.ag li .dc{flex:0 0 auto;font-family:Poppins;font-weight:700;font-size:20px;letter-spacing:1px;border:2px solid var(--lar);color:var(--lar);border-radius:30px;padding:4px 14px}
+.lista{list-style:none;margin-top:36px}
+.lista li{display:flex;gap:28px;align-items:flex-start;margin-bottom:30px;font-size:35px;line-height:1.35}
+.num{flex:0 0 70px;height:70px;border-radius:50%;background:var(--lar);color:#fff;font-family:Poppins;font-weight:800;font-size:36px;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-left:12px solid var(--lar);border-radius:18px;padding:30px 36px;margin-top:auto;font-size:32px;line-height:1.4}
+.box{background:var(--lar);color:#fff;border-radius:28px;padding:40px 44px;font-family:Poppins;font-weight:700;font-size:44px;line-height:1.25}
+.box small{display:block;font-family:Lato;font-weight:700;font-size:32px;margin-top:14px}
+.autor{display:flex;align-items:center;gap:34px;margin-top:auto}
+.foto{flex:0 0 200px;width:200px;height:200px;border-radius:50%;border:8px solid var(--lar);background:url(foto.jpg) center/cover}
+.autor b{font-family:Poppins;font-weight:800;font-size:44px;display:block}
+.autor .t{font-family:Poppins;font-weight:600;font-size:28px;color:var(--lar);display:block;margin:4px 0 10px}
+.autor .c{font-size:25px;line-height:1.4;opacity:.9;display:block}
+.sp{flex:1}
+.disc.prev{background:#fff;color:var(--navy);border:4px solid var(--navy)}
+.disc.prev .r{color:var(--lar)}
+.mini li{font-size:31px;padding:20px 26px}
+.mini li b.k{flex:0 0 150px}
+</style></head><body>
+<section class="s navy">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">01 / 09</span></div>
+ <div class="sp"></div>
+ <div class="tag">RADAR DOS CONCURSOS · SEMANA 08/12</div>
+ <h1>MP cria <em>2.100 cargos</em> na PF, na PRF e na Polícia Penal Federal</h1>
+ <p class="sub">E a CGU confirmou a discursiva em 13/12. Os padrões da PC-MA e da PC-AL saem em 08/12.</p>
+ <div class="chips"><span class="chip">CGU</span><span class="chip">Receita Federal</span><span class="chip">Banco Central</span><span class="chip">PF · PRF · PPF</span><span class="chip">PC-MA</span><span class="chip">PC-AL</span><span class="chip">TRF3</span><span class="chip">TJ-SP</span></div>
+ <div class="sp"></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Arraste →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">02 / 09</span></div>
+ <div class="tag">CONTROLE · PROVA EM 13/12</div>
+ <div class="org">CGU · AUDITOR FEDERAL DE FINANÇAS E CONTROLE · CEBRASPE</div>
+ <h2>Discursiva confirmada: <em>13/12</em>, das 16h às 19h30</h2>
+ <ul class="dados">
+ <li><b class="k">Convocação</b><span>edital publicado em 01/12</span></li>
+ <li><b class="k">Locais</b><span>no site do Cebraspe a partir de 07/12</span></li>
+ <li><b class="k">Objetiva</b><span>13/12, das 8h30 às 13h30</span></li>
+ <li><b class="k">Padrão</b><span>previsto para 15/12 · recurso em 16 e 17/12</span></li>
+ </ul>
+ <div class="disc sim"><span class="q">TEM DISCURSIVA?</span><span class="r">SIM</span><span>questão de 30 l (30 pts) + situação-problema de 60 l (70 pts)</span></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">03 / 09</span></div>
+ <div class="tag">FISCAL E FEDERAL · EDITAIS</div>
+ <div class="org">RECEITA FEDERAL · BANCO CENTRAL · SEFAZ-BA</div>
+ <h2>Receita e Bacen na <em>reta final</em> do edital</h2>
+ <ul class="dados mini">
+ <li><b class="k">Receita</b><span>FGV · 146 vagas · edital previsto para dezembro (prazo legal: 03/01/2027)</span></li>
+ <li><b class="k">Bacen</b><span>FGV · 100 Auditor + 50 Técnico · edital até 30/12</span></li>
+ <li><b class="k">Procurador</b><span>do BC vai no AGU Unificado (Cebraspe), em edital próprio</span></li>
+ <li><b class="k">SEFAZ-BA</b><span>contrato com a Cesgranrio assinado em 27/11 · sem edital</span></li>
+ </ul>
+ <div class="disc prev"><span class="q">TEM DISCURSIVA?</span><span class="r">PREVISTA</span><span>Receita: 2 questões (Auditor) e 1 (Analista)</span></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">04 / 09</span></div>
+ <div class="tag">POLICIAL · MP Nº 1.405/2026</div>
+ <div class="org">POLÍCIA FEDERAL · PRF · POLÍCIA PENAL FEDERAL</div>
+ <h2><em>2.100 cargos</em> criados pela MP de 03/12</h2>
+ <ul class="dados mini">
+ <li><b class="k">PRF</b><span>1.000 cargos de Policial Rodoviário Federal</span></li>
+ <li><b class="k">PF</b><span>600: 290 Agente · 165 Perito · 100 Escrivão · 35 Delegado · 10 Papiloscopista</span></li>
+ <li><b class="k">Penal Fed.</b><span>400 cargos de Policial Penal Federal</span></li>
+ <li><b class="k">Atenção</b><span>criar cargo não é autorizar concurso: falta a autorização</span></li>
+ </ul>
+ <div class="disc prev"><span class="q">TEM DISCURSIVA?</span><span class="r">HISTÓRICO</span><span>PF e PRF tiveram discursiva nos últimos editais</span></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">05 / 09</span></div>
+ <div class="tag">POLICIAL · PADRÃO EM 08/12</div>
+ <div class="org">PC-MA (OFICIAL INVESTIGADOR) · PC-AL (AGENTE E ESCRIVÃO) · CEBRASPE</div>
+ <h2>Padrão da redação sai em <em>08/12</em></h2>
+ <ul class="dados mini">
+ <li><b class="k">PC-MA</b><span>recurso contra o padrão em 09 e 10/12, das 10h às 18h</span></li>
+ <li><b class="k">PC-AL</b><span>recurso de 09 a 15/12</span></li>
+ <li><b class="k">Nota</b><span>07/01/2027 (PC-MA) · 15/01/2027 (PC-AL)</span></li>
+ <li><b class="k">PC-PR</b><span>Delegado: discursiva em 20/12 (FGV), 964 convocados</span></li>
+ </ul>
+ <div class="disc sim"><span class="q">TEM DISCURSIVA?</span><span class="r">SIM</span><span>PC-MA e PC-AL: texto de até 30 linhas</span></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">06 / 09</span></div>
+ <div class="tag">TRIBUNAIS</div>
+ <div class="org">TRF3 · TJ-SP · TRT-8 · TJ-PB · TRT-4</div>
+ <h2>TRF3 confirma a prova em <em>31/01</em></h2>
+ <ul class="dados mini">
+ <li><b class="k">TRF3</b><span>Vunesp · Analista R$ 16.040,87 · Técnico R$ 9.776,73</span></li>
+ <li><b class="k">TJ-SP</b><span>Vunesp · inscrições até 10/12 · prova em 14/03/2027</span></li>
+ <li><b class="k">Janeiro</b><span>TRT-8 (17/01) · TJ-PB (24/01) · TRT-4 (31/01)</span></li>
+ <li><b class="k">TJ-TO</b><span>nova comissão do concurso de servidores em 04/12</span></li>
+ </ul>
+ <div class="disc sim"><span class="q">TEM DISCURSIVA?</span><span class="r">SIM</span><span>TRF3: estudo de caso até 30 l (Analista) · redação (Técnico)</span></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">07 / 09</span></div>
+ <h2>Agenda das próximas <em>3 semanas</em></h2>
+ <ul class="ag">
+ <li><span class="d">08/12</span><span class="x"><b>PC-MA</b> (Inv.) e <b>PC-AL</b> · padrão preliminar</span><span class="dc">DISC.</span></li>
+ <li><span class="d">09/12</span><span class="x">Recurso do padrão · <b>PC-MA</b> até 10/12 · <b>PC-AL</b> até 15/12</span><span class="dc">DISC.</span></li>
+ <li><span class="d">10/12</span><span class="x"><b>TJ-SP</b> · fim das inscrições</span><span class="dc">DISC.</span></li>
+ <li><span class="d">13/12</span><span class="x"><b>CGU</b>, <b>PC-MA</b> (Delegado) e <b>PM-SC</b> · provas</span><span class="dc">DISC.</span></li>
+ <li><span class="d">15/12</span><span class="x"><b>CGU</b> · padrão preliminar (previsto)</span><span class="dc">DISC.</span></li>
+ <li><span class="d">16/12</span><span class="x"><b>CGU</b> · recurso até 17/12 · <b>PC-PE</b> · fim das inscrições</span><span class="dc">DISC.</span></li>
+ <li><span class="d">20/12</span><span class="x"><b>SEFAZ-SP</b>, <b>PC-PR</b> (Delegado) e <b>SEFAZ-AL</b> (objetiva) · provas</span><span class="dc">DISC.</span></li>
+ <li><span class="d">22/12</span><span class="x"><b>PM-SP</b> · fim das inscrições (2.000 vagas)</span><span class="dc">DISC.</span></li>
+ </ul>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">08 / 09</span></div>
+ <div class="tag">JANELAS DE RECURSO</div>
+ <h2>PC-MA e PC-AL: recurso contra o padrão a partir de <em>09/12</em></h2>
+ <p class="sub" style="font-size:34px;margin-top:22px">No Cebraspe, o padrão preliminar tem recurso próprio. Vale recorrer quando:</p>
+ <ul class="lista">
+ <li><span class="num">1</span><span>há resposta <b>correta</b> que o padrão não previu;</span></li>
+ <li><span class="num">2</span><span>o padrão traz erro técnico ou fundamento <b>desatualizado</b>;</span></li>
+ <li><span class="num">3</span><span>um item do comando ficou <b>sem</b> aspecto no padrão.</span></li>
+ </ul>
+ <div class="card"><b>Próximas janelas:</b> CGU 16 e 17/12 (previsto) · PC-MA Delegado 16 e 17/12 (previsto). Depois vem o recurso contra a nota.</div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+<section class="s claro">
+ <div class="top"><span class="wm">AUDITOR DISCURSIVAS</span><span class="ct">09 / 09</span></div>
+ <div class="sp"></div>
+ <h2>Resumo: <em>2.100 cargos</em> federais, CGU em 13/12 e padrões policiais em 08/12.</h2>
+ <div class="box" style="margin-top:46px">Siga @auditor_discursivas e salve: toda terça, as datas que mexem na sua discursiva.<small>Manda para quem vai fazer CGU, PC-MA ou PC-AL.</small></div>
+ <div class="sp"></div>
+ <div class="autor">
+ <div class="foto"></div>
+ <div><b>Samuel Wolf</b><span class="t">Recursos de provas discursivas</span><span class="c">Engenheiro pelo ITA · Auditor de Controle Externo do TCE-RJ · Nomeado Auditor Fiscal da SEFAZ-RS e da SEFIN Manaus</span></div>
+ </div>
+ <p style="font-size:28px;margin-top:30px;line-height:1.35">Saiu sua nota? Manda <b style="color:var(--lar)">RECURSO</b> no direct.</p>
+ <div style="height:30px"></div>
+ <div class="rod"><span>@auditor_discursivas</span><span class="sv">Salvar →</span></div>
+</section>
+
+</body></html>
