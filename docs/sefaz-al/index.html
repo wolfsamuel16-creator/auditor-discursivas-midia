@@ -209,7 +209,6 @@
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
           <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
           <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
-          <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
           <label>Seu @ no Instagram<input type="text" name="instagram" placeholder="@seuperfil"></label>
           <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
           <div class="msg" id="mComprar" role="status"></div>
@@ -262,11 +261,11 @@
         </div>
         <div class="painel">
           <h3>Paguei pelo direct</h3>
-          <p>Ou por um link do Mercado Pago que recebeu de nós.</p>
+          <p>Ou por um link de pagamento (Pix ou cartão) que recebeu de nós.</p>
           <form id="fLiberar" novalidate>
             <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
             <label>Seu e-mail<input type="email" name="email" autocomplete="email" required></label>
-            <label>Nome de quem pagou no Mercado Pago<input type="text" name="pagador" required></label>
+            <label>Nome de quem pagou<input type="text" name="pagador" required></label>
             <button class="btn claro cheio" type="submit">Conferir e abrir minha área</button>
             <div class="msg" id="mLiberar" role="status"></div>
           </form>
@@ -321,7 +320,6 @@ $("fComprar").addEventListener("submit", async ev => {
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o material e as devolutivas.");
   if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
-  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
     const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha });
@@ -339,7 +337,7 @@ $("fLiberar").addEventListener("submit", async ev => {
   const f = ev.target, m = $("mLiberar"), b = f.querySelector("button");
   const d = Object.fromEntries(new FormData(f));
   if (!d.email || !d.pagador) return msg(m, "erro", "Preencha o e-mail e o nome de quem pagou.");
-  b.disabled = true; b.textContent = "Conferindo no Mercado Pago…";
+  b.disabled = true; b.textContent = "Conferindo o pagamento…";
   try {
     const r = await chama({ acao: "pacote", nome: d.nome, email: d.email, pagador: d.pagador });
     if (r.ok && r.t) { salvarToken(r.t); msg(m, "ok", r.msg); location.href = AREA; return; }

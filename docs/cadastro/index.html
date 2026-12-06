@@ -58,7 +58,6 @@
       <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
       <label>Seu e-mail <small>(é o seu login; as devolutivas também chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
       <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
-      <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>
       <label>Seu @ no Instagram<input type="text" name="instagram" placeholder="@seuperfil"></label>
       <label class="check"><input type="checkbox" name="aceite"> <span>Autorizo o uso dos meus dados e do meu texto para a correção e o envio da devolutiva.</span></label>
       <button class="btn pri cheio" type="submit" id="btnCadastro">Criar minha conta e começar</button>
@@ -111,7 +110,6 @@ $("fCadastro").addEventListener("submit", async ev => {
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o link da área e as devolutivas.");
   if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
-  if (d.senha !== d.senha2) return msg(m, "erro", "As duas senhas não são iguais.");
   if (!f.aceite.checked) return msg(m, "erro", "Marque a autorização para criarmos a sua conta.");
   b.disabled = true; b.textContent = "Criando a sua conta…";
   try {
