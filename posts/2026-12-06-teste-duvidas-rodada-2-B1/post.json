@@ -41,5 +41,8 @@
     "enquadramento": "corte curto só da Dúvida 3 (erro de português), abrindo pela pergunta; punch-in 110%/108%/110%/109%/110%/108% centralizado com posição vertical alternada (rótulos e legendas queimados inteiros); cartão final 100%"
   },
   "isAiGenerated": false,
-  "status": "aguardando"
+  "status": "agendado",
+  "metricool_id": 456251933,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3201417085824222921",
+  "agendado_em": "2026-12-06T07:34:00"
 }

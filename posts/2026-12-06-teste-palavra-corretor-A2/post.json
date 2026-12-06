@@ -43,5 +43,8 @@
   "isAiGenerated": false,
   "runway_falhou": "tipo C planejado; Runway recusou (workspace_limit) em 06/12 — feito tipo A",
   "observacao": "horário 19h30 movido para 18h30 (carrossel pós-prova policial às 20h)",
-  "status": "aguardando"
+  "status": "agendado",
+  "metricool_id": 456251966,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4741257217281341925",
+  "agendado_em": "2026-12-06T07:34:00"
 }
