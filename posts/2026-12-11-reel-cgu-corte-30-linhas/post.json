@@ -1,1 +1,12 @@
-{"publicar_em":"2026-12-11T18:30:00","tipo":"reel","origem":"Corte da Edição CGU (dúvida 1)","palavra_chave":"CGU","primeiro_comentario":"📌 Aula gratuita da CGU: mande CGU no direct.","status":"aguardando","metricool_id":null}
+{
+ "publicar_em": "2026-12-11T18:30:00",
+ "tipo": "reel",
+ "origem": "Corte da Edição CGU (dúvida 1)",
+ "palavra_chave": "CGU",
+ "primeiro_comentario": "📌 Aula gratuita da CGU: mande CGU no direct.",
+ "status": "agendado",
+ "metricool_id": 457871565,
+ "uuid": "-2256255852316180252",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-2256255852316180252",
+ "agendado_em": "2026-12-07T11:51:00-03:00"
+}
