@@ -22,7 +22,18 @@
   "story_01.png"
  ],
  "primeiro_comentario": "",
- "status": "aguardando",
+ "status": "agendado",
  "metricool_id": null,
- "stories_metricool": []
+ "stories_metricool": [
+  458309953,
+  458310528,
+  458310586,
+  458310765,
+  458310834,
+  458310946,
+  458310980
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=4760328495371079118",
+ "agendado_em": "2026-12-07T16:36:00",
+ "observacao": "vídeo 292,1 s em 6 partes (cortes em silêncios 48,11/99,97/148,8/194,82/242,67 s; 5 partes não fechavam em silêncio ≤59 s)"
 }
