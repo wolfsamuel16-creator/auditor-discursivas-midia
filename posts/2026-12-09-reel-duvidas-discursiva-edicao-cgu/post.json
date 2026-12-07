@@ -5,8 +5,10 @@
  "palavra_chave": "CGU",
  "primeiro_comentario": "📌 Ainda não pegou a aula gratuita da CGU? Mande CGU no direct.",
  "status": "agendado",
- "metricool_id": 457871519,
+ "metricool_id": 458025486,
  "uuid": "-9146186726114769032",
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-9146186726114769032",
- "agendado_em": "2026-12-07T11:51:00-03:00"
+ "agendado_em": "2026-12-07T11:51:00-03:00",
+ "atualizado_em": "2026-12-07T13:26:00-03:00",
+ "correcao": "07/12: correção pedida pelo Samuel (repetição cortada / rolagem do material com rosto em círculo)"
 }
