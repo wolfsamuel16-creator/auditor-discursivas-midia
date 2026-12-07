@@ -1,0 +1,38 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-07T16:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-24-reel-duvidas-recurso-rodada-1",
+ "gancho": "Recurso funciona mesmo? / Ou é papo de vendedor?",
+ "montagem": {
+  "trechos": [
+   [
+    71.15,
+    73.65
+   ],
+   [
+    75.25,
+    78.85
+   ],
+   [
+    79.1,
+    94.05
+   ],
+   [
+    118.0,
+    122.2
+   ],
+   [
+    139.11,
+    141.5
+   ]
+  ],
+  "duracao": 27.69,
+  "enquadramento": "uma ideia (dúvida 3, não usada antes); abre pela pergunta 'Funciona mesmo? papo de vendedor?'; punch-in 112/118/110/116% com deslocamentos alternados, ancorado no topo (legendas queimadas inteiras); cartão final 100%; gancho no alto, entre o selo e a legenda"
+ },
+ "runway_falhou": "tipo C não tentado: Runway sem créditos/limite do workspace desde 29/11 → feito B"
+}

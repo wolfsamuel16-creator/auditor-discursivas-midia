@@ -1,0 +1,42 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-07T20:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-17-reel-recurso-antes-da-nota",
+ "gancho": "Recurso só depois da nota? / Isso é mito.",
+ "montagem": {
+  "trechos": [
+   [
+    6.5,
+    13.2
+   ],
+   [
+    13.85,
+    26.85
+   ],
+   [
+    27.4,
+    34.4
+   ],
+   [
+    35.1,
+    43.95
+   ],
+   [
+    59.55,
+    63.4
+   ],
+   [
+    76.45,
+    78.83
+   ]
+  ],
+  "duracao": 41.87,
+  "enquadramento": "abre por 'muita gente acha... é um mito'; punch-in 115/110/118/112/116% com posições alternadas, ancorado no topo (títulos queimados inteiros); cartão final 100%; gancho no peito"
+ },
+ "horario_obs": "19h30 movido para 20h30 (Reel no feed às 19h30)"
+}
