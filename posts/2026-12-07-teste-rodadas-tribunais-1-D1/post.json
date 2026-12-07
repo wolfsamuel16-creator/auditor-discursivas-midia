@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-07T13:00:00",
  "tipo_versao": "D",
@@ -20,5 +20,18 @@
   "duracao": 28.5,
   "enquadramento": "fundo navy, slide centralizado com zoom lento 100→104%, xfade 0,3 s, capa original fora, rodapé @auditor_discursivas"
  },
- "horario_obs": "13h: 1 h depois do carrossel e do Reel das 12h"
+ "horario_obs": "13h: 1 h depois do carrossel e do Reel das 12h",
+ "metricool_id": 457503561,
+ "uuid": "-782837045909893436",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-782837045909893436",
+ "agendado_em": "2026-12-07T07:32:00",
+ "shareTrialAutomatically": false,
+ "musica": {
+  "genero": "folk",
+  "faixa": "Fields Of Gold — Goldenrod",
+  "via": "catalogo",
+  "audioId": "2055735955041896",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
 }

@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-07T20:30:00",
  "tipo_versao": "A",
@@ -38,5 +38,10 @@
   "duracao": 41.87,
   "enquadramento": "abre por 'muita gente acha... é um mito'; punch-in 115/110/118/112/116% com posições alternadas, ancorado no topo (títulos queimados inteiros); cartão final 100%; gancho no peito"
  },
- "horario_obs": "19h30 movido para 20h30 (Reel no feed às 19h30)"
+ "horario_obs": "19h30 movido para 20h30 (Reel no feed às 19h30)",
+ "metricool_id": 457503636,
+ "uuid": "8448676024797253460",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=8448676024797253460",
+ "agendado_em": "2026-12-07T07:32:00",
+ "shareTrialAutomatically": false
 }
