@@ -1,1 +1,12 @@
-{"publicar_em":"2026-12-08T16:30:00","tipo":"trial_reel","canal":"Metricool (TRIAL_REEL)","origem":"Reels de teste · 2ª tomada do anúncio do Treino Câmara (Perfect-Selfie 160945, 05/12/2026)","status":"aguardando","metricool_id":null,"isAiGenerated":false}
+{
+ "publicar_em": "2026-12-08T16:30:00",
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste · 2ª tomada do anúncio do Treino Câmara (Perfect-Selfie 160945, 05/12/2026)",
+ "status": "agendado",
+ "metricool_id": 457746306,
+ "isAiGenerated": false,
+ "uuid": "-6604135736965313400",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6604135736965313400",
+ "agendado_em": "2026-12-07T10:47:00-03:00"
+}
