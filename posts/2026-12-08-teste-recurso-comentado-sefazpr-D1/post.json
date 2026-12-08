@@ -1,0 +1,26 @@
+{
+ "publicar_em": "2026-12-08T13:00:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-07-recurso-comentado",
+ "gancho": "Item zerado? / Aponte a linha da folha.",
+ "isAiGenerated": false,
+ "montagem": {
+  "slides": [
+   "gancho 2,5 s",
+   "03 inteiro 4 s",
+   "03 aproximado 112→115% na folha 3,5 s",
+   "02 inteiro 4 s",
+   "02 aproximado 112→115% no espelho 3,5 s",
+   "04 inteiro 4 s",
+   "04 aproximado 112→115% 4 s",
+   "05 (CTA) 4,5 s"
+  ],
+  "duracao": 27.9,
+  "enquadramento": "fundo navy, slide centralizado com zoom lento 100→104%, xfade 0,3 s, capa original fora, rodapé @auditor_discursivas"
+ },
+ "horario_obs": "13h: 1 h depois do Reel das 12h",
+ "status": "aguardando"
+}
