@@ -46,5 +46,10 @@
   "enquadramento": "punch-in alternado 112/108/110/112/108/112/110/108%, alinhado à esquerda para manter as legendas queimadas inteiras; abre pela frase 'Esse erro desconta ponto'; quadro do quiz encurtado para 3 s"
  },
  "horario_obs": "19h30 colidia com o Reel das 19h30 e não havia horário a ≥1 h de 18h, 19h30 e 21h até 20h30; movido para 17h (1 h depois do teste das 16h30 e 1 h antes do carrossel das 18h)",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 459108852,
+ "uuid": "3062733057977632911",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3062733057977632911",
+ "agendado_em": "2026-12-08T07:31:00",
+ "shareTrialAutomatically": false
 }

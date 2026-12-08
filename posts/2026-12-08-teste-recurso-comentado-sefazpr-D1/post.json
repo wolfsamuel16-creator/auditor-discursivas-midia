@@ -22,5 +22,18 @@
   "enquadramento": "fundo navy, slide centralizado com zoom lento 100→104%, xfade 0,3 s, capa original fora, rodapé @auditor_discursivas"
  },
  "horario_obs": "13h: 1 h depois do Reel das 12h",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 459108818,
+ "uuid": "-4781227262686706422",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4781227262686706422",
+ "agendado_em": "2026-12-08T07:31:00",
+ "shareTrialAutomatically": false,
+ "musica": {
+  "genero": "rock",
+  "faixa": "Smuggler's Surf Cove — Dren McDonald (surf rock instrumental)",
+  "via": "catalogo",
+  "audioId": "622889908690386",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
 }
