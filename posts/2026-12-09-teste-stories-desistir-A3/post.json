@@ -1,0 +1,41 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-09T16:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-18-teste-stories-desistir-A1",
+ "gancho": "Concurso é acúmulo / de conhecimento.",
+ "montagem": {
+  "trechos": [
+   [
+    40.8,
+    45.5
+   ],
+   [
+    6.55,
+    9.12
+   ],
+   [
+    9.15,
+    17.45
+   ],
+   [
+    31.62,
+    36.42
+   ],
+   [
+    46.3,
+    48.85
+   ],
+   [
+    48.9,
+    51.33
+   ]
+  ],
+  "duracao": 25.42,
+  "enquadramento": "punch-in 118/110/115/120/112% com deslocamentos diferentes; abre por 'não desista... vale muito a pena'; card da caixinha coberto por faixa navy de largura total com a pergunta reescrita; cartão final 100%"
+ }
+}

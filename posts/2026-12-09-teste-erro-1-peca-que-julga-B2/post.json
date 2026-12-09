@@ -1,0 +1,38 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-09T20:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-19-reel-erro-1-peca-que-julga",
+ "gancho": "Fecho da peça técnica: / 4 propostas na prática",
+ "montagem": {
+  "trechos": [
+   [
+    44.3,
+    49.1
+   ],
+   [
+    49.6,
+    65.55
+   ],
+   [
+    65.62,
+    71.75
+   ],
+   [
+    72.0,
+    76.05
+   ],
+   [
+    76.1,
+    78.6
+   ]
+  ],
+  "duracao": 33.5,
+  "enquadramento": "punch-in 116/113/110/112% com posições diferentes; abre por 'ante o exposto, propõe-se ao relator'; sem a cena de IA do plenário; painéis queimados inteiros; cartão final 100%"
+ },
+ "observacao": "horário movido de 19h30 para 20h30 (Reel do feed às 19h)"
+}
