@@ -56,7 +56,7 @@ Exceção da Rodada 1: anúncio sobe seg 16/11 18h47 (a semana 09–15/11 já es
 | # | Data | Trilha | Rodada | Temas |
 |---|---|---|---|---|
 | 4 | 04/12/2026 | Tribunais | 1 | Terceirização na Administração e responsabilidade subsidiária (estudo de caso) · IA no Judiciário (redação) — publicada 19h30 (story 19h45) e Reel 05/12 13h30, por causa de outros posts no horário |
-| 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal |
+| 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal (caso de município) e limitação de empenho — publicada 19h30 (story 19h45) e Reel 12/12 13h30, por causa de outros posts no horário |
 | 6 | 18/12/2026 | Fiscal | 2 | Transação tributária · Conformidade cooperativa |
 | 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Susp e crime organizado · Saúde mental do policial |
 | 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | a pesquisar |
@@ -80,3 +80,9 @@ Depois, o rodízio continua semanal (sexta) com os temas restantes e temas novos
 
 ## Anúncio (regra de 29/11/2026 — substitui a regra de R$ 100/rodada acima)
 Cada rodada ganha UM anúncio de 10 dias, cerca de R$ 150 no total, com o carrossel E o Reel no mesmo anúncio (Gerenciador, "Usar posts existentes", objetivo Mensagens). A tarefa "Rodadas de Discursiva" só registra a linha PLANEJADO na planilha; quem sobe, aumenta e pausa é a tarefa "Anúncios · acompanhamento diário".
+
+## Controle 2 (Rodada 5, 11/12/2026)
+- Tema 1: texto dissertativo (LAI: regra × exceção, transparência ativa e passiva; LRF arts. 48, 48-A e 73-C; controle social). Tema 2: situação hipotética de município (Executivo a 52% e 55% da RCL: alerta 48,6%, prudencial 51,3%, limite 54%; art. 23 + CF, art. 169; ADI 2.238 afastou redução de jornada com redução de vencimentos; limitação de empenho do art. 9.º).
+- Fontes conferidas: LRF (texto compilado do Planalto, Lcp101.htm), LAI (Planalto, L12527.htm), STF Tema 483 (ARE 652.777), ADI 2.238 (julgada em 24/6/2020). O § 3.º do art. 9.º (Executivo limita os demais Poderes) não foi usado: consta "Vide ADI 2238".
+- Carrossel: carrossel/controle-2.html (modelo tribunais-1). Reel: slide 01 com gancho "Prefeitura estourou o limite de pessoal: e agora?" (3,5 s) → 04 → 03 → 02 → 05, 28 s, feito com PIL + ffmpeg (fundo navy, slide em y=285, @auditor_discursivas embaixo).
+- Modelo de carrossel mais recente: carrossel/controle-2.html.
