@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-09T20:30:00",
  "tipo_versao": "B",
@@ -34,5 +34,9 @@
   "duracao": 33.5,
   "enquadramento": "punch-in 116/113/110/112% com posições diferentes; abre por 'ante o exposto, propõe-se ao relator'; sem a cena de IA do plenário; painéis queimados inteiros; cartão final 100%"
  },
- "observacao": "horário movido de 19h30 para 20h30 (Reel do feed às 19h)"
+ "observacao": "horário movido de 19h30 para 20h30 (Reel do feed às 19h)",
+ "metricool_id": 460607148,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-8373906058112382908",
+ "agendado_em": "2026-12-09T07:29:00",
+ "shareTrialAutomatically": false
 }

@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-09T16:30:00",
  "tipo_versao": "A",
@@ -37,5 +37,9 @@
   ],
   "duracao": 25.42,
   "enquadramento": "punch-in 118/110/115/120/112% com deslocamentos diferentes; abre por 'não desista... vale muito a pena'; card da caixinha coberto por faixa navy de largura total com a pergunta reescrita; cartão final 100%"
- }
+ },
+ "metricool_id": 460607119,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=6093271949887097218",
+ "agendado_em": "2026-12-09T07:29:00",
+ "shareTrialAutomatically": false
 }
