@@ -6,5 +6,13 @@
  "palavra_chave": "CONTROLE",
  "primeiro_comentario": "📌 Mande CONTROLE no direct que eu te envio a Rodada 2 em PDF. Próxima rodada: Fiscal, em 18/12.",
  "observacao": "13h30 porque 12/12 já tem Reel às 10h e Reel de teste às 13h",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 460625301,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=7024518726976096716",
+ "agendado_em": "2026-12-09T07:44:00",
+ "musica": {
+  "audioId": "2477944699150252",
+  "titulo": "Peaceful Piano",
+  "artista": "Dr. Pheel"
+ }
 }
