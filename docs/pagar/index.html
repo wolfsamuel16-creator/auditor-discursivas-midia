@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagamento do recurso | Auditor Discursivas</title>
+<meta property="og:title" content="Pagamento do recurso">
+<meta property="og:description" content="Pix, ou cartão em até 12x. Veja o valor de cada parcela antes de pagar.">
+<meta property="og:image" content="https://auditordiscursivas.com.br/og-logo.jpg">
+<link rel="icon" href="/foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sefaz-al/estilo.css?v=5">
+<style>
+  .topo{background:var(--navy);color:#fff;padding:40px 0 44px}
+  .topo p{color:#d7dde6;margin-top:12px}
+  main.wrap{padding-top:32px;padding-bottom:56px}
+  .valor{font:800 38px/1.1 Poppins,sans-serif;margin:2px 0 4px}
+  .nota{color:var(--suave);font-size:15px}
+  .painel form{margin-top:20px}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="wrap"><a class="logo" href="/">AUDITOR <span>DISCURSIVAS</span></a></div>
+</header>
+<section class="topo">
+  <div class="wrap estreito">
+    <h1>Pagamento do recurso</h1>
+    <p>Elaboração de recurso contra a nota da prova discursiva.</p>
+  </div>
+</section>
+<main class="wrap estreito">
+  <div class="painel" id="pgto">
+    <p class="nota">Valor do recurso</p>
+    <div class="valor" id="valor"></div>
+    <p class="nota">No Pix, você paga este valor. No cartão, em 1x ou parcelado, há o acréscimo das taxas do cartão. Na tela seguinte, escolha o mesmo número de parcelas.</p>
+    <form id="fPagar" novalidate>
+      <label>Forma de pagamento<select id="selForma"></select></label>
+      <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
+      <div class="msg" id="mPagar" role="status"></div>
+    </form>
+  </div>
+  <div class="painel oculto" id="obrigado">
+    <h2>Pagamento enviado</h2>
+    <p>Assim que ele for aprovado, nós recebemos o aviso e a nota fiscal é emitida. Continue a conversa no direct do @auditor_discursivas.</p>
+  </div>
+  <div class="painel oculto" id="semValor">
+    <h2>Link incompleto</h2>
+    <p>Peça o link de pagamento no direct do @auditor_discursivas.</p>
+  </div>
+</main>
+<footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
+<script src="/treinos.js?v=4"></script>
+<script>
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), V = Number(q.get("v"));
+const VALORES = [300, 350, 400, 600, 650, 700, 900, 1000, 1200, 1300]; // igual ao RECURSO_VALORES do Asaas.gs
+function ver(id) { ["pgto", "obrigado", "semValor"].forEach(x => $(x).classList.toggle("oculto", x !== id)); }
+if (q.get("ok")) ver("obrigado");
+else if (!VALORES.includes(V)) ver("semValor");
+else {
+  $("valor").textContent = reais(V);
+  montaFormas($("selForma"), V);
+  $("selForma").value = "1"; // este link é o do cartão
+}
+function erro(t) { $("mPagar").className = "msg erro"; $("mPagar").textContent = t; }
+$("fPagar").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const b = $("btnPagar"); $("mPagar").className = "msg"; b.disabled = true; b.textContent = "Abrindo o pagamento…";
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao: "pagar", valor: V, ...formaEscolhida($("selForma")) }) }).then(x => x.json());
+    if (r.ok && r.url) { location.href = r.url; return; }
+    erro(r.erro || "Não consegui abrir o pagamento. Tente de novo.");
+  } catch (e) { erro("Sem conexão. Confira a internet e tente de novo."); }
+  b.disabled = false; b.textContent = "Ir para o pagamento";
+});
+addEventListener("pageshow", () => { $("btnPagar").disabled = false; $("btnPagar").textContent = "Ir para o pagamento"; });
+</script>
+</body>
+</html>

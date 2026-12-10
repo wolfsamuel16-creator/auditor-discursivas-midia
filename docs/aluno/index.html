@@ -203,6 +203,7 @@
         <ul id="ofLista"></ul>
         <div class="preco" id="ofPreco">R$ 67<s>R$ 147</s></div>
         <p style="font-size:14px;margin-bottom:16px" id="ofObs"></p>
+        <label style="color:#fff;margin-bottom:14px">Forma de pagamento <small style="color:#c9d2de">(no cartão, há acréscimo das taxas; na tela seguinte, escolha o mesmo número de parcelas)</small><select id="selForma"></select></label>
         <button class="btn pri" type="button" id="btnComprar">Comprar o pacote</button>
         <div class="msg" id="mComprar" role="status" style="margin-top:12px"></div>
       </div>
@@ -223,7 +224,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=3"></script>
+<script src="/treinos.js?v=4"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -233,7 +234,7 @@ async function chama(dados){
 }
 const mostrar = (id, sim) => $(id).classList.toggle("oculto", !sim);
 
-// sessão: salva neste aparelho no login (ou trazida pelo retorno do Mercado Pago)
+// sessão: salva neste aparelho no login (ou trazida pelo retorno do pagamento)
 const q = new URLSearchParams(location.search);
 const ref = (q.get("external_reference") || "").split("|");
 let T = q.get("t") || ref[0] || "";
@@ -304,9 +305,9 @@ function desenhaTreino(t){
     });
     const ul = $("ofLista"); ul.innerHTML = "";
     [C.metodo, "10 temas inéditos, com 10 correções e 10 reescritas", C.recurso].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
-    const p = precoAgora(t.treino);
-    if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix ou cartão, pelo Mercado Pago."; }
-    else { $("ofPreco").textContent = "R$ 147"; $("ofObs").textContent = "Pix ou cartão, pelo Mercado Pago."; }
+    const p = precoAgora(t.treino); montaFormas($("selForma"), p);
+    if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas."; }
+    else { $("ofPreco").textContent = "R$ 147"; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
   }
   mostrar("areaPaga", t.pago);
   mostrar("areaGratis", !t.pago);
@@ -399,7 +400,7 @@ async function carregar(){
   if (pagando && t && !t.pago) {
     tentativas++;
     $("titulo").textContent = "Quase lá" + (r.nome ? ", " + r.nome : "");
-    $("sub").textContent = "Assim que o Mercado Pago aprovar, o pacote é liberado aqui mesmo.";
+    $("sub").textContent = "Assim que o pagamento for aprovado, o pacote é liberado aqui mesmo.";
     if (r.pendente) { $("esperaTit").textContent = "Aguardando a confirmação do Pix…"; $("esperaTxt").textContent = "Se você já pagou, deixe esta página aberta: ela confere sozinha a cada poucos segundos. Quando aprovar, você também recebe um e-mail."; }
     else if (tentativas > 8) { $("esperaTit").textContent = "Ainda não vi o seu pagamento"; $("esperaTxt").textContent = "Se ainda não concluiu, volte e conclua o pagamento. Se já pagou, deixe esta página aberta: ela continua conferindo."; }
     ["painelTreino", "catalogoBox", "guardeBox", "erro", "senhaBox", "semTreino"].forEach(x => mostrar(x, false));
@@ -421,7 +422,7 @@ $("btnComprar").addEventListener("click", async () => {
   const b = $("btnComprar"), m = $("mComprar");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
-    const r = await chama({ acao: "iniciar", t: T, treino: ATUAL });
+    const r = await chama({ acao: "iniciar", t: T, treino: ATUAL, ...formaEscolhida($("selForma")) });
     if (r.ok && r.url) { try { sessionStorage.setItem("aluno_pagando", "1"); } catch (e) {} location.href = r.url; return; }
     if (r.ok && r.jaAluno) { carregar(); }
     else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");

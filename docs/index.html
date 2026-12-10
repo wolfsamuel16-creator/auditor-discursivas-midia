@@ -249,7 +249,7 @@ h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.12;letter-spacing:-.015em}
         <li>Nota estimada por quesito e parágrafo reescrito</li>
         <li>R$ 50 de desconto no recurso da Câmara</li>
       </ul>
-      <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span><span class="obs" id="precoObs">Pré-estreia até 11/12 · depois, R$ 147 · Pix ou cartão</span></div>
+      <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span><span class="obs" id="precoObs">Pré-estreia até 11/12 · depois, R$ 147 · Pix ou cartão em até 12x</span></div>
       <div class="acoes">
         <a class="btn pri" href="camara/#pacote">Quero o pacote</a>
         <a class="btn leve" href="cadastro/?treino=CAMARA">Teste grátis</a>
@@ -459,7 +459,7 @@ if (agora >= new Date("2026-12-10T00:00:00-03:00")) $("irTreino").textContent = 
 if (agora >= new Date("2026-12-12T00:00:00-03:00")) {
   $("precoDe").classList.add("oculto");
   $("precoPor").textContent = "R$ 147";
-  $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago";
+  $("precoObs").textContent = "Pix ou cartão em até 12x";
   $("irCamara").textContent = "Ver o pacote";
   $("fita").textContent = "NOVO";
 }

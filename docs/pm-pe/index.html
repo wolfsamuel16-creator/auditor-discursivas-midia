@@ -205,12 +205,13 @@
 
       <div class="painel compra">
         <div class="preco"><span class="por" id="precoPor">R$ 67</span><span class="de" id="precoDe">R$ 147</span></div>
-        <p class="prazo" id="precoObs">Preço de pré-estreia até 16/12/2026 (a partir de 17/12, R$ 147). Pix ou cartão, pelo Mercado Pago.</p>
+        <p class="prazo" id="precoObs">Preço de pré-estreia até 16/12/2026 (a partir de 17/12, R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas.</p>
         <form id="fComprar" novalidate>
           <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
           <label>Seu e-mail <small>(é o seu login; o material e as devolutivas chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
           <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
           <label>Seu @ no Instagram<input type="text" name="instagram" placeholder="@seuperfil"></label>
+          <label>Forma de pagamento <small>(no cartão, há acréscimo das taxas; na tela seguinte, escolha o mesmo número de parcelas)</small><select id="selForma"></select></label>
           <button class="btn pri cheio" type="submit" id="btnPagar">Ir para o pagamento</button>
           <div class="msg" id="mComprar" role="status"></div>
         </form>
@@ -284,7 +285,7 @@
   <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
 </div>
 
-<script src="/treinos.js?v=3"></script>
+<script src="/treinos.js?v=4"></script>
 <script>
 const TREINO = "PM-PE";
 const AREA = "/aluno/?treino=" + TREINO;
@@ -294,7 +295,7 @@ const $ = id => document.getElementById(id);
 if (new Date() >= new Date("2026-12-17T00:00:00-03:00")) {
   $("precoDe").classList.add("oculto");
   $("precoPor").textContent = "R$ 147";
-  $("precoObs").textContent = "Pix ou cartão, pelo Mercado Pago.";
+  $("precoObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas.";
   $("fixoPreco").textContent = "R$ 147";
 }
 
@@ -314,7 +315,8 @@ function lerToken(){ try { return localStorage.getItem("aluno_t") || ""; } catch
 function salvarToken(t){ try { localStorage.setItem("aluno_t", t); localStorage.setItem("aluno_treino", TREINO); } catch (e) {} }
 
 
-// comprar: Mercado Pago e volta direto para a área
+// comprar: Asaas e volta direto para a área
+montaFormas($("selForma"), (new Date() >= new Date(TREINOS[TREINO].preAte + "T23:59:59-03:00")) ? 147 : 67);
 $("fComprar").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target, m = $("mComprar"), b = $("btnPagar");
@@ -324,7 +326,7 @@ $("fComprar").addEventListener("submit", async ev => {
   if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
-    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha });
+    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha, ...formaEscolhida($("selForma")) });
     if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
     msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
     if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "/entrar/?treino=" + TREINO; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }

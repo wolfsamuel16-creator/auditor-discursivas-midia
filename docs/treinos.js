@@ -53,3 +53,23 @@ const TREINOS = {
       "Emendas ao projeto de lei orçamentária e emendas impositivas", "Parecer técnico: adequação financeira e orçamentária",
       "Parecer técnico: vício de iniciativa", "Parecer técnico: sustação de ato normativo do Executivo"] }
 };
+
+// Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
+// (taxa do cartão + antecipação). Igual ao cartao_() do Asaas.gs: mudou lá, mude aqui.
+function cartao(base, n) {
+  const promo = new Date() < new Date("2027-03-03T00:00:00-03:00");
+  const taxa = ((n === 1 ? 1.99 : n <= 6 ? 2.49 : 2.99) + (promo ? 0 : 1)) / 100;
+  const ant = (n === 1 ? 0.0115 : 0.016) * (n + 1) / 2;
+  const total = (base / (1 - ant) + 0.49) / (1 - taxa);
+  const parcela = Math.ceil(total * 100 / n - 1e-6) / 100;
+  return { parcela: parcela, total: Math.round(parcela * n * 100) / 100 };
+}
+function reais(v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function montaFormas(sel, base) {
+  const antes = sel.value; sel.innerHTML = "";
+  const add = (v, txt) => { const o = document.createElement("option"); o.value = v; o.textContent = txt; sel.appendChild(o); };
+  add("pix", "Pix: " + reais(base));
+  for (let n = 1; n <= 12; n++) { const k = cartao(base, n); add(String(n), n === 1 ? "Cartão em 1x: " + reais(k.total) : "Cartão em " + n + "x de " + reais(k.parcela) + " (total " + reais(k.total) + ")"); }
+  if (antes) sel.value = antes;
+}
+function formaEscolhida(sel) { return sel.value === "pix" ? { forma: "pix" } : { forma: "cartao", parcelas: Number(sel.value) }; }
