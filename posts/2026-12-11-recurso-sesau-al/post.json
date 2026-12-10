@@ -3,8 +3,15 @@
  "tipo": "carrossel",
  "origem": "Central (campanha de recurso SESAU-AL contra a nota; mesma peça do anúncio de 10 a 14/12)",
  "primeiro_comentario": "📌 Mande RECURSO SESAU-AL no direct: a análise de viabilidade é gratuita.",
- "stories_publicar_em": ["2026-12-11T10:15:00"],
+ "stories_publicar_em": [
+  "2026-12-11T10:15:00"
+ ],
  "observacao": "10h porque 11/12 já tem Reel às 12h e 18h30 e carrosséis às 15h e 19h30",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 463007030,
+ "stories_metricool": [
+  463007111
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=462924063360435893",
+ "agendado_em": "2026-12-10T17:30:00"
 }
