@@ -1,0 +1,38 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "publicar_em": "2026-12-10T20:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-10-reel-cebraspe-2-chances",
+ "gancho": "Sua resposta também / está correta? Recorra.",
+ "horario_obs": "19h30 movido para 20h30 (Reel do Treino PC-PE/PM-PE às 19h30)",
+ "montagem": {
+  "trechos": [
+   [
+    13.75,
+    18.0
+   ],
+   [
+    18.0,
+    25.1
+   ],
+   [
+    0.72,
+    7.1
+   ],
+   [
+    7.35,
+    12.95
+   ],
+   [
+    26.25,
+    33.0
+   ]
+  ],
+  "duracao": 32.7,
+  "enquadramento": "punch-in 109–118% alternado; trecho com datas vencidas (22/11) fora; cartão final"
+ }
+}

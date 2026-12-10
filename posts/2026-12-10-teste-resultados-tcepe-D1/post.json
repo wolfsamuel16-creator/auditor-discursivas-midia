@@ -1,0 +1,23 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "publicar_em": "2026-12-10T13:00:00",
+ "tipo_versao": "D",
+ "reel_original": "posts/2026-12-09-resultados-recursos-tcepe",
+ "gancho": "De 7,5 para 13 / na discursiva",
+ "montagem": {
+  "trechos": "quadro do gancho 2,5 s → slide 02 inteiro 5 s → slide 02 aproximação 110–115% 4,5 s → slide 04 6,5 s → slide 03 inteiro 5,5 s → slide 03 aproximação 110–115% 4 s → slide 05 (CTA) 6 s; capa fora",
+  "duracao": 32.2
+ },
+ "musica": {
+  "genero": "folk",
+  "faixa": "Riverbank — Goldenrod",
+  "via": "catalogo",
+  "audioId": "1011178941789966",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "publicar_em": "2026-12-10T16:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-12-07-reel-pergunta-introducao-sefazal",
+ "gancho": "Questão de 30 linhas: / tem introdução?",
+ "montagem": {
+  "trechos": [
+   [
+    35.85,
+    40.35
+   ],
+   [
+    0.15,
+    6.1
+   ],
+   [
+    6.8,
+    9.4
+   ],
+   [
+    21.65,
+    24.6
+   ],
+   [
+    25.75,
+    28.85
+   ],
+   [
+    29.3,
+    35.15
+   ]
+  ],
+  "duracao": 27.5,
+  "enquadramento": "punch-in 108–116% alternado; tela da contagem e CTA do treino SEFAZ-AL fora; cartão final RECURSO"
+ }
+}
