@@ -3,7 +3,7 @@
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
  "isAiGenerated": false,
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-10T20:30:00",
  "tipo_versao": "B",
  "reel_original": "posts/2026-11-10-reel-cebraspe-2-chances",
@@ -34,5 +34,10 @@
   ],
   "duracao": 32.7,
   "enquadramento": "punch-in 109–118% alternado; trecho com datas vencidas (22/11) fora; cartão final"
- }
+ },
+ "metricool_id": 462179254,
+ "uuid": "1870603165375612006",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1870603165375612006",
+ "agendado_em": "2026-12-10T07:33:00",
+ "shareTrialAutomatically": false
 }

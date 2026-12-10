@@ -3,7 +3,7 @@
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
  "isAiGenerated": false,
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-10T13:00:00",
  "tipo_versao": "D",
  "reel_original": "posts/2026-12-09-resultados-recursos-tcepe",
@@ -19,5 +19,10 @@
   "audioId": "1011178941789966",
   "audioVolume": 100,
   "videoVolume": 0
- }
+ },
+ "metricool_id": 462179165,
+ "uuid": "-8400139741760174305",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-8400139741760174305",
+ "agendado_em": "2026-12-10T07:33:00",
+ "shareTrialAutomatically": false
 }

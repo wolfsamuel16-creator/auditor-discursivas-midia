@@ -3,7 +3,7 @@
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
  "isAiGenerated": false,
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-10T16:30:00",
  "tipo_versao": "A",
  "reel_original": "posts/2026-12-07-reel-pergunta-introducao-sefazal",
@@ -37,5 +37,10 @@
   ],
   "duracao": 27.5,
   "enquadramento": "punch-in 108–116% alternado; tela da contagem e CTA do treino SEFAZ-AL fora; cartão final RECURSO"
- }
+ },
+ "metricool_id": 462179212,
+ "uuid": "3520240622179667963",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3520240622179667963",
+ "agendado_em": "2026-12-10T07:33:00",
+ "shareTrialAutomatically": false
 }
