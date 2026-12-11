@@ -6,8 +6,33 @@
  "origem": "Reels de teste (diário)",
  "reel_original": "posts/2026-11-26-reel-palavra-que-o-corretor-procura",
  "gancho": "Não escreva “sem licitar”. / Use o termo técnico.",
- "montagem": {"trechos": [[16.86, 22.75], [28.88, 47.24], [67.5, 72.4], [72.4, 75.06]], "duracao": 31.85, "enquadramento": "corte curto só do exemplo 'contratou sem licitar' → 'contratação direta/inexigibilidade', abrindo por 'o padrão descreve o conteúdo esperado com os termos técnicos'; punch-in 115%/109%/112% com posição alternada (legendas queimadas inteiras); gancho embaixo; cartão final 100%"},
+ "montagem": {
+  "trechos": [
+   [
+    16.86,
+    22.75
+   ],
+   [
+    28.88,
+    47.24
+   ],
+   [
+    67.5,
+    72.4
+   ],
+   [
+    72.4,
+    75.06
+   ]
+  ],
+  "duracao": 31.85,
+  "enquadramento": "corte curto só do exemplo 'contratou sem licitar' → 'contratação direta/inexigibilidade', abrindo por 'o padrão descreve o conteúdo esperado com os termos técnicos'; punch-in 115%/109%/112% com posição alternada (legendas queimadas inteiras); gancho embaixo; cartão final 100%"
+ },
  "obs_horario": "19h30 movido para 20h30 (carrossel do feed às 19h30 e Reel às 18h30)",
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 463713934,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-9189676720629070573",
+ "agendado_em": "2026-12-11T07:32:00-03:00",
+ "shareTrialAutomatically": false
 }

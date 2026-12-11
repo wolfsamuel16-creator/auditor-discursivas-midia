@@ -6,8 +6,31 @@
  "origem": "Reels de teste (diário)",
  "reel_original": "posts/2026-12-10-ps-08-pessoal-acima-de-95-do-limite",
  "gancho": "Acima de 95% do limite: / suspender o concurso?",
- "montagem": {"slides": ["gancho", "09", "03", "06", "08", "08-zoom 118%", "10"], "duracao": 33.7, "enquadramento": "quadro de gancho navy 2,5 s; abre pelo slide 'Suspender o concurso custa pontos'; capa e slides 02/04/05/07 fora; zoom no parágrafo do raio-x; xfade 0,3 s"},
- "musica": {"genero": "rock", "faixa": "Never Surrender (Instrumental) — Destroyer Creator", "via": "catalogo", "audioId": "862962901451127", "audioVolume": 100, "videoVolume": 0},
+ "montagem": {
+  "slides": [
+   "gancho",
+   "09",
+   "03",
+   "06",
+   "08",
+   "08-zoom 118%",
+   "10"
+  ],
+  "duracao": 33.7,
+  "enquadramento": "quadro de gancho navy 2,5 s; abre pelo slide 'Suspender o concurso custa pontos'; capa e slides 02/04/05/07 fora; zoom no parágrafo do raio-x; xfade 0,3 s"
+ },
+ "musica": {
+  "genero": "rock",
+  "faixa": "Never Surrender (Instrumental) — Destroyer Creator",
+  "via": "catalogo",
+  "audioId": "862962901451127",
+  "audioVolume": 100,
+  "videoVolume": 0
+ },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 463713860,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=2538008766205480585",
+ "agendado_em": "2026-12-11T07:32:00-03:00",
+ "shareTrialAutomatically": false
 }
