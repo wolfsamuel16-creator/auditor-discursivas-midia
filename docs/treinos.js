@@ -51,7 +51,25 @@ const TREINOS = {
       "Veto: prazos, alcance e apreciação pelo Congresso", "Proposta de emenda à Constituição: iniciativa, rito e limites",
       "Decoro parlamentar e perda do mandato", "Imunidades parlamentares: material e formal",
       "Emendas ao projeto de lei orçamentária e emendas impositivas", "Parecer técnico: adequação financeira e orçamentária",
-      "Parecer técnico: vício de iniciativa", "Parecer técnico: sustação de ato normativo do Executivo"] }
+      "Parecer técnico: vício de iniciativa", "Parecer técnico: sustação de ato normativo do Executivo"] },
+  "CONTROLE": { titulo: "Treino de Discursiva · Controle", curto: "Controle", sub: "Tribunais de contas e controladorias · Cebraspe e FGV", vitrine: "controle", banca: "Cebraspe e FGV",
+    texto: "resposta", minutos: 40, linhas: 30, gratisTema: "Amostra grátis · Contas de governo × contas de gestão",
+    gratisDesc: "Controle externo: contas de governo e contas de gestão do prefeito. 1 questão de até 30 linhas, 10 pontos, padrão Cebraspe.",
+    gratisPdf: "/controle/tema-gratis.pdf",
+    material: "Aula de método e enunciados dos 10 temas (5 Cebraspe e 5 FGV; 6 questões de 30 linhas e 4 peças de 60 linhas), com as folhas.",
+    metodo: "Aula de método: como o Cebraspe e a FGV corrigem e como montar a questão e a peça técnica",
+    recurso: "R$ 50 de desconto no recurso da discursiva de um concurso de controle",
+    preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
+    temas: ["Tomada de contas especial: instauração, prazo e gestor sucessor",
+      "Prescrição das pretensões punitiva e de ressarcimento",
+      "Erro grosseiro e responsabilização do gestor e do parecerista (LINDB)",
+      "Parecer técnico: planejamento e preço em contratação pela Lei n.º 14.133/2021",
+      "Relatório de auditoria: achado, responsabilização e proposta de encaminhamento",
+      "Medida cautelar do tribunal de contas em licitação",
+      "Transferências especiais (emendas Pix): uso, transparência e fiscalização",
+      "Reajuste, repactuação e revisão do contrato (Lei n.º 14.133/2021)",
+      "Parecer técnico: despesa com pessoal e restrições de fim de mandato (LRF)",
+      "Parecer técnico: registro de aposentadorias e o prazo do Tema 445"] }
 };
 
 // Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
