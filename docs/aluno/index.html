@@ -251,7 +251,7 @@ function paraDePagar(){ pagando = false; try { sessionStorage.removeItem("aluno_
 
 let R = null, tentativas = 0, timer = null, desenhado = "";
 function agenda(ms){ clearTimeout(timer); timer = setTimeout(carregar, ms); }
-const precoAgora = t => (new Date() >= new Date(TREINOS[t].preAte + "T23:59:59-03:00")) ? 147 : 67;
+const precoAgora = t => TREINOS[t].preco || ((new Date() >= new Date(TREINOS[t].preAte + "T23:59:59-03:00")) ? 147 : 67);
 
 function opcoes(sel, lista, vazio){ sel.innerHTML = ""; if (vazio) { const o = document.createElement("option"); o.value = ""; o.textContent = vazio; sel.appendChild(o); } lista.forEach(x => { const o = document.createElement("option"); o.textContent = x; sel.appendChild(o); }); }
 
@@ -304,10 +304,10 @@ function desenhaTreino(t){
       if (t.cargo) s.value = t.cargo;
     });
     const ul = $("ofLista"); ul.innerHTML = "";
-    [C.metodo, "10 temas inéditos, com 10 correções e 10 reescritas", C.recurso].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    [C.metodo, C.temas.length + " temas inéditos, com " + C.temas.length + " correções e " + C.temas.length + " reescritas", C.recurso].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
     const p = precoAgora(t.treino); montaFormas($("selForma"), p);
     if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas."; }
-    else { $("ofPreco").textContent = "R$ 147"; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
+    else { $("ofPreco").textContent = "R$ " + p; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
   }
   mostrar("areaPaga", t.pago);
   mostrar("areaGratis", !t.pago);
