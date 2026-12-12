@@ -1,0 +1,37 @@
+{
+ "publicar_em": "2026-12-12T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-18-reel-dia-a-dia-auditor",
+ "gancho": "Engenheiro no TCE-RJ: / o que eu audito?",
+ "montagem": {
+  "trechos": [
+   [
+    52.2,
+    61.4
+   ],
+   [
+    18.92,
+    27.3
+   ],
+   [
+    27.3,
+    35.16
+   ],
+   [
+    61.6,
+    66.1
+   ],
+   [
+    66.1,
+    68.66
+   ]
+  ],
+  "duracao": 32.5,
+  "enquadramento": "abre por 'lugar diverso, trabalho de inteligência... eu adoro o que eu faço'; punch-in 115/110/118/112%, quadros do topo inteiros; cartão final 100%; gancho no rodapé"
+ },
+ "isAiGenerated": true,
+ "status": "aguardando"
+}

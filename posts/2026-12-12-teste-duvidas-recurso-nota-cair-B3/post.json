@@ -1,0 +1,42 @@
+{
+ "publicar_em": "2026-12-12T20:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "B",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-24-reel-duvidas-recurso-rodada-1",
+ "gancho": "Recurso derruba a nota? / Nunca vi isso.",
+ "montagem": {
+  "trechos": [
+   [
+    13.45,
+    18.85
+   ],
+   [
+    6.7,
+    9.85
+   ],
+   [
+    10.25,
+    13.25
+   ],
+   [
+    19.12,
+    31.0
+   ],
+   [
+    31.0,
+    37.85
+   ],
+   [
+    139.0,
+    141.5
+   ]
+  ],
+  "duracao": 32.9,
+  "enquadramento": "corte curto só da dúvida 1; abre por 'nunca vi uma nota cair'; punch-in 115/110/118/112/116%; cartão final 100%; gancho no rodapé"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando",
+ "observacao": "19h30 movido para 20h30 (Reel do feed às 19h)."
+}
