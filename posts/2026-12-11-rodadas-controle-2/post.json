@@ -9,5 +9,18 @@
  "status": "agendado",
  "metricool_id": 460625231,
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=855706479467578396",
- "agendado_em": "2026-12-09T07:44:00"
+ "agendado_em": "2026-12-09T07:44:00",
+ "anuncio_meta": {
+  "campanha_id": "120255873491070416",
+  "conjunto_id": "120255873491100416",
+  "anuncio_id": "120255873491090416",
+  "nome": "Rodada 2 Controle · Mensagens · não seguidores · 12/12–21/12 · R$ 150",
+  "orcamento_total": 150,
+  "inicio": "2026-12-12",
+  "fim": "2026-12-21T23:59",
+  "musica": "Kickstand (Lance Taber)",
+  "modelo_conversa": "Rodadas Controle - CONTROLE",
+  "inro_cenario_dm": 46249,
+  "criado_em": "2026-12-12T08:40:00"
+ }
 }
