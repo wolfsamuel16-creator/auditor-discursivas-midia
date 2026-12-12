@@ -37,6 +37,11 @@
   "enquadramento": "corte curto só da dúvida 1; abre por 'nunca vi uma nota cair'; punch-in 115/110/118/112/116%; cartão final 100%; gancho no rodapé"
  },
  "isAiGenerated": false,
- "status": "aguardando",
- "observacao": "19h30 movido para 20h30 (Reel do feed às 19h)."
+ "status": "agendado",
+ "observacao": "19h30 movido para 20h30 (Reel do feed às 19h).",
+ "metricool_id": 465039626,
+ "uuid": "972368556859278316",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=972368556859278316",
+ "agendado_em": "2026-12-12T07:29:00-03:00",
+ "shareTrialAutomatically": false
 }

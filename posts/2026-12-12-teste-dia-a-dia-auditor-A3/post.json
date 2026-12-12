@@ -33,5 +33,10 @@
   "enquadramento": "abre por 'lugar diverso, trabalho de inteligência... eu adoro o que eu faço'; punch-in 115/110/118/112%, quadros do topo inteiros; cartão final 100%; gancho no rodapé"
  },
  "isAiGenerated": true,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 465039604,
+ "uuid": "1556051311902018819",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1556051311902018819",
+ "agendado_em": "2026-12-12T07:29:00-03:00",
+ "shareTrialAutomatically": false
 }
