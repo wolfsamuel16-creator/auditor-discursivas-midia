@@ -3,6 +3,8 @@
   "tipo": "carrossel",
   "origem": "Radar dos Concursos",
   "primeiro_comentario": "📌 Qual destas provas você vai fazer? Comenta: RECEITA, CGU, TCE-GO, TRIBUNAIS ou POLÍCIA 👇",
-  "status": "aguardando",
-  "metricool_id": null
+  "status": "agendado",
+  "metricool_id": 466149520,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=9034557483640701037",
+  "agendado_em": "2026-12-13T08:53:00-03:00"
 }
