@@ -1,0 +1,46 @@
+{
+ "publicar_em": "2026-12-13T18:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-21-reel-concurseira-concursado-ep1",
+ "gancho": "Pediu 3 itens? / Um parágrafo para cada.",
+ "montagem": {
+  "trechos": [
+   [
+    73.54,
+    86.3
+   ],
+   [
+    87.26,
+    101.33
+   ],
+   [
+    101.33,
+    111.3
+   ],
+   [
+    112.1,
+    112.98
+   ],
+   [
+    135.68,
+    147.5
+   ],
+   [
+    165.38,
+    169.2
+   ],
+   [
+    169.2,
+    171.63
+   ]
+  ],
+  "duracao": 55.9,
+  "enquadramento": "abre por 'se a questão pede três itens'; sem apresentação e sem a parte tema × comando; punch-in 115/110/118/112/116/112% com posições alternadas, legendas e painéis queimados inteiros; cartão final 100%; gancho embaixo"
+ },
+ "obs_horario": "19h30 movido para 18h30 (post do feed CGU às 19h40)",
+ "isAiGenerated": false,
+ "status": "aguardando"
+}

@@ -1,0 +1,29 @@
+{
+ "publicar_em": "2026-12-13T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "B",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-09-reel-duvidas-discursiva-edicao-cgu",
+ "gancho": "Saiu bem da CGU? / Olhe o dia 15.",
+ "montagem": {
+  "trechos": [
+   [
+    254.0,
+    261.5
+   ],
+   [
+    216.47,
+    226.2
+   ],
+   [
+    233.4,
+    248.05
+   ]
+  ],
+  "duracao": 34.43,
+  "enquadramento": "corte curto só da dúvida 3 (padrão preliminar e recurso); abre por 'é essencial que o padrão definitivo contenha o que você escreveu'; punch-in 112/118/110% com posições diferentes, legendas e cartões queimados inteiros; CTA aula CGU (vencida) trocado por cartão final RECURSO CGU; gancho no topo"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}

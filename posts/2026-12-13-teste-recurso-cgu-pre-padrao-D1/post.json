@@ -1,0 +1,30 @@
+{
+ "publicar_em": "2026-12-13T13:00:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-09-recurso-cgu-pre-padrao",
+ "gancho": "Recurso da CGU: / só 16 e 17/12",
+ "montagem": {
+  "slides": [
+   "gancho",
+   "02",
+   "02-aprox 112%",
+   "03",
+   "03-aprox 112%",
+   "04",
+   "05"
+  ],
+  "duracao": 32.2,
+  "enquadramento": "quadro de gancho navy 2,5 s; abre pelo slide das duas janelas (capa fora); aproximação no trecho principal dos slides 02 e 03 limitada a 112% para não cortar texto; zoom lento 100→104%; xfade 0,3 s"
+ },
+ "musica": {
+  "genero": "folk",
+  "faixa": "Fields Of Gold — Goldenrod",
+  "via": "catalogo",
+  "audioId": "2055735955041896"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
