@@ -25,5 +25,10 @@
   "enquadramento": "corte curto só da dúvida 3 (padrão preliminar e recurso); abre por 'é essencial que o padrão definitivo contenha o que você escreveu'; punch-in 112/118/110% com posições diferentes, legendas e cartões queimados inteiros; CTA aula CGU (vencida) trocado por cartão final RECURSO CGU; gancho no topo"
  },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 466086722,
+ "uuid": "-6378974050444489250",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6378974050444489250",
+ "agendado_em": "2026-12-13T07:33:00-03:00",
+ "shareTrialAutomatically": false
 }

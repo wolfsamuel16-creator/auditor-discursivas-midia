@@ -42,5 +42,10 @@
  },
  "obs_horario": "19h30 movido para 18h30 (post do feed CGU às 19h40)",
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 466086758,
+ "uuid": "9126507795600330449",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=9126507795600330449",
+ "agendado_em": "2026-12-13T07:33:00-03:00",
+ "shareTrialAutomatically": false
 }

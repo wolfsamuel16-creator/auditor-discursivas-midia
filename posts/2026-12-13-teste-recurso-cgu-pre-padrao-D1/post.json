@@ -23,8 +23,15 @@
   "genero": "folk",
   "faixa": "Fields Of Gold — Goldenrod",
   "via": "catalogo",
-  "audioId": "2055735955041896"
+  "audioId": "2055735955041896",
+  "audioVolume": 100,
+  "videoVolume": 0
  },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 466086698,
+ "uuid": "4820816515951775667",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=4820816515951775667",
+ "agendado_em": "2026-12-13T07:33:00-03:00",
+ "shareTrialAutomatically": false
 }
