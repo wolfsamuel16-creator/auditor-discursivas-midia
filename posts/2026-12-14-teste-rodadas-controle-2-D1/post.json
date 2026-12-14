@@ -1,0 +1,30 @@
+{
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "tipo": "trial_reel",
+ "publicar_em": "2026-12-14T13:00:00",
+ "tipo_versao": "D",
+ "reel_original": "posts/2026-12-11-rodadas-controle-2",
+ "gancho": "LRF e pessoal: / 3 marcos para a prova",
+ "montagem": {
+  "slides": [
+   "gancho",
+   "04",
+   "04-aprox 112%",
+   "03",
+   "05"
+  ],
+  "duracao": 20.8,
+  "enquadramento": "quadro de gancho navy 2,5 s (3 linhas); abre pelo slide dos 3 marcos (capa e slide do calendário fora); aproximação 112→114% nos três marcos; zoom lento 100→104%; xfade 0,3 s; faixa @auditor_discursivas com fundo navy"
+ },
+ "musica": {
+  "genero": "rock",
+  "faixa": "Never Surrender (Instrumental) — Destroyer Creator",
+  "via": "catalogo",
+  "audioId": "862962901451127",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
+}

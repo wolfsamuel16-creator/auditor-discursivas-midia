@@ -1,0 +1,38 @@
+{
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "tipo": "trial_reel",
+ "publicar_em": "2026-12-14T20:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-27-reel-quiz-onde-na-qual",
+ "gancho": "“Onde” só serve / para lugar físico.",
+ "montagem": {
+  "trechos": [
+   [
+    30.9,
+    38.1
+   ],
+   [
+    38.62,
+    43.2
+   ],
+   [
+    16.96,
+    24.92
+   ],
+   [
+    51.01,
+    53.15
+   ],
+   [
+    53.49,
+    58.5
+   ]
+  ],
+  "duracao": 26.97,
+  "enquadramento": "corte curto de uma ideia (o teste 'no lugar em que'); abre pelo teste rápido, depois onde = lugar físico, 'esse erro desconta ponto', CTA e cartão; quadro do quiz fora; punch-in 110/114/112/110/108% alinhado à esquerda para manter legendas queimadas inteiras; sem música"
+ },
+ "horario_obs": "19h30 colidia com o Reel das 19h; movido para 20h30 (1h30 depois do Reel e 2h30 depois do carrossel das 18h)"
+}

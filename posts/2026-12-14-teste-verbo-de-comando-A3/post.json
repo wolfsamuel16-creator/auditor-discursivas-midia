@@ -1,0 +1,33 @@
+{
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "tipo": "trial_reel",
+ "publicar_em": "2026-12-14T16:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-05-reel-verbo-de-comando",
+ "gancho": "Pediu “avalie”? / Diga regular ou irregular.",
+ "montagem": {
+  "trechos": [
+   [
+    42.3,
+    50.78
+   ],
+   [
+    25.78,
+    31.17
+   ],
+   [
+    31.34,
+    42.03
+   ],
+   [
+    66.62,
+    73.517
+   ]
+  ],
+  "duracao": 31.52,
+  "enquadramento": "abre pelo AVALIE (regular ou irregular e por quê), depois JUSTIFIQUE e DIFERENCIE, CTA e cartão final; punch-in 112/116/110/108% com posições novas; títulos queimados inteiros; faixa navy recriada sobre a tarja 'o critério que separa uma coisa da outra' (cortada pelo zoom); painel do gancho no topo cobrindo o título anterior; sem música"
+ }
+}
