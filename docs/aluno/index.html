@@ -163,6 +163,7 @@
         <h2>Material do pacote</h2>
         <p class="explica" id="materialTxt"></p>
         <button class="btn pri" id="btnPdf" type="button">Baixar o material (PDF)</button>
+        <a class="btn claro oculto" id="bonusPdf" href="#" target="_blank" rel="noopener" style="margin-left:8px">Baixar os temas bônus (PDF)</a>
         <div class="msg" id="mPdf" role="status" style="margin-top:12px"></div>
       </section>
       <section class="bloco" id="enviar">
@@ -224,7 +225,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=6"></script>
+<script src="/treinos.js?v=7"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -296,6 +297,7 @@ function desenhaTreino(t){
     $("gratisExplica").textContent = C.gratisDesc + " Escreva à mão em até " + C.minutos + " minutos, na folha de " + C.linhas + " linhas, e envie a foto aqui. A devolutiva fica pronta nesta página em até 2 horas.";
     $("gratisPdf").href = C.gratisPdf;
     $("materialTxt").textContent = C.material + " Uma cópia também foi para o seu e-mail.";
+    { const bb = $("bonusPdf"); if (C.bonusPdf) { bb.href = C.bonusPdf; bb.textContent = C.bonusTxt || "Baixar os temas bônus (PDF)"; bb.classList.remove("oculto"); } else bb.classList.add("oculto"); }
     $("enviarTxt").textContent = "À mão, em até " + C.minutos + " minutos. Você tem 1 correção e 1 reescrita por tema; a devolutiva fica pronta aqui em até 2 horas.";
     opcoes($("selTema"), C.temas.map((x, i) => (i + 1) + " · " + x), "Escolha o tema");
     document.querySelectorAll("label.cargo").forEach(l => {

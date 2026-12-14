@@ -44,6 +44,7 @@ const TREINOS = {
     gratisDesc: "Processo legislativo: iniciativa popular de leis. 1 questão de até 20 linhas, 15 pontos.",
     gratisPdf: "/camara/tema-gratis.pdf",
     material: "Aula de método e enunciados dos 10 temas (7 questões de 20 linhas e 3 pareceres de 50 linhas), com as folhas.",
+    bonusPdf: "/camara/bonus-cea515a6.pdf", bonusTxt: "Baixar os 2 temas bônus resolvidos (PDF)",
     metodo: "Aula de método: como o Cebraspe corrige a P3 e como montar a questão e o parecer",
     recurso: "R$ 50 de desconto no recurso da discursiva da Câmara",
     preAte: "2026-12-11", preAteTxt: "11/12/2026", cheioTxt: "12/12", cargos: [], cargoObrigatorio: false,
