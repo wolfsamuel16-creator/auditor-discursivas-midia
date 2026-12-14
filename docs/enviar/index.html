@@ -54,6 +54,15 @@
           <label>Nome completo <span class="obrig">*</span><input name="nome" autocomplete="name" required></label>
           <label>Seu @ no Instagram <span class="obrig">*</span><small>Para o Samuel responder no direct.</small><input name="insta" autocomplete="off" placeholder="@seuperfil" required></label>
           <label>E-mail ou WhatsApp <small>(opcional, caso a gente precise falar com você)</small><input name="contato" autocomplete="email"></label>
+          <fieldset class="grupo end" style="border:0;margin:0;padding:18px 0 0">
+            <h2 style="font-size:18px;margin:0">Endereço <span class="obrig">*</span> <small class="dica">(sai na nota fiscal do serviço)</small></h2>
+            <label>CEP <span class="obrig">*</span><input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></label>
+            <label>Rua e número <span class="obrig">*</span><input name="logradouro" autocomplete="address-line1" placeholder="ex.: Rua das Flores, 120" required></label>
+            <label>Complemento <small>(opcional)</small><input name="complemento" autocomplete="address-line2" placeholder="apto, bloco, casa…"></label>
+            <label>Bairro <span class="obrig">*</span><input name="bairro" required></label>
+            <label>Cidade <span class="obrig">*</span><input name="cidade" autocomplete="address-level2" required></label>
+            <label>Estado (UF) <span class="obrig">*</span><input name="uf" autocomplete="address-level1" maxlength="2" placeholder="ex.: AL" required></label>
+          </fieldset>
           <label>Concurso e cargo <span class="obrig">*</span><input name="concurso" placeholder="ex.: SESAU AL 2026 — Assistente Social" required></label>
           <label>Banca <span class="obrig">*</span>
             <select name="banca" required>
@@ -134,11 +143,25 @@ async function postComRetry(dados){
   return ult;
 }
 
+// CEP: preenche rua, bairro, cidade e UF pelo ViaCEP (se falhar, o aluno digita).
+document.querySelector("input[name=cep]").addEventListener("blur", async ev => {
+  const c = ev.target.value.replace(/\D/g, ""); if (c.length !== 8) return;
+  ev.target.value = c.slice(0, 5) + "-" + c.slice(5);
+  try {
+    const r = await fetch("https://viacep.com.br/ws/" + c + "/json/", { credentials: "omit" }); const j = await r.json(); if (j.erro) return;
+    const f = $("f"), put = (n, v) => { if (v && !f[n].value) f[n].value = v; };
+    put("logradouro", j.logradouro ? j.logradouro + ", " : ""); put("bairro", j.bairro); put("cidade", j.localidade); put("uf", j.uf);
+  } catch (e) {}
+});
+
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target, d = Object.fromEntries(new FormData(f));
   d.autoriza = f.autoriza.checked;
   if (!d.nome || !d.insta || !d.concurso || !d.banca) return msg("erro", "Preencha nome, @ do Instagram, concurso e banca.");
+  const cepNum = String(d.cep || "").replace(/\D/g, "");
+  if (cepNum.length !== 8 || !d.logradouro || !/\d/.test(d.logradouro) || !d.bairro || !d.cidade || !/^[A-Za-z]{2}$/.test(String(d.uf || "").trim()))
+    return msg("erro", "Preencha o endereço completo: CEP (8 números), rua com número, bairro, cidade e UF (2 letras). Ele sai na nota fiscal.");
   const arquivos = [];
   f.querySelectorAll("input[type=file]").forEach(inp => [...inp.files].forEach(file => arquivos.push({ campo: inp.dataset.campo, file })));
   if (!arquivos.some(a => a.campo === "prova")) return msg("erro", "Anexe a prova escrita (foto ou PDF da sua resposta).");
@@ -158,7 +181,7 @@ $("f").addEventListener("submit", async ev => {
       if (!r || !r.ok) throw new Error((r && r.erro ? r.erro : "Não deu certo.") + " (arquivo: " + a.file.name + ")");
     }
     msg("info", "Finalizando…");
-    const r = await postComRetry({ acao: "finalizar", envio, nome: d.nome, insta: d.insta, contato: d.contato, concurso: d.concurso, banca: d.banca, opiniao: d.opiniao, obs: d.obs, autoriza: true });
+    const r = await postComRetry({ acao: "finalizar", envio, nome: d.nome, insta: d.insta, contato: d.contato, concurso: d.concurso, banca: d.banca, opiniao: d.opiniao, obs: d.obs, autoriza: true, endv: 1, cep: cepNum, logradouro: d.logradouro, complemento: d.complemento, bairro: d.bairro, cidade: d.cidade, uf: String(d.uf).trim().toUpperCase() });
     if (!r || !r.ok) throw new Error(r && r.erro ? r.erro : "Não deu certo.");
     prog.firstElementChild.style.width = "100%";
     $("envio").classList.add("oculto"); $("feito").classList.remove("oculto"); scrollTo(0, 0);

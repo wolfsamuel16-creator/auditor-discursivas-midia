@@ -19,7 +19,8 @@ const CAB = ['Carimbo de data/hora', 'Nome completo', 'Seu @ no Instagram', 'Con
   'Prova escrita (folha de resposta) — foto ou PDF de cada página', 'Espelho de correção individual (com a nota por quesito)',
   'Padrão de resposta definitivo da banca', 'Enunciado das questões (caderno de prova)',
   'Na sua opinião, o que pode ser recorrido e por quê?', 'Observações (prazo do recurso, dúvidas, outras informações)',
-  'Autorização de uso dos documentos', 'Transcrição da prova (Word)', 'E-mail ou WhatsApp', 'Pasta do envio'];
+  'Autorização de uso dos documentos', 'Transcrição da prova (Word)', 'E-mail ou WhatsApp', 'Pasta do envio',
+  'Endereço (nota fiscal)'];
 const AUTORIZA = 'Autorizo o uso dos documentos enviados exclusivamente para a análise de viabilidade e a elaboração do meu recurso.';
 
 function doGet() { return json_({ ok: true, servico: 'envio de recursos' }); }
@@ -83,6 +84,15 @@ function finalizar_(d) {
   const nome = limpa_(d.nome, 150), insta = limpa_(d.insta, 80), concurso = limpa_(d.concurso, 200), banca = limpa_(d.banca, 80);
   if (!nome || !insta || !concurso || !banca) return { ok: false, erro: 'Preencha nome, @ do Instagram, concurso e banca.' };
   if (!d.autoriza) return { ok: false, erro: 'Marque a autorização de uso dos documentos.' };
+  // Endereço obrigatório (Samuel, 14/12/2026). Só a página nova manda endv; a versão em cache antiga continua passando.
+  let endereco = '';
+  if (d.endv) {
+    const cep = String(d.cep || '').replace(/\D/g, ''), log = limpa_(d.logradouro, 200), comp = limpa_(d.complemento, 120),
+      bai = limpa_(d.bairro, 120), cid = limpa_(d.cidade, 120), uf = limpa_(d.uf, 2).toUpperCase();
+    if (cep.length !== 8 || !log || !bai || !cid || !/^[A-Z]{2}$/.test(uf))
+      return { ok: false, erro: 'Preencha o endereço completo: CEP, rua com número, bairro, cidade e UF.' };
+    endereco = log + (comp ? ' — ' + comp : '') + ' · ' + bai + ' · ' + cid + '/' + uf + ' · CEP ' + cep.slice(0, 5) + '-' + cep.slice(5);
+  }
   if (CacheService.getScriptCache().get('fim_' + envio)) return { ok: true, repetido: true };
   const pasta = pastaEnvio_(envio);
   const porCampo = {}; CAMPOS.forEach(c => porCampo[c] = []);
@@ -100,7 +110,7 @@ function finalizar_(d) {
     const agora = new Date();
     aba.appendRow([agora, nome, insta, concurso, banca,
       porCampo.prova.join(', '), porCampo.espelho.join(', '), porCampo.padrao.join(', '), porCampo.enunciado.join(', '),
-      limpa_(d.opiniao, 5000), limpa_(d.obs, 5000), AUTORIZA, porCampo.transcricao.join(', '), limpa_(d.contato, 150), pasta.getUrl()]);
+      limpa_(d.opiniao, 5000), limpa_(d.obs, 5000), AUTORIZA, porCampo.transcricao.join(', '), limpa_(d.contato, 150), pasta.getUrl(), endereco]);
     const lin = aba.getLastRow();
     aba.getRange(lin, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
     pasta.setName(Utilities.formatDate(agora, 'America/Sao_Paulo', 'yyyy-MM-dd HH.mm') + ' · ' + nome);
@@ -117,6 +127,7 @@ function abaEnvios_() {
     aba.getRange(1, 1, 1, CAB.length).setValues([CAB]).setFontWeight('bold');
     aba.setFrozenRows(1);
   }
+  if (!aba.getRange(1, CAB.length).getValue()) aba.getRange(1, CAB.length).setValue(CAB[CAB.length - 1]).setFontWeight('bold');
   return aba;
 }
 
