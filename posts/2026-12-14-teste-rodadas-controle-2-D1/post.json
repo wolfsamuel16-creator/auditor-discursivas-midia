@@ -1,7 +1,7 @@
 {
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "tipo": "trial_reel",
  "publicar_em": "2026-12-14T13:00:00",
@@ -26,5 +26,10 @@
   "audioId": "862962901451127",
   "audioVolume": 100,
   "videoVolume": 0
- }
+ },
+ "metricool_id": 467433894,
+ "uuid": "-6479103815583906458",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6479103815583906458",
+ "agendado_em": "2026-12-14T07:35:00-03:00",
+ "shareTrialAutomatically": false
 }

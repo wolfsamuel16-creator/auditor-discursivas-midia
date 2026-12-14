@@ -1,7 +1,7 @@
 {
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "tipo": "trial_reel",
  "publicar_em": "2026-12-14T16:30:00",
@@ -29,5 +29,10 @@
   ],
   "duracao": 31.52,
   "enquadramento": "abre pelo AVALIE (regular ou irregular e por quê), depois JUSTIFIQUE e DIFERENCIE, CTA e cartão final; punch-in 112/116/110/108% com posições novas; títulos queimados inteiros; faixa navy recriada sobre a tarja 'o critério que separa uma coisa da outra' (cortada pelo zoom); painel do gancho no topo cobrindo o título anterior; sem música"
- }
+ },
+ "metricool_id": 467433934,
+ "uuid": "-2665202415911875567",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-2665202415911875567",
+ "agendado_em": "2026-12-14T07:35:00-03:00",
+ "shareTrialAutomatically": false
 }
