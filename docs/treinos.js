@@ -54,7 +54,7 @@ const TREINOS = {
       "Parecer técnico: vício de iniciativa", "Parecer técnico: sustação de ato normativo do Executivo"] },
   "CONTROLE": { titulo: "Treino de Discursiva · Controle", curto: "Controle", sub: "Tribunais de contas e controladorias · Cebraspe e FGV", vitrine: "controle", banca: "Cebraspe e FGV", preco: 197,
     texto: "resposta", minutos: 40, linhas: 30, gratisTema: "Amostra grátis · Contas de governo × contas de gestão",
-    gratisDesc: "Controle externo: contas de governo e contas de gestão do prefeito. 1 estudo de caso de até 30 linhas, 10 pontos, padrão Cebraspe.",
+    gratisDesc: "O estudo de caso da aula gratuita de controle: contas de governo e contas de gestão do prefeito. Até 30 linhas, 10 pontos, padrão Cebraspe.",
     gratisPdf: "/controle/tema-gratis.pdf",
     material: "Aula de método e enunciados dos 15 temas (questões discursivas, estudos de caso, textos dissertativos e peças técnicas; 8 Cebraspe e 7 FGV), com as folhas.",
     metodo: "Aula de método: como o Cebraspe e a FGV corrigem e como montar os quatro formatos",
