@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Enviar documentos do recurso · Auditor Discursivas</title>
+<meta property="og:title" content="Enviar documentos para a análise do recurso">
+<meta property="og:description" content="Mande a prova, o espelho e o padrão de resposta. Não precisa de conta Google.">
+<meta property="og:image" content="https://auditordiscursivas.com.br/og-logo.jpg">
+<link rel="icon" href="/foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sefaz-al/estilo.css?v=5">
+<style>
+  .fundo{padding:36px 0 70px}
+  .caixa{max-width:620px;margin:0 auto;width:100%}
+  .caixa h1{font-size:28px;margin-bottom:8px}
+  .sub{color:var(--suave);margin-bottom:20px}
+  .painel{display:grid;gap:18px}
+  .grupo{border-top:1px solid var(--linha);padding-top:18px;display:grid;gap:16px}
+  .grupo h2{font-size:18px;margin:0}
+  .obrig{color:var(--laranja-esc)}
+  input[type=file]{font-weight:400;font-size:15px;padding:10px;border:1px dashed var(--linha);border-radius:10px;background:#FAFBFD;width:100%}
+  .lista{font-weight:400;font-size:14px;color:var(--suave);margin:0;padding-left:18px}
+  .aut{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+  .aut input{width:20px;height:20px;margin-top:2px;accent-color:var(--laranja);flex:none}
+  .barra-prog{height:10px;background:#E6EAF0;border-radius:6px;overflow:hidden;display:none}
+  .barra-prog div{height:100%;width:0;background:var(--laranja);transition:width .3s}
+  .alt{font-size:14px;color:var(--suave);margin-top:18px}
+  .dica{font-weight:400;font-size:14px;color:var(--suave)}
+  #feito h1{font-size:28px}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="wrap">
+    <a class="logo" href="/">AUDITOR <span>DISCURSIVAS</span></a>
+    <nav aria-label="Atalhos"><a href="/">Início</a></nav>
+  </div>
+</header>
+
+<main class="fundo">
+  <div class="wrap">
+    <div class="caixa">
+
+      <section id="envio">
+        <h1>Envie seus documentos para a análise do recurso</h1>
+        <p class="sub">A análise de viabilidade é gratuita. Não precisa de conta Google: preencha, anexe as fotos ou PDFs e toque em Enviar.</p>
+
+        <form id="f" class="painel" novalidate>
+          <label>Nome completo <span class="obrig">*</span><input name="nome" autocomplete="name" required></label>
+          <label>Seu @ no Instagram <span class="obrig">*</span><small>Para o Samuel responder no direct.</small><input name="insta" autocomplete="off" placeholder="@seuperfil" required></label>
+          <label>E-mail ou WhatsApp <small>(opcional, caso a gente precise falar com você)</small><input name="contato" autocomplete="email"></label>
+          <label>Concurso e cargo <span class="obrig">*</span><input name="concurso" placeholder="ex.: SESAU AL 2026 — Assistente Social" required></label>
+          <label>Banca <span class="obrig">*</span>
+            <select name="banca" required>
+              <option value="">Escolha…</option>
+              <option>Cebraspe</option><option>FGV</option><option>FCC</option><option>Vunesp</option>
+              <option>Instituto AOCP</option><option>IBFC</option><option>Cesgranrio</option><option>IBAM</option><option>Outra</option>
+            </select>
+          </label>
+
+          <div class="grupo">
+            <h2>Documentos</h2>
+            <p class="dica">Pode mandar foto (tirada do celular ou print) ou PDF. Dá para escolher vários arquivos em cada campo.</p>
+            <label>Prova escrita (sua folha de resposta) <span class="obrig">*</span><small>Foto ou PDF de cada página da sua redação ou das suas respostas.</small><input type="file" data-campo="prova" multiple accept="image/*,application/pdf"></label>
+            <label>Espelho de correção individual <small>A tela/PDF com a sua nota por quesito.</small><input type="file" data-campo="espelho" multiple accept="image/*,application/pdf"></label>
+            <label>Padrão de resposta definitivo da banca<input type="file" data-campo="padrao" multiple accept="image/*,application/pdf"></label>
+            <label>Enunciado das questões (caderno de prova)<input type="file" data-campo="enunciado" multiple accept="image/*,application/pdf"></label>
+            <label>Transcrição da prova em Word <small>(opcional) <a href="https://drive.google.com/uc?export=download&amp;id=1mkW-Lq22x7tq2aV4I_H-e7MJv7rKBaVw" target="_blank" rel="noopener">Baixar o modelo com linhas numeradas</a>. Copie exatamente como está na prova, com os erros.</small><input type="file" data-campo="transcricao" multiple accept=".doc,.docx,.odt,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"></label>
+            <p class="dica">Não achou algum documento? Envie o que tiver. Se faltar algo, a gente avisa pelo direct.</p>
+          </div>
+
+          <div class="grupo">
+            <label>Na sua opinião, o que pode ser recorrido e por quê? <small>(opcional)</small><textarea name="opiniao" rows="4"></textarea></label>
+            <label>Observações <small>(prazo do recurso, dúvidas, outras informações)</small><textarea name="obs" rows="3"></textarea></label>
+            <label class="aut"><input type="checkbox" name="autoriza" required> Autorizo o uso dos documentos enviados exclusivamente para a análise de viabilidade e a elaboração do meu recurso.</label>
+          </div>
+
+          <div class="barra-prog" id="prog"><div></div></div>
+          <div class="msg" role="status" id="m"></div>
+          <button class="btn pri cheio" type="submit" id="bt">Enviar documentos</button>
+        </form>
+        <p class="alt">Prefere o Google Forms? <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_t8LMQlGRAuytdqjwi6QgKTAQWHMFV38GqXVfsaixpGfI5g/viewform">Use este link</a> (pede login no Google).</p>
+      </section>
+
+      <section id="feito" class="oculto">
+        <h1>Recebido, obrigado pelo envio! ✅</h1>
+        <div class="painel">
+          <p>O Samuel vai analisar seus documentos e em breve te manda a <strong>análise de viabilidade, gratuita</strong>, pelo direct do Instagram (<a href="https://instagram.com/auditor_discursivas">@auditor_discursivas</a>).</p>
+          <p class="dica">Esqueceu algum arquivo? É só enviar de novo por esta página com o mesmo nome e o mesmo @: os novos arquivos se juntam aos anteriores.</p>
+          <a class="btn claro cheio" href="/enviar/">Enviar mais arquivos</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+const API_ENVIO = "https://script.google.com/macros/s/AKfycby5eTepsW3qcabiE32FkJiHMtSOH-DJxRZaQLqCzHqXNm8uULbsh8mPaZcYz8IRXHqnHA/exec";
+const $ = id => document.getElementById(id);
+const m = $("m"), bt = $("bt"), prog = $("prog");
+function msg(tipo, t){ m.className = "msg " + tipo; m.textContent = t; }
+function novoId(){ const a = "abcdefghijklmnopqrstuvwxyz0123456789"; let s = ""; const r = crypto.getRandomValues(new Uint8Array(24)); r.forEach(x => s += a[x % 36]); return s; }
+function lerB64(blob){ return new Promise((ok, erro) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.onerror = erro; fr.readAsDataURL(blob); }); }
+
+// Foto grande: reduz para no máximo 2400 px (JPEG 0,88). Legível e bem mais leve para enviar.
+async function prepara(file){
+  if (!/^image\//.test(file.type) || /gif|svg/.test(file.type) || file.size < 1200000) return { blob: file, nome: file.name, mime: file.type || "application/octet-stream" };
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.88));
+    if (!blob || blob.size >= file.size) return { blob: file, nome: file.name, mime: file.type };
+    return { blob, nome: file.name.replace(/\.[^.]+$/, "") + ".jpg", mime: "image/jpeg" };
+  } catch (e) { return { blob: file, nome: file.name, mime: file.type || "application/octet-stream" }; }
+}
+
+async function post(dados){
+  const r = await fetch(API_ENVIO, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+  return r.json();
+}
+async function postComRetry(dados){
+  let ult;
+  for (let i = 0; i < 3; i++) {
+    try { const r = await post(dados); if (r.ok) return r; ult = r; if (r.erro && !/servidor/.test(r.erro)) break; }
+    catch (e) { ult = { ok: false, erro: "Falha de conexão." }; }
+    await new Promise(ok => setTimeout(ok, 1500 * (i + 1)));
+  }
+  return ult;
+}
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, d = Object.fromEntries(new FormData(f));
+  d.autoriza = f.autoriza.checked;
+  if (!d.nome || !d.insta || !d.concurso || !d.banca) return msg("erro", "Preencha nome, @ do Instagram, concurso e banca.");
+  const arquivos = [];
+  f.querySelectorAll("input[type=file]").forEach(inp => [...inp.files].forEach(file => arquivos.push({ campo: inp.dataset.campo, file })));
+  if (!arquivos.some(a => a.campo === "prova")) return msg("erro", "Anexe a prova escrita (foto ou PDF da sua resposta).");
+  if (!d.autoriza) return msg("erro", "Marque a autorização de uso dos documentos.");
+  const grande = arquivos.find(a => !/^image\//.test(a.file.type) && a.file.size > 35 * 1024 * 1024);
+  if (grande) return msg("erro", "O arquivo \"" + grande.file.name + "\" passa de 35 MB. Mande uma versão menor ou fotos das páginas.");
+
+  const envio = novoId();
+  bt.disabled = true; prog.style.display = "block"; f.querySelectorAll("input,select,textarea").forEach(x => x.readOnly = true);
+  try {
+    for (let i = 0; i < arquivos.length; i++) {
+      const a = arquivos[i];
+      msg("info", "Enviando arquivo " + (i + 1) + " de " + arquivos.length + "… não feche esta página.");
+      prog.firstElementChild.style.width = Math.round(100 * i / (arquivos.length + 1)) + "%";
+      const p = await prepara(a.file);
+      const r = await postComRetry({ acao: "arquivo", envio, campo: a.campo, nome: p.nome, mime: p.mime, b64: await lerB64(p.blob) });
+      if (!r || !r.ok) throw new Error((r && r.erro ? r.erro : "Não deu certo.") + " (arquivo: " + a.file.name + ")");
+    }
+    msg("info", "Finalizando…");
+    const r = await postComRetry({ acao: "finalizar", envio, nome: d.nome, insta: d.insta, contato: d.contato, concurso: d.concurso, banca: d.banca, opiniao: d.opiniao, obs: d.obs, autoriza: true });
+    if (!r || !r.ok) throw new Error(r && r.erro ? r.erro : "Não deu certo.");
+    prog.firstElementChild.style.width = "100%";
+    $("envio").classList.add("oculto"); $("feito").classList.remove("oculto"); scrollTo(0, 0);
+  } catch (e) {
+    msg("erro", (e.message || "Não deu certo.") + " Tente de novo. Se continuar, mande uma mensagem no direct do @auditor_discursivas.");
+    bt.disabled = false; f.querySelectorAll("input,select,textarea").forEach(x => x.readOnly = false);
+  }
+});
+</script>
+</body>
+</html>

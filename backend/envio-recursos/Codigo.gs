@@ -1,5 +1,7 @@
 // ===== Envio de documentos do recurso pelo site (sem conta Google) =====
 // Central de Marketing, 14/12/2026. Projeto Apps Script da conta gerencial@auditordiscursivas.com.br.
+// /exec: https://script.google.com/macros/s/AKfycby5eTepsW3qcabiE32FkJiHMtSOH-DJxRZaQLqCzHqXNm8uULbsh8mPaZcYz8IRXHqnHA/exec
+// Projeto: script.google.com/u/2/home/projects/1zi_Kowee6KJqCQc6Mw5FGq9iYcv0IvvaF4_rKh3PVTaGiQnnCIeyxcpq/edit
 // Implantação: App da Web · Executar como: Eu (gerencial@) · Quem tem acesso: Qualquer pessoa.
 // A página auditordiscursivas.com.br/enviar manda cada arquivo num POST ("arquivo") e depois os dados ("finalizar").
 // Os arquivos ficam no Drive do gerencial@ (a Central lê sem problema) e a linha vai para a aba "Envios do site"
