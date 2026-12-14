@@ -7,9 +7,7 @@ const SITE_PLANILHA = '1csLvyiXlHtxAJ6srTVo6X_aSJ2yrTJjHUDtZcdu4FL4';
 const SITE_ABA = 'Envios do site';
 
 function verificarEnviosSite() {
-  const trava = LockService.getScriptLock();
-  if (!trava.tryLock(5000)) return;
-  try {
+  // (onEnvioPlanilha já tem trava própria por carimbo: não processa o mesmo envio duas vezes.)
     const aba = SpreadsheetApp.openById(SITE_PLANILHA).getSheetByName(SITE_ABA);
     if (!aba) return;
     const props = PropertiesService.getScriptProperties();
@@ -20,9 +18,6 @@ function verificarEnviosSite() {
       props.setProperty('SITE_ULTIMA_LINHA', String(r));
       try { onEnvioPlanilha({ range: aba.getRange(r, 1) }); } catch (err) { console.error('linha ' + r + ': ' + err); }
     }
-  } finally {
-    trava.releaseLock();
-  }
 }
 
 // Rodar uma vez: cria o gatilho de 1 em 1 minuto e marca as linhas que já existem como vistas.
