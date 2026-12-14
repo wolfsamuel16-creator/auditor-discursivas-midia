@@ -1,1 +1,15 @@
-{"publicar_em": "2026-12-15T17:00:00", "tipo": "carrossel", "origem": "Central de Marketing (aula Controle v2)", "primeiro_comentario": "📌 Comente CONTAS ou mande CONTAS no direct que eu te envio a aula. Não apareceu? Olhe em \"Solicitações de mensagem\".", "status": "aguardando", "metricool_id": null, "story": {"arquivo": "story_01.png", "publicar_em": "2026-12-15T17:20:00", "metricool_id": null}}
+{
+  "publicar_em": "2026-12-15T17:00:00",
+  "tipo": "carrossel",
+  "origem": "Central de Marketing (aula Controle v2)",
+  "primeiro_comentario": "📌 Comente CONTAS ou mande CONTAS no direct que eu te envio a aula. Não apareceu? Olhe em \"Solicitações de mensagem\".",
+  "status": "agendado",
+  "metricool_id": 468408292,
+  "story": {
+    "arquivo": "story_01.png",
+    "publicar_em": "2026-12-15T17:20:00",
+    "metricool_id": 468408329
+  },
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-965358226107709090",
+  "agendado_em": "2026-12-14T17:44:00-03:00"
+}
