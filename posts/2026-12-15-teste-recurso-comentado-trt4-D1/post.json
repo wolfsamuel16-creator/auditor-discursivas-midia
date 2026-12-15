@@ -1,0 +1,30 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-12-15T13:00:00",
+ "tipo_versao": "D",
+ "reel_original": "posts/2026-12-14-recurso-comentado",
+ "gancho": "Espelho sem erro. / Nota descontada.",
+ "isAiGenerated": false,
+ "montagem": {
+  "slides": [
+   "gancho",
+   "04",
+   "04-aprox 111%",
+   "03",
+   "05"
+  ],
+  "duracao": 21.8,
+  "enquadramento": "quadro de gancho navy 2,5 s (2 linhas + 'O recurso apontou as linhas.'); abre pelo slide do argumento do recurso (capa e slide 02 fora); aproximação ~111% nos três subcritérios (texto inteiro); zoom lento 100→104%; xfade 0,3 s; faixa @auditor_discursivas navy"
+ },
+ "musica": {
+  "genero": "folk",
+  "faixa": "Riverbank — Goldenrod",
+  "via": "catalogo",
+  "audioId": "1011178941789966",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
+}

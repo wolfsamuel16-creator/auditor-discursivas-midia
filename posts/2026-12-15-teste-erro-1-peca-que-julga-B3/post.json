@@ -1,0 +1,38 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "publicar_em": "2026-12-15T15:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-19-reel-erro-1-peca-que-julga",
+ "gancho": "Peça técnica: / quem decide é o plenário.",
+ "isAiGenerated": true,
+ "montagem": {
+  "trechos": [
+   [
+    22.88,
+    31.75
+   ],
+   [
+    32.26,
+    35.05
+   ],
+   [
+    35.24,
+    49.3
+   ],
+   [
+    72.0,
+    76.05
+   ],
+   [
+    76.1,
+    78.6
+   ]
+  ],
+  "duracao": 32.35,
+  "enquadramento": "abre por 'quem julga é o tribunal… o colegiado decide' (B-roll do tribunal do original), depois 'instrui e propõe', o fecho 'propõe-se ao relator', CTA e cartão final; punch-in 112/118/108/115% com posições novas; legendas queimadas inteiras; painel do gancho no topo; sem música"
+ },
+ "obs": "horário movido de 16h30 para 15h30 (carrossel às 17h)"
+}
