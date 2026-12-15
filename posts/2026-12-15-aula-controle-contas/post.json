@@ -1,17 +1,17 @@
 {
-  "publicar_em": "2026-12-15T17:00:00",
+  "publicar_em": "2026-12-19T18:00:00",
   "tipo": "carrossel",
   "origem": "Central de Marketing (aula Controle v2)",
   "primeiro_comentario": "📌 Comente CONTROLE ou mande CONTROLE no direct que eu te envio a aula. Não apareceu? Olhe em \"Solicitações de mensagem\".",
-  "status": "segurado",
-  "metricool_id": 468493548,
+  "status": "agendado",
+  "metricool_id": 469374166,
   "story": {
     "arquivo": "story_01.png",
-    "publicar_em": "2026-12-15T17:20:00",
-    "metricool_id": 468493575
+    "publicar_em": "2026-12-19T18:20:00",
+    "metricool_id": 469374175
   },
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-965358226107709090",
   "agendado_em": "2026-12-14T17:44:00-03:00",
   "palavra": "CONTROLE",
-  "obs": "Segurado a pedido do Samuel em 14/12 18h47 (vai testar antes). Rascunho no Metricool; anúncio também segurado."
+  "obs": "Liberado pelo Samuel 15/12 09h29 (\"aprovo tudo\", divulgação no fim de semana). Slide 5 corrigido de CONTAS para CONTROLE. Anúncio: campanha Aula Controle (CONTROLE), R$ 7/dia, início 19/12 18h40."
 }
