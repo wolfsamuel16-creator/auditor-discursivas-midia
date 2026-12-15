@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-15T18:30:00",
  "tipo_versao": "A",
  "reel_original": "posts/2026-11-17-reel-recurso-antes-da-nota",
@@ -30,5 +30,10 @@
   "duracao": 35.49,
   "enquadramento": "abre por 'se você verificar que tem algo errado… envie recurso contra o padrão preliminar', depois o mito do recurso só após a nota e a explicação do padrão preliminar, cartão final; punch-in 114/110/118% com posições novas; legendas queimadas inteiras; painel do gancho largo no topo cobrindo o card do original; sem música"
  },
- "obs": "horário movido de 19h30 para 18h30 (carrossel às 20h)"
+ "obs": "horário movido de 19h30 para 18h30 (carrossel às 20h)",
+ "metricool_id": 469215798,
+ "uuid": "-1032846472835806671",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-1032846472835806671",
+ "agendado_em": "2026-12-15T07:40:00-03:00",
+ "shareTrialAutomatically": false
 }

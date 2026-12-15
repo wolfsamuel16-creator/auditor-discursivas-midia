@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-15T13:00:00",
  "tipo_versao": "D",
  "reel_original": "posts/2026-12-14-recurso-comentado",
@@ -26,5 +26,10 @@
   "audioId": "1011178941789966",
   "audioVolume": 100,
   "videoVolume": 0
- }
+ },
+ "metricool_id": 469215445,
+ "uuid": "3060280009331395193",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3060280009331395193",
+ "agendado_em": "2026-12-15T07:40:00-03:00",
+ "shareTrialAutomatically": false
 }

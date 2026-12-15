@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "publicar_em": "2026-12-15T15:30:00",
  "tipo_versao": "B",
  "reel_original": "posts/2026-11-19-reel-erro-1-peca-que-julga",
@@ -34,5 +34,10 @@
   "duracao": 32.35,
   "enquadramento": "abre por 'quem julga é o tribunal… o colegiado decide' (B-roll do tribunal do original), depois 'instrui e propõe', o fecho 'propõe-se ao relator', CTA e cartão final; punch-in 112/118/108/115% com posições novas; legendas queimadas inteiras; painel do gancho no topo; sem música"
  },
- "obs": "horário movido de 16h30 para 15h30 (carrossel às 17h)"
+ "obs": "horário movido de 16h30 para 15h30 (carrossel às 17h)",
+ "metricool_id": 469215759,
+ "uuid": "2508808945966400870",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=2508808945966400870",
+ "agendado_em": "2026-12-15T07:40:00-03:00",
+ "shareTrialAutomatically": false
 }
