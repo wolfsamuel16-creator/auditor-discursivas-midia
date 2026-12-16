@@ -86,7 +86,7 @@ const TREINOS = {
     preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
     temas: ["Inteligência artificial e o valor do trabalho humano", "Trabalho por aplicativo: autonomia ou precarização?",
       "Tempo de trabalho e tempo de vida", "Saúde mental e a organização do trabalho",
-      "Julgamento nas redes: o cancelamento faz justiça?", "Amazônia: dever local ou responsabilidade de todos?",
+      "Julgamento nas redes: o cancelamento faz justiça?", "Amazônia: quem deve arcar com o custo?",
       "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer",
       "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] }
 };
