@@ -86,13 +86,13 @@
 
 <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 
-<script src="/treinos.js?v=10"></script>
+<script src="/treinos.js?v=11"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
 const sel = $("selTreino"), pedido = new URLSearchParams(location.search).get("treino") || "";
 { const o = document.createElement("option"); o.value = ""; o.textContent = "Escolha o seu concurso"; sel.appendChild(o); }
-Object.keys(TREINOS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = TREINOS[k].titulo + " · " + TREINOS[k].sub; sel.appendChild(o); });
+Object.keys(TREINOS).filter(k => !TREINOS[k].oculto || k === pedido).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = TREINOS[k].titulo + " · " + TREINOS[k].sub; sel.appendChild(o); });
 function atualiza(){
   const k = sel.value, C = TREINOS[k];
   $("passo2").textContent = C ? C.gratisDesc + " À mão, em até " + C.minutos + " minutos, como na prova." : "O tema da correção grátis do seu treino, no formato da prova. À mão, no tempo da prova.";

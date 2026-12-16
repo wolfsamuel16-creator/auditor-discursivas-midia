@@ -234,7 +234,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=10"></script>
+<script src="/treinos.js?v=11"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -290,7 +290,7 @@ function desenhaAbas(){
 function desenhaCatalogo(){
   const cat = $("catalogo"); cat.innerHTML = "";
   const tenho = new Set(R.treinos.map(t => t.treino));
-  const outros = Object.keys(TREINOS).filter(k => !tenho.has(k));
+  const outros = Object.keys(TREINOS).filter(k => !tenho.has(k) && !TREINOS[k].oculto);
   mostrar("catalogoBox", outros.length > 0);
   outros.forEach(k => {
     const C = TREINOS[k], div = document.createElement("div"); div.className = "item";

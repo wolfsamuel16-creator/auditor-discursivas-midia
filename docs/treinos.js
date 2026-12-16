@@ -76,7 +76,7 @@ const TREINOS = {
       "Reajuste, repactuação e revisão do contrato (Lei n.º 14.133/2021)",
       "Parecer técnico: despesa com pessoal e restrições de fim de mandato (LRF)",
       "Parecer técnico: registro de aposentadorias e o prazo do Tema 445"] },
-  "TRT8": { titulo: "Treino de Redação TRT-8", curto: "TRT-8", sub: "Analista e Técnico Judiciário · FCC · prova 17/01/2027", vitrine: "trt8", banca: "FCC", preco: 147,
+  "TRT8": { oculto: true, titulo: "Treino de Redação TRT-8", curto: "TRT-8", sub: "Analista e Técnico Judiciário · FCC · prova 17/01/2027", vitrine: "trt8", banca: "FCC", preco: 147,
     texto: "redação", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · A pressa como medida de valor",
     gratisDesc: "O tema da aula gratuita: a pressa como medida de valor. Redação de 20 a 30 linhas, nota de 0 a 10.",
     gratisPdf: "/trt8/tema-gratis.pdf",
@@ -90,14 +90,14 @@ const TREINOS = {
       "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer",
       "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] },
   "TRTS": { titulo: "Treino de Redação TRTs (FCC)", curto: "TRTs", sub: "Analista e Técnico Judiciário · FCC · TRT-4, TRT-8 e demais TRTs", vitrine: "trts", banca: "FCC", preco: 147,
-    texto: "redação", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · {{TEMA0}}",
-    gratisDesc: "O tema da aula gratuita: {{TEMA0_MIN}}. Redação de 20 a 30 linhas, nota de 0 a 10.",
+    texto: "redação", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · A gentileza no convívio cotidiano: virtude ou ingenuidade?",
+    gratisDesc: "O tema da aula gratuita: a gentileza no convívio cotidiano, virtude ou ingenuidade? Redação de 20 a 30 linhas, nota de 0 a 10.",
     gratisPdf: "/trts/tema-gratis.pdf",
     material: "Aula completa de redação e as propostas dos 10 temas, com a folha de 30 linhas.",
     metodo: "Aula completa: como a FCC corrige a redação e como montar as 30 linhas",
     recurso: "R$ 50 de desconto no recurso da redação do seu TRT",
     preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
-    temas: [{{TEMAS_JS}}] }
+    temas: ["Inteligência artificial e o valor do trabalho humano", "Trabalho por aplicativo: autonomia ou precarização?", "Tempo de trabalho e tempo de vida", "Saúde mental e a organização do trabalho", "Julgamento nas redes: o cancelamento faz justiça?", "Reconstruir ou adaptar: o que as enchentes ensinam", "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer", "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] }
 };
 
 // Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
@@ -179,3 +179,8 @@ function mostraPrecoCupom(treino, base) {
   return v;
 }
 cupomGuardado();
+
+// apelidos de código (links antigos de aulas): ?treino=TRT4 → TRTS
+(function(){ var A = { TRT4: "TRTS" };
+  try { var u = new URL(location.href), t = (u.searchParams.get("treino") || "").toUpperCase();
+    if (A[t]) { u.searchParams.set("treino", A[t]); history.replaceState(null, "", u.toString()); } } catch (e) {} })();
