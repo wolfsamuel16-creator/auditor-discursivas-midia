@@ -72,6 +72,7 @@ function arquivo_(d) {
     pasta = pastaEnvio_(envio);
     let n = 0; const it = pasta.getFiles(); while (it.hasNext()) { it.next(); n++; }
     if (n >= MAX_ARQ) return { ok: false, erro: 'Limite de arquivos deste envio atingido.' };
+    guardaMeta_(pasta, d.meta);
   } finally { lock.releaseLock(); }
   const nome = campo + '_' + limpa_(d.nome, 120).replace(/[\\/]/g, '-');
   const arq = pasta.createFile(Utilities.newBlob(bytes, mime, nome));
@@ -95,6 +96,11 @@ function finalizar_(d) {
   }
   if (CacheService.getScriptCache().get('fim_' + envio)) return { ok: true, repetido: true };
   const pasta = pastaEnvio_(envio);
+  return gravarEnvio_(envio, pasta, { nome, insta, concurso, banca, opiniao: d.opiniao, obs: d.obs, contato: d.contato, endereco });
+}
+
+// Núcleo do finalizar: grava a linha na aba "Envios do site" e renomeia a pasta. Usado pela página e pela varredura.
+function gravarEnvio_(envio, pasta, x) {
   const porCampo = {}; CAMPOS.forEach(c => porCampo[c] = []);
   const it = pasta.getFiles(); const arqs = [];
   while (it.hasNext()) arqs.push(it.next());
@@ -108,12 +114,12 @@ function finalizar_(d) {
     if (cache.get('fim_' + envio)) return { ok: true, repetido: true };
     const aba = abaEnvios_();
     const agora = new Date();
-    aba.appendRow([agora, nome, insta, concurso, banca,
+    aba.appendRow([agora, x.nome, x.insta, x.concurso, x.banca,
       porCampo.prova.join(', '), porCampo.espelho.join(', '), porCampo.padrao.join(', '), porCampo.enunciado.join(', '),
-      limpa_(d.opiniao, 5000), limpa_(d.obs, 5000), AUTORIZA, porCampo.transcricao.join(', '), limpa_(d.contato, 150), pasta.getUrl(), endereco]);
+      limpa_(x.opiniao, 5000), limpa_(x.obs, 5000), AUTORIZA, porCampo.transcricao.join(', '), limpa_(x.contato, 150), pasta.getUrl(), x.endereco || '']);
     const lin = aba.getLastRow();
     aba.getRange(lin, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
-    pasta.setName(Utilities.formatDate(agora, 'America/Sao_Paulo', 'yyyy-MM-dd HH.mm') + ' · ' + nome);
+    pasta.setName(Utilities.formatDate(agora, 'America/Sao_Paulo', 'yyyy-MM-dd HH.mm') + ' · ' + x.nome + (x.sufixo || ''));
     cache.put('fim_' + envio, '1', 21600);
   } finally { lock.releaseLock(); }
   return { ok: true };
@@ -136,4 +142,73 @@ function configurar() {
   const p = pastaRaiz_();
   const a = abaEnvios_();
   console.log('Pasta: ' + p.getUrl() + ' · Aba: ' + a.getName());
+}
+
+// ===== Rede de segurança (16/12/2026, caso Elaine Rocha / CGU) =====
+// A página manda cada arquivo e, no fim, o "finalizar". Se o aluno fecha a página, troca de app (navegador do Instagram)
+// ou a conexão cai depois do último arquivo, o "finalizar" nunca chega: os arquivos ficam numa pasta "envio-<id>",
+// sem linha na planilha, e nada dispara. Por isso: (1) desde esta versão a página manda os dados do formulário junto
+// com cada arquivo (d.meta), e eles ficam guardados na descrição da pasta; (2) esta varredura, a cada 5 minutos,
+// finaliza sozinha toda pasta "envio-*" parada há mais de 10 minutos. Sem dados guardados (página antiga em cache),
+// a linha entra como "ENVIO INCOMPLETO — identificar o aluno", para a Central e o aviso no Telegram pegarem do mesmo jeito.
+
+function guardaMeta_(pasta, m) {
+  if (!m || typeof m !== 'object') return;
+  try {
+    const meta = {
+      nome: limpa_(m.nome, 150), insta: limpa_(m.insta, 80), contato: limpa_(m.contato, 150), concurso: limpa_(m.concurso, 200),
+      banca: limpa_(m.banca, 80), opiniao: limpa_(m.opiniao, 1500), obs: limpa_(m.obs, 1000),
+      cep: String(m.cep || '').replace(/\D/g, '').slice(0, 8), logradouro: limpa_(m.logradouro, 200), complemento: limpa_(m.complemento, 120),
+      bairro: limpa_(m.bairro, 120), cidade: limpa_(m.cidade, 120), uf: limpa_(m.uf, 2).toUpperCase()
+    };
+    if (!meta.nome) return;
+    pasta.setDescription(JSON.stringify(meta).slice(0, 3800));
+  } catch (e) { console.error('guardaMeta_: ' + e); }
+}
+
+function varrerEnviosIncompletos() {
+  const raiz = pastaRaiz_();
+  const it = raiz.getFolders();
+  const limite = Date.now() - 10 * 60 * 1000;
+  while (it.hasNext()) {
+    const pasta = it.next();
+    const nomePasta = pasta.getName();
+    if (nomePasta.indexOf('envio-') !== 0) continue;
+    const envio = nomePasta.slice(6);
+    if (!/^[a-z0-9]{12,40}$/.test(envio)) continue;
+    if (CacheService.getScriptCache().get('fim_' + envio)) continue;
+    let ultimo = 0, n = 0; const fs = pasta.getFiles();
+    while (fs.hasNext()) { const f = fs.next(); n++; ultimo = Math.max(ultimo, f.getDateCreated().getTime()); }
+    if (!n || ultimo > limite) continue;            // vazia ou ainda recebendo arquivos
+    let m = {}; try { m = JSON.parse(pasta.getDescription() || '{}'); } catch (e) {}
+    const aviso = '[Finalizado pela varredura: a página não concluiu o envio; arquivos recebidos em ' +
+      Utilities.formatDate(new Date(ultimo), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm') + ']';
+    let endereco = '';
+    if (m.cep && m.cep.length === 8 && m.logradouro && m.bairro && m.cidade && /^[A-Z]{2}$/.test(m.uf || ''))
+      endereco = m.logradouro + (m.complemento ? ' — ' + m.complemento : '') + ' · ' + m.bairro + ' · ' + m.cidade + '/' + m.uf + ' · CEP ' + m.cep.slice(0, 5) + '-' + m.cep.slice(5);
+    const x = m.nome
+      ? { nome: m.nome, insta: m.insta || '', concurso: m.concurso || '', banca: m.banca || '', opiniao: m.opiniao || '',
+          obs: ((m.obs || '') + ' ' + aviso).trim(), contato: m.contato || '', endereco, sufixo: ' (finalizado pela varredura)' }
+      : { nome: 'ENVIO INCOMPLETO — identificar o aluno', insta: '', concurso: '(não informado)', banca: '(não informada)', opiniao: '',
+          obs: aviso + ' Sem os dados do formulário: identificar o aluno pelo direct/pelos arquivos.', contato: '', endereco: '', sufixo: '' };
+    try {
+      const r = gravarEnvio_(envio, pasta, x);
+      console.log('varredura: ' + nomePasta + ' → ' + JSON.stringify(r));
+      if (r && r.ok === false) {   // ex.: só tem espelho/padrão, sem prova — grava mesmo assim para não sumir
+        const aba = abaEnvios_();
+        aba.appendRow([new Date(), x.nome, x.insta, x.concurso, x.banca, '', '', '', '', limpa_(x.opiniao, 5000),
+          limpa_(x.obs + ' ' + (r.erro || ''), 5000), AUTORIZA, '', limpa_(x.contato, 150), pasta.getUrl(), x.endereco]);
+        aba.getRange(aba.getLastRow(), 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+        pasta.setName(Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyy-MM-dd HH.mm') + ' · ' + x.nome + ' (sem prova)');
+        CacheService.getScriptCache().put('fim_' + envio, '1', 21600);
+      }
+    } catch (e) { console.error('varredura ' + nomePasta + ': ' + e); }
+  }
+}
+
+// Rodar uma vez no editor: cria o gatilho da varredura (a cada 5 minutos).
+function instalarVarredura() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'varrerEnviosIncompletos').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('varrerEnviosIncompletos').timeBased().everyMinutes(5).create();
+  console.log('Gatilho varrerEnviosIncompletos instalado (a cada 5 min).');
 }

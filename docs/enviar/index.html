@@ -110,6 +110,8 @@
 <script>
 const API_ENVIO = "https://script.google.com/macros/s/AKfycby5eTepsW3qcabiE32FkJiHMtSOH-DJxRZaQLqCzHqXNm8uULbsh8mPaZcYz8IRXHqnHA/exec";
 const $ = id => document.getElementById(id);
+let enviando = false;
+addEventListener("beforeunload", ev => { if (enviando) { ev.preventDefault(); ev.returnValue = ""; } });
 const m = $("m"), bt = $("bt"), prog = $("prog");
 function msg(tipo, t){ m.className = "msg " + tipo; m.textContent = t; }
 function novoId(){ const a = "abcdefghijklmnopqrstuvwxyz0123456789"; let s = ""; const r = crypto.getRandomValues(new Uint8Array(24)); r.forEach(x => s += a[x % 36]); return s; }
@@ -170,6 +172,10 @@ $("f").addEventListener("submit", async ev => {
   if (grande) return msg("erro", "O arquivo \"" + grande.file.name + "\" passa de 35 MB. Mande uma versão menor ou fotos das páginas.");
 
   const envio = novoId();
+  // Dados do formulário vão junto com cada arquivo: se a página fechar antes do "finalizar", o servidor finaliza sozinho (16/12/2026).
+  const meta = { nome: d.nome, insta: d.insta, contato: d.contato, concurso: d.concurso, banca: d.banca, opiniao: d.opiniao, obs: d.obs,
+    cep: cepNum, logradouro: d.logradouro, complemento: d.complemento, bairro: d.bairro, cidade: d.cidade, uf: String(d.uf).trim().toUpperCase() };
+  enviando = true;
   bt.disabled = true; prog.style.display = "block"; f.querySelectorAll("input,select,textarea").forEach(x => x.readOnly = true);
   try {
     for (let i = 0; i < arquivos.length; i++) {
@@ -177,15 +183,17 @@ $("f").addEventListener("submit", async ev => {
       msg("info", "Enviando arquivo " + (i + 1) + " de " + arquivos.length + "… não feche esta página.");
       prog.firstElementChild.style.width = Math.round(100 * i / (arquivos.length + 1)) + "%";
       const p = await prepara(a.file);
-      const r = await postComRetry({ acao: "arquivo", envio, campo: a.campo, nome: p.nome, mime: p.mime, b64: await lerB64(p.blob) });
+      const r = await postComRetry({ acao: "arquivo", envio, campo: a.campo, nome: p.nome, mime: p.mime, b64: await lerB64(p.blob), meta });
       if (!r || !r.ok) throw new Error((r && r.erro ? r.erro : "Não deu certo.") + " (arquivo: " + a.file.name + ")");
     }
     msg("info", "Finalizando…");
     const r = await postComRetry({ acao: "finalizar", envio, nome: d.nome, insta: d.insta, contato: d.contato, concurso: d.concurso, banca: d.banca, opiniao: d.opiniao, obs: d.obs, autoriza: true, endv: 1, cep: cepNum, logradouro: d.logradouro, complemento: d.complemento, bairro: d.bairro, cidade: d.cidade, uf: String(d.uf).trim().toUpperCase() });
     if (!r || !r.ok) throw new Error(r && r.erro ? r.erro : "Não deu certo.");
+    enviando = false;
     prog.firstElementChild.style.width = "100%";
     $("envio").classList.add("oculto"); $("feito").classList.remove("oculto"); scrollTo(0, 0);
   } catch (e) {
+    enviando = false;
     msg("erro", (e.message || "Não deu certo.") + " Tente de novo. Se continuar, mande uma mensagem no direct do @auditor_discursivas.");
     bt.disabled = false; f.querySelectorAll("input,select,textarea").forEach(x => x.readOnly = false);
   }
