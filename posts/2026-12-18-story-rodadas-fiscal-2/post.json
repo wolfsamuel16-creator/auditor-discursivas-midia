@@ -3,5 +3,8 @@
  "tipo": "story",
  "origem": "Rodadas de Discursiva",
  "palavra_chave": "FISCAL",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 470928208,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1142999701285324368",
+ "agendado_em": "2026-12-16T07:47:00"
 }

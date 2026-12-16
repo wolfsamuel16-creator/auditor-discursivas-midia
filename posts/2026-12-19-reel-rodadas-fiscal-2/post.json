@@ -6,5 +6,13 @@
  "palavra_chave": "FISCAL",
  "primeiro_comentario": "📌 Mande FISCAL no direct que eu te envio a Rodada 2 em PDF. Próxima rodada: Policial, em 28/12.",
  "observacao": "13h30 porque 19/12 já tem Reel às 12h",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 470928242,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=8527692026701958731",
+ "agendado_em": "2026-12-16T07:47:00",
+ "musica": {
+  "audioId": "2477944699150252",
+  "titulo": "Peaceful Piano",
+  "artista": "Dr. Pheel"
+ }
 }
