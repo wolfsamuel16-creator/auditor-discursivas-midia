@@ -89,13 +89,13 @@ const TREINOS = {
       "Julgamento nas redes: o cancelamento faz justiça?", "Amazônia: quem deve arcar com o custo?",
       "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer",
       "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] },
-  "TRT4": { titulo: "Treino de Redação TRT-4", curto: "TRT-4", sub: "Analista e Técnico Judiciário · FCC · prova 31/01/2027", vitrine: "trt4", banca: "FCC", preco: 147,
+  "TRTS": { titulo: "Treino de Redação TRTs (FCC)", curto: "TRTs", sub: "Analista e Técnico Judiciário · FCC · TRT-4, TRT-8 e demais TRTs", vitrine: "trts", banca: "FCC", preco: 147,
     texto: "redação", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · {{TEMA0}}",
     gratisDesc: "O tema da aula gratuita: {{TEMA0_MIN}}. Redação de 20 a 30 linhas, nota de 0 a 10.",
-    gratisPdf: "/trt4/tema-gratis.pdf",
+    gratisPdf: "/trts/tema-gratis.pdf",
     material: "Aula completa de redação e as propostas dos 10 temas, com a folha de 30 linhas.",
     metodo: "Aula completa: como a FCC corrige a redação e como montar as 30 linhas",
-    recurso: "R$ 50 de desconto no recurso da redação do TRT-4",
+    recurso: "R$ 50 de desconto no recurso da redação do seu TRT",
     preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
     temas: [{{TEMAS_JS}}] }
 };
