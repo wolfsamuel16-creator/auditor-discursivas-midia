@@ -285,7 +285,7 @@
   <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
 </div>
 
-<script src="/treinos.js?v=8"></script>
+<script src="/treinos.js?v=9"></script>
 <script>
 const TREINO = "PM-PE";
 const AREA = "/aluno/?treino=" + TREINO;
@@ -316,7 +316,10 @@ function salvarToken(t){ try { localStorage.setItem("aluno_t", t); localStorage.
 
 
 // comprar: Asaas e volta direto para a área
-montaFormas($("selForma"), (new Date() >= new Date(TREINOS[TREINO].preAte + "T23:59:59-03:00")) ? 147 : 67);
+const BASE = (new Date() >= new Date(TREINOS[TREINO].preAte + "T23:59:59-03:00")) ? 147 : 67;
+function atualizaPreco(){ montaFormas($("selForma"), mostraPrecoCupom(TREINO, BASE)); }
+atualizaPreco();
+ligaCupom($("selForma"), atualizaPreco);
 $("fComprar").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target, m = $("mComprar"), b = $("btnPagar");
@@ -326,7 +329,7 @@ $("fComprar").addEventListener("submit", async ev => {
   if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
-    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha, ...formaEscolhida($("selForma")) });
+    const r = await chama({ acao: "iniciar", nome: d.nome, email: d.email, instagram: d.instagram, senha: d.senha, ...formaEscolhida($("selForma")), ...cupomEnviar() });
     if (r.ok && r.url) { salvarToken(r.t); location.href = r.url; return; }
     msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
     if (r.existe) { m.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = "/entrar/?treino=" + TREINO; a.textContent = "Ir para a tela de entrada"; m.appendChild(a); }

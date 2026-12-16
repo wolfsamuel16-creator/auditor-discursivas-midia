@@ -110,3 +110,63 @@ function montaFormas(sel, base) {
   if (antes) sel.value = antes;
 }
 function formaEscolhida(sel) { return sel.value === "pix" ? { forma: "pix" } : { forma: "cartao", parcelas: Number(sel.value) }; }
+
+// Cupons de parceiros (16/12/2026). O desconto é conferido e aplicado no servidor (Apps Script, ação "cupom");
+// aqui só mostramos o preço. Link com ?cupom=CODIGO guarda o cupom neste aparelho por 30 dias.
+const CUPOM = { codigo: "", precos: null };
+function cupomGuardado() {
+  try {
+    const u = new URLSearchParams(location.search).get("cupom");
+    if (u) localStorage.setItem("cupom_ad", JSON.stringify({ c: u.trim().toUpperCase(), em: Date.now() }));
+    const g = JSON.parse(localStorage.getItem("cupom_ad") || "null");
+    if (g && Date.now() - g.em < 30 * 864e5) return g.c;
+  } catch (e) {}
+  return "";
+}
+function comCupom(treino, base) { const v = CUPOM.precos && CUPOM.precos[treino]; return (v && v < base) ? v : base; }
+function cupomEnviar() { return CUPOM.codigo ? { cupom: CUPOM.codigo } : {}; }
+// Põe o campo "Cupom de desconto" antes da forma de pagamento. atualiza() redesenha preço e parcelas.
+function ligaCupom(sel, atualiza) {
+  if (!sel || document.getElementById("cupomBox")) return;
+  const ref = sel.closest("label") || sel, box = document.createElement("div");
+  box.id = "cupomBox"; box.style.cssText = "margin:0 0 14px";
+  box.innerHTML = '<label style="' + (ref.getAttribute("style") || "") + ';margin-bottom:6px">Cupom de desconto <small>(se tiver)</small>' +
+    '<span style="display:flex;gap:8px;align-items:stretch"><input type="text" id="cupomIn" autocomplete="off" placeholder="Ex.: MALU30" style="flex:1;text-transform:uppercase;margin:0">' +
+    '<button type="button" id="cupomBtn" style="padding:0 16px;border:0;border-radius:10px;background:#e8792b;color:#fff;font-weight:700;cursor:pointer">Aplicar</button></span></label>' +
+    '<div id="cupomMsg" style="font-size:14px;min-height:18px"></div>';
+  ref.parentNode.insertBefore(box, ref);
+  const inp = document.getElementById("cupomIn"), btn = document.getElementById("cupomBtn"), m = document.getElementById("cupomMsg");
+  async function aplica(c, quieto) {
+    c = String(c || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!c) { CUPOM.codigo = ""; CUPOM.precos = null; m.textContent = ""; atualiza(); try { localStorage.removeItem("cupom_ad"); } catch (e) {} return; }
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const r = await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao: "cupom", cupom: c }) })).json();
+      if (r.ok) {
+        CUPOM.codigo = r.cupom; CUPOM.precos = r.precos; inp.value = r.cupom;
+        try { localStorage.setItem("cupom_ad", JSON.stringify({ c: r.cupom, em: Date.now() })); } catch (e) {}
+        m.style.color = "#1f8a4c"; m.textContent = "Cupom " + r.cupom + " aplicado: " + Math.round(r.desconto * 100) + "% de desconto no pacote.";
+      } else { CUPOM.codigo = ""; CUPOM.precos = null; if (!quieto) { m.style.color = "#c0392b"; m.textContent = r.erro || "Cupom não encontrado."; } }
+    } catch (e) { if (!quieto) { m.style.color = "#c0392b"; m.textContent = "Sem conexão. Tente de novo."; } }
+    btn.disabled = false; btn.textContent = "Aplicar"; atualiza();
+  }
+  btn.addEventListener("click", () => aplica(inp.value));
+  inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); aplica(inp.value); } });
+  const g = cupomGuardado(); if (g) { inp.value = g; aplica(g, true); }
+}
+// Preço na vitrine com cupom: "R$ 102,90" e o cheio riscado.
+function mostraPrecoCupom(treino, base) {
+  const v = comCupom(treino, base), fmt = x => "R$ " + (Number.isInteger(x) ? x : x.toFixed(2).replace(".", ","));
+  const por = document.getElementById("precoPor"), de = document.getElementById("precoDe"), fx = document.getElementById("fixoPreco");
+  if (v < base) {
+    if (por) { if (!por.dataset.orig) por.dataset.orig = por.textContent; por.textContent = fmt(v); }
+    if (de) { if (!de.dataset.orig) { de.dataset.orig = de.textContent; de.dataset.oc = de.classList.contains("oculto") ? "1" : ""; } de.textContent = fmt(base); de.classList.remove("oculto"); }
+    if (fx) { if (!fx.dataset.orig) fx.dataset.orig = fx.textContent; fx.textContent = fmt(v); }
+  } else {
+    if (por && por.dataset.orig) por.textContent = por.dataset.orig;
+    if (de && de.dataset.orig) { de.textContent = de.dataset.orig; de.classList.toggle("oculto", de.dataset.oc === "1"); }
+    if (fx && fx.dataset.orig) fx.textContent = fx.dataset.orig;
+  }
+  return v;
+}
+cupomGuardado();

@@ -234,7 +234,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=8"></script>
+<script src="/treinos.js?v=9"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -262,6 +262,16 @@ function paraDePagar(){ pagando = false; try { sessionStorage.removeItem("aluno_
 let R = null, tentativas = 0, timer = null, desenhado = "";
 function agenda(ms){ clearTimeout(timer); timer = setTimeout(carregar, ms); }
 const precoAgora = t => TREINOS[t].preco || ((new Date() >= new Date(TREINOS[t].preAte + "T23:59:59-03:00")) ? 147 : 67);
+
+function precoOferta(treino){
+  const C = TREINOS[treino], p = precoAgora(treino), v = comCupom(treino, p);
+  const fmt = x => "R$ " + (Number.isInteger(x) ? x : x.toFixed(2).replace(".", ","));
+  montaFormas($("selForma"), v);
+  if (v < p) { $("ofPreco").innerHTML = fmt(v) + "<s>" + fmt(p) + "</s>"; $("ofObs").textContent = "Com o cupom " + CUPOM.codigo + ". Pix, ou cartão em até 12x com acréscimo das taxas."; }
+  else if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas."; }
+  else { $("ofPreco").textContent = "R$ " + p; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
+}
+ligaCupom($("selForma"), () => { if (desenhado) precoOferta(desenhado); });
 
 function opcoes(sel, lista, vazio){ sel.innerHTML = ""; if (vazio) { const o = document.createElement("option"); o.value = ""; o.textContent = vazio; sel.appendChild(o); } lista.forEach(x => { const o = document.createElement("option"); o.textContent = x; sel.appendChild(o); }); }
 
@@ -316,9 +326,7 @@ function desenhaTreino(t){
     });
     const ul = $("ofLista"); ul.innerHTML = "";
     [C.metodo, C.temas.length + " temas inéditos, com " + C.temas.length + " correções e " + C.temas.length + " reescritas", C.recurso].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
-    const p = precoAgora(t.treino); montaFormas($("selForma"), p);
-    if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas."; }
-    else { $("ofPreco").textContent = "R$ " + p; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
+    precoOferta(t.treino);
   }
   mostrar("areaPaga", t.pago);
   mostrar("areaGratis", !t.pago);
@@ -433,7 +441,7 @@ $("btnComprar").addEventListener("click", async () => {
   const b = $("btnComprar"), m = $("mComprar");
   b.disabled = true; b.textContent = "Abrindo o pagamento…";
   try {
-    const r = await chama({ acao: "iniciar", t: T, treino: ATUAL, ...formaEscolhida($("selForma")) });
+    const r = await chama({ acao: "iniciar", t: T, treino: ATUAL, ...formaEscolhida($("selForma")), ...cupomEnviar() });
     if (r.ok && r.url) { try { sessionStorage.setItem("aluno_pagando", "1"); } catch (e) {} location.href = r.url; return; }
     if (r.ok && r.jaAluno) { carregar(); }
     else msg(m, "erro", r.erro || "Não consegui abrir o pagamento. Tente de novo.");
