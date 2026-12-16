@@ -57,7 +57,7 @@ Exceção da Rodada 1: anúncio sobe seg 16/11 18h47 (a semana 09–15/11 já es
 |---|---|---|---|---|
 | 4 | 04/12/2026 | Tribunais | 1 | Terceirização na Administração e responsabilidade subsidiária (estudo de caso) · IA no Judiciário (redação) — publicada 19h30 (story 19h45) e Reel 05/12 13h30, por causa de outros posts no horário |
 | 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal (caso de município) e limitação de empenho — publicada 19h30 (story 19h45) e Reel 12/12 13h30, por causa de outros posts no horário |
-| 6 | 18/12/2026 | Fiscal | 2 | Transação tributária · Conformidade cooperativa |
+| 6 | 18/12/2026 | Fiscal | 2 | Transação tributária (caso com as contas do art. 11 da Lei 13.988/2020) · Conformidade cooperativa (LC 225/2026: Confia e devedor contumaz) — carrossel 18h (story 18h15) e Reel 19/12 13h30, por causa do Reel das 12h |
 | 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Susp e crime organizado · Saúde mental do policial |
 | 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | a pesquisar |
 | 9 | 08/01/2027 | Controle | 3 | |
@@ -86,3 +86,10 @@ Cada rodada ganha UM anúncio de 10 dias, cerca de R$ 150 no total, com o carros
 - Fontes conferidas: LRF (texto compilado do Planalto, Lcp101.htm), LAI (Planalto, L12527.htm), STF Tema 483 (ARE 652.777), ADI 2.238 (julgada em 24/6/2020). O § 3.º do art. 9.º (Executivo limita os demais Poderes) não foi usado: consta "Vide ADI 2238".
 - Carrossel: carrossel/controle-2.html (modelo tribunais-1). Reel: slide 01 com gancho "Prefeitura estourou o limite de pessoal: e agora?" (3,5 s) → 04 → 03 → 02 → 05, 28 s, feito com PIL + ffmpeg (fundo navy, slide em y=285, @auditor_discursivas embaixo).
 - Modelo de carrossel mais recente: carrossel/controle-2.html.
+
+## Fiscal 2 (Rodada 6, 18/12/2026)
+- Tema 1: estudo de caso (Ômega Ltda., R$ 40 mi em dívida ativa: 12 de principal e 28 de acréscimos, difícil recuperação). Pedidos de 80% de desconto, 150 parcelas e manter a ação anulatória → teto de 65% do total sem tocar o principal (desconto máx. 26 mi, saldo 14 mi), 120 meses (70%/145 só PF, ME, EPP), prejuízo fiscal até 70% do saldo (9,8 mi); compromisso de desistir/renunciar, confissão, extinção só com cumprimento integral, rescisão e 2 anos sem nova transação. Tema 2: texto dissertativo sobre conformidade cooperativa (CF, art. 145, § 3.º; LC 225/2026, arts. 1.º, 2.º, 3.º, VII e XX, 11, 13, 18 a 28).
+- Fontes conferidas: Lei 13.988/2020 (texto compilado do Planalto, arts. 1.º a 6.º, 11 e 16; redação da Lei 14.375/2022); LC 225/2026 (Planalto, Lcp225.htm, até o art. 26, e legjur para os arts. 19 a 29 — Confia); Receita Federal (notícias de fev./2026 sobre a 1.ª edição do Confia, 40 vagas, e de jun./2026 sobre a Portaria RFB 695/2026). Sintonia e OEA citados só pelo art. 18 (arts. 30 a 39 não conferidos no texto oficial).
+- Carrossel: carrossel/fiscal-2.html. Reel: gancho "Pediu 80% de desconto na dívida: o fisco pode dar?" (3,5 s) → 04 → 03 → 02 → 05, 28 s.
+- Fontes de render: copiar fontes/rodadas-discursiva/fonts/*.ttf para /home/claude/carrossel/fonts (o render_carrossel.py lê de lá).
+- Modelo de carrossel mais recente: carrossel/fiscal-2.html.
