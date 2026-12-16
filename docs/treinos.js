@@ -75,7 +75,20 @@ const TREINOS = {
       "Transferências especiais (emendas Pix): uso, transparência e fiscalização",
       "Reajuste, repactuação e revisão do contrato (Lei n.º 14.133/2021)",
       "Parecer técnico: despesa com pessoal e restrições de fim de mandato (LRF)",
-      "Parecer técnico: registro de aposentadorias e o prazo do Tema 445"] }
+      "Parecer técnico: registro de aposentadorias e o prazo do Tema 445"] },
+  "TRT8": { titulo: "Treino de Redação TRT-8", curto: "TRT-8", sub: "Analista e Técnico Judiciário · FCC · prova 17/01/2027", vitrine: "trt8", banca: "FCC", preco: 147,
+    texto: "redação", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · A pressa como medida de valor",
+    gratisDesc: "O tema da aula gratuita: a pressa como medida de valor. Redação de 20 a 30 linhas, nota de 0 a 10.",
+    gratisPdf: "/trt8/tema-gratis.pdf",
+    material: "Aula completa de redação e as propostas dos 10 temas, com a folha de 30 linhas.",
+    metodo: "Aula completa: como a FCC corrige a redação e como montar as 30 linhas",
+    recurso: "R$ 50 de desconto no recurso da redação do TRT-8",
+    preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
+    temas: ["Inteligência artificial e o valor do trabalho humano", "Trabalho por aplicativo: autonomia ou precarização?",
+      "Tempo de trabalho e tempo de vida", "Saúde mental e a organização do trabalho",
+      "Julgamento nas redes: o cancelamento faz justiça?", "Amazônia: dever local ou responsabilidade de todos?",
+      "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer",
+      "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] }
 };
 
 // Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
