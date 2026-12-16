@@ -1,0 +1,45 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-16T16:30:00",
+ "tipo_versao": "A",
+ "reel_original": "posts/2026-11-12-reel-recurso-sozinho",
+ "gancho": "Recurso bom não reclama / da nota.",
+ "montagem": {
+  "trechos": [
+   [
+    40.05,
+    49.5
+   ],
+   [
+    0.25,
+    3.85
+   ],
+   [
+    4.2,
+    7.45
+   ],
+   [
+    14.55,
+    23.5
+   ],
+   [
+    32.7,
+    38.95
+   ],
+   [
+    59.4,
+    69.45
+   ],
+   [
+    69.55,
+    72.22
+   ]
+  ],
+  "duracao": 44.32,
+  "enquadramento": "abre por 'eu sei onde olhar no espelho... sem parecer que estou reclamando da nota'; punch-in 116/110/118/112/120/108% com posições diferentes; painel 'EU SEI' e legendas queimadas inteiros; gancho cobre o painel nos 3,2 s iniciais; cartão final 100%"
+ }
+}

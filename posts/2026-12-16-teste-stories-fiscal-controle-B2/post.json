@@ -1,0 +1,29 @@
+{
+ "tipo": "trial_reel",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "status": "aguardando",
+ "isAiGenerated": false,
+ "publicar_em": "2026-12-16T19:30:00",
+ "tipo_versao": "B",
+ "reel_original": "posts/2026-11-19-teste-stories-fiscal-controle-A1",
+ "gancho": "Controle externo: / fiscaliza o recurso público.",
+ "montagem": {
+  "trechos": [
+   [
+    16.55,
+    26.4
+   ],
+   [
+    1.55,
+    16.52
+   ],
+   [
+    47.4,
+    50.1
+   ]
+  ],
+  "duracao": 27.6,
+  "enquadramento": "corte curto só do 'o que cada um faz': abre pelo controle externo e depois o fiscal; punch-in 115% ancorado embaixo e 110% deslocado; caixinha da pergunta inteira; gancho embaixo; cartão final 100%"
+ }
+}
