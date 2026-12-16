@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-16T19:30:00",
  "tipo_versao": "B",
@@ -25,5 +25,10 @@
   ],
   "duracao": 27.6,
   "enquadramento": "corte curto só do 'o que cada um faz': abre pelo controle externo e depois o fiscal; punch-in 115% ancorado embaixo e 110% deslocado; caixinha da pergunta inteira; gancho embaixo; cartão final 100%"
- }
+ },
+ "metricool_id": 470913160,
+ "uuid": "5568567036753889954",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=5568567036753889954",
+ "agendado_em": "2026-12-16T07:35:00-03:00",
+ "shareTrialAutomatically": false
 }

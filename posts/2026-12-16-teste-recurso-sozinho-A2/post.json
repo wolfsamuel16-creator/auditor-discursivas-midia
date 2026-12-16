@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-16T16:30:00",
  "tipo_versao": "A",
@@ -41,5 +41,10 @@
   ],
   "duracao": 44.32,
   "enquadramento": "abre por 'eu sei onde olhar no espelho... sem parecer que estou reclamando da nota'; punch-in 116/110/118/112/120/108% com posições diferentes; painel 'EU SEI' e legendas queimadas inteiros; gancho cobre o painel nos 3,2 s iniciais; cartão final 100%"
- }
+ },
+ "metricool_id": 470913119,
+ "uuid": "2769141614228620904",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=2769141614228620904",
+ "agendado_em": "2026-12-16T07:35:00-03:00",
+ "shareTrialAutomatically": false
 }

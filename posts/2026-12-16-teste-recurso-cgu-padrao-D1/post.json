@@ -2,7 +2,7 @@
  "tipo": "trial_reel",
  "canal": "Metricool (TRIAL_REEL)",
  "origem": "Reels de teste (diário)",
- "status": "aguardando",
+ "status": "agendado",
  "isAiGenerated": false,
  "publicar_em": "2026-12-16T13:30:00",
  "tipo_versao": "D",
@@ -19,5 +19,18 @@
   "duracao": 23.3,
   "enquadramento": "quadro de gancho navy 2,5 s (3 linhas); abre pelo slide do que comparar no padrão (capa fora); aproximação ~112–115% na lista (texto inteiro); zoom lento 100→104%; xfade 0,3 s; faixa @auditor_discursivas"
  },
- "horario_obs": "13h movido para 13h30 (Reel do feed às 12h30)"
+ "horario_obs": "13h movido para 13h30 (Reel do feed às 12h30)",
+ "metricool_id": 470913079,
+ "uuid": "1459334055234323869",
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1459334055234323869",
+ "agendado_em": "2026-12-16T07:35:00-03:00",
+ "shareTrialAutomatically": false,
+ "musica": {
+  "genero": "rock",
+  "faixa": "All The Fuzz — JB Eckl",
+  "via": "catalogo",
+  "audioId": "2332200037277629",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
 }
