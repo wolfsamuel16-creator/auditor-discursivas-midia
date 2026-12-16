@@ -97,7 +97,20 @@ const TREINOS = {
     metodo: "Aula completa: como a FCC corrige a redação e como montar as 30 linhas",
     recurso: "R$ 50 de desconto no recurso da redação do seu TRT",
     preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
-    temas: ["Inteligência artificial e o valor do trabalho humano", "Trabalho por aplicativo: autonomia ou precarização?", "Tempo de trabalho e tempo de vida", "Saúde mental e a organização do trabalho", "Julgamento nas redes: o cancelamento faz justiça?", "Reconstruir ou adaptar: o que as enchentes ensinam", "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer", "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] }
+    temas: ["Inteligência artificial e o valor do trabalho humano", "Trabalho por aplicativo: autonomia ou precarização?", "Tempo de trabalho e tempo de vida", "Saúde mental e a organização do trabalho", "Julgamento nas redes: o cancelamento faz justiça?", "Reconstruir ou adaptar: o que as enchentes ensinam", "A linguagem da Justiça aproxima ou afasta o cidadão?", "O direito de opinar e o dever de conhecer", "Segurança e privacidade: quanto estamos dispostos a ceder?", "Infância conectada: proteger é proibir?"] },
+  "TJPB": { titulo: "Treino de Discursiva TJ-PB", curto: "TJ-PB", sub: "Analista Judiciário – Área Judiciária · FGV · prova 24/01/2027", vitrine: "tjpb", banca: "FGV", preco: 147,
+    texto: "resposta", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · Tutela antecipada antecedente e estabilização",
+    gratisDesc: "O caso da aula gratuita: tutela antecipada antecedente e estabilização. Estudo de caso de até 30 linhas, 40 pontos.",
+    gratisPdf: "/tjpb/tema-gratis.pdf",
+    material: "Aula completa de estudo de caso e os enunciados dos 10 temas, com a folha de 30 linhas.",
+    metodo: "Aula completa: como a FGV avalia o estudo de caso e como montar as 30 linhas",
+    recurso: "R$ 50 de desconto no recurso da discursiva do TJ-PB",
+    preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
+    temas: ["Improbidade administrativa após a Lei n.º 14.230/2021", "Contratação direta: inexigibilidade por notória especialização",
+      "Anulação de ato administrativo: autotutela, decadência e contraditório", "Responsabilidade civil do Estado pela morte de preso",
+      "Fraude bancária e responsabilidade pelo fato do serviço", "Bem de família: impenhorabilidade e exceção do fiador",
+      "Incidente de resolução de demandas repetitivas (IRDR)", "Cumprimento de sentença que reconhece o dever de pagar quantia",
+      "Medidas protetivas de urgência na Lei Maria da Penha", "Acordo de não persecução penal (ANPP)"] }
 };
 
 // Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
