@@ -1,0 +1,17 @@
+{
+ "publicar_em": "2026-12-17T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "B",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-10-reel-cebraspe-2-chances",
+ "gancho": "Nota saiu no Cebraspe? / Recorra item por item.",
+ "montagem": {
+  "trechos": [[47.75, 54.35], [37.2, 47.6], [0.0, 5.3], [60.7, 68.1], [68.1, 70.76]],
+  "duracao": 32.38,
+  "enquadramento": "punch-in 114/110/118/108% com deslocamentos diferentes por corte; cartão final em 100%; legendas queimadas do original mantidas inteiras"
+ },
+ "isAiGenerated": false,
+ "runway_falhou": "tipo C não tentado: servidor da Runway indisponível nesta sessão",
+ "status": "aguardando"
+}
