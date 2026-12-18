@@ -3,8 +3,15 @@
   "tipo": "carrossel",
   "origem": "Central de Marketing (lançamento da aula TJ-PB, Samuel 18/12 11h08 \"Faça tudo isso\")",
   "primeiro_comentario": "📌 Comente TJPB ou mande TJPB no direct que eu te envio a aula. Não apareceu? Olhe em \"Solicitações de mensagem\".",
-  "status": "aguardando",
+  "status": "agendado",
   "palavra": "TJPB",
-  "story": {"arquivo": "story_01.png", "publicar_em": "2026-12-20T18:20:00"},
-  "obs": "Inrō: 48044 (DM), 48045 (story), 48046 (comentários), 48043 (lembrete 20h); cartões 34429 (aula) e 34430 (treino). Fonte: fontes/aula-tjpb/carrossel-tjpb-post.html"
+  "story": {
+    "arquivo": "story_01.png",
+    "publicar_em": "2026-12-20T18:20:00",
+    "metricool_id": 474553084
+  },
+  "obs": "Inrō: 48044 (DM), 48045 (story), 48046 (comentários), 48043 (lembrete 20h); cartões 34429 (aula) e 34430 (treino). Fonte: fontes/aula-tjpb/carrossel-tjpb-post.html",
+  "metricool_id": 474553053,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-7342644647479524253",
+  "agendado_em": "2026-12-18T11:16:00-03:00"
 }
