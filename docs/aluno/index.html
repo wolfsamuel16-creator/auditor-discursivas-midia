@@ -234,7 +234,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=13"></script>
+<script src="/treinos.js?v=14"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -269,6 +269,7 @@ function precoOferta(treino){
   montaFormas($("selForma"), v);
   if (v < p) { $("ofPreco").innerHTML = fmt(v) + "<s>" + fmt(p) + "</s>"; $("ofObs").textContent = "Com o cupom " + CUPOM.codigo + ". Pix, ou cartão em até 12x com acréscimo das taxas."; }
   else if (p === 67) { $("ofPreco").innerHTML = "R$ 67<s>R$ 147</s>"; $("ofObs").textContent = "Pré-estreia até " + C.preAteTxt + " (a partir de " + C.cheioTxt + ", R$ 147). Pix, ou cartão em até 12x com acréscimo das taxas."; }
+  else if (C.promoAte && p < C.precoCheio) { $("ofPreco").innerHTML = "R$ " + p + "<s>R$ " + C.precoCheio + "</s>"; $("ofObs").textContent = "Preço promocional até 31/12/2026 (a partir de 01/01/2027, R$ " + C.precoCheio + "). Pix, ou cartão em até 12x com acréscimo das taxas."; }
   else { $("ofPreco").textContent = "R$ " + p; $("ofObs").textContent = "Pix, ou cartão em até 12x com acréscimo das taxas."; }
 }
 ligaCupom($("selForma"), () => { if (desenhado) precoOferta(desenhado); });

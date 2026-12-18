@@ -115,8 +115,28 @@ const TREINOS = {
       "Anulação de ato administrativo: autotutela, decadência e contraditório", "Responsabilidade civil do Estado pela morte de preso",
       "Fraude bancária e responsabilidade pelo fato do serviço", "Bem de família: impenhorabilidade e exceção do fiador",
       "Incidente de resolução de demandas repetitivas (IRDR)", "Cumprimento de sentença que reconhece o dever de pagar quantia",
-      "Medidas protetivas de urgência na Lei Maria da Penha", "Acordo de não persecução penal (ANPP)"] }
+      "Medidas protetivas de urgência na Lei Maria da Penha", "Acordo de não persecução penal (ANPP)"] },
+  "RFBANALISTA": { titulo: "Treino de Discursiva Receita Federal (Analista-Tributário)", curto: "RFB Analista", sub: "Analista-Tributário · FGV · prova 21/03/2027", vitrine: "rfbanalista", banca: "FGV", precoCheio: 197, precoPromo: 147, promoAte: "2026-12-31T23:59:59-03:00",
+    texto: "resposta", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · Serviço eventual, contribuições e multa de mora",
+    gratisDesc: "O tema da aula gratuita: serviço eventual, contribuições e multa de mora. Questão discursiva de 20 a 30 linhas, 30 pontos.",
+    gratisPdf: "/rfbanalista/tema-gratis.pdf",
+    material: "Aula completa da questão discursiva e os enunciados dos 15 temas, com a folha de 30 linhas.",
+    metodo: "Aula completa: como a FGV avalia a questão discursiva e como montar a resposta",
+    recurso: "R$ 50 de desconto no recurso da discursiva da Receita Federal",
+    preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
+    temas: ["Código de Defesa do Contribuinte: o devedor contumaz", "Defesa contra auto de infração", "Prazo para lançar contribuições previdenciárias", "Compra de estabelecimento e grupo econômico", "Contratação de serviço de limpeza", "Folha de salários: o que entra na base da contribuição patronal", "Família no campo: previdência e ITR", "Contribuição descontada e não repassada", "Entidade beneficente: impostos, contribuições e deveres", "Certidão de regularidade para contratar com o Poder Público"] },
+  "RFBAUDITOR": { titulo: "Treino de Discursiva Receita Federal (Auditor-Fiscal)", curto: "RFB Auditor", sub: "Auditor-Fiscal · FGV · prova 21/03/2027", vitrine: "rfbauditor", banca: "FGV", precoCheio: 197, precoPromo: 147, promoAte: "2026-12-31T23:59:59-03:00",
+    texto: "resposta", minutos: 60, linhas: 30, gratisTema: "Amostra grátis · Importação por conta e ordem e por encomenda: quem é o contribuinte",
+    gratisDesc: "O tema da aula gratuita: importação por conta e ordem e por encomenda: quem é o contribuinte. Questão discursiva de 20 a 30 linhas, 30 pontos.",
+    gratisPdf: "/rfbauditor/tema-gratis.pdf",
+    material: "Aula completa da questão discursiva e os enunciados dos 15 temas, com a folha de 30 linhas.",
+    metodo: "Aula completa: como a FGV avalia a questão discursiva e como montar a resposta",
+    recurso: "R$ 50 de desconto no recurso da discursiva da Receita Federal",
+    preAte: "2026-01-01", preAteTxt: "", cheioTxt: "", cargos: [], cargoObrigatorio: false,
+    temas: ["Devedor contumaz no Código de Defesa do Contribuinte", "Decadência do lançamento e multa de ofício", "Dissolução irregular e sucessão: quem responde pelo crédito", "Medida cautelar fiscal", "Sigilo bancário, sigilo fiscal e representação para fins penais", "CBS e Imposto Seletivo na importação", "Programa OEA: adesão, benefícios e exclusão", "Remessa Conforme e tributação de remessas internacionais", "Interposição fraudulenta e pena de perdimento", "Admissão temporária para utilização econômica"] }
 };
+// Preço promocional com data (18/12/2026): vale precoPromo até promoAte e, depois, precoCheio. Igual ao preco_() do Apps Script.
+Object.values(TREINOS).forEach(T => { if (T.promoAte) Object.defineProperty(T, "preco", { enumerable: true, get() { return new Date() <= new Date(T.promoAte) ? T.precoPromo : T.precoCheio; } }); });
 
 // Formas de pagamento (10/12/2026): Pix pelo valor da tabela; cartão em até 12x com as taxas por conta do aluno
 // (taxa do cartão + antecipação). Igual ao cartao_() do Asaas.gs: mudou lá, mude aqui.
