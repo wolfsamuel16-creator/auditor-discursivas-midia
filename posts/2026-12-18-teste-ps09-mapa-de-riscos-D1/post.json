@@ -1,0 +1,17 @@
+{
+ "publicar_em": "2026-12-18T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-17-ps-09-mapa-de-riscos-quando-atualizar",
+ "gancho": "“Sempre que necessário”? / Não pontua.",
+ "montagem": {
+  "slides": ["gancho", "09", "05", "04", "08", "08-zoom 113%", "10"],
+  "duracao": 35.2,
+  "enquadramento": "quadro de gancho navy 2,5 s; abre pelo slide do erro (capa e slides 02/03/06/07 fora); zoom no parágrafo do raio-x; numeração e setas dos slides removidas; xfade 0,3 s"
+ },
+ "musica": {"genero": "folk", "faixa": "Fields Of Gold — Goldenrod", "via": "catalogo", "audioId": "2055735955041896", "audioVolume": 100, "videoVolume": 0},
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
