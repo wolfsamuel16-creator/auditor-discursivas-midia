@@ -2,7 +2,9 @@
  "publicar_em": "2026-12-28T12:00:00",
  "tipo": "reel",
  "origem": "Central — Stories de 18/12 (09h59, 10h01 e 10h07)",
- "status": "aguardando",
+ "status": "agendado",
  "observacao": "sem música (ele falando)",
- "metricool_id": null
+ "metricool_id": 475205365,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6091842662040386785",
+ "agendado_em": "2026-12-18T19:09:00"
 }
