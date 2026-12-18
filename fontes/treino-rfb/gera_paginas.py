@@ -75,10 +75,10 @@ def pagina(cod):
         </ul>''')
     li = "".join(f"\n            <li>{esc(x)}</li>" for x in temas)
     t = bloco(t, "<summary>Ver os 10 temas</summary>", "</ol>", f"<summary>Ver os 15 temas</summary>\n          <ol>{li}\n          </ol>")
-    t = troca(t, '<span class="por" id="precoPor">R$ 147</span>', '<span class="por" id="precoPor">R$ 197</span><span class="de oculto" id="precoDe">R$ 197</span>')
-    t = troca(t, '<span id="fixoPreco">R$ 147</span>', '<span id="fixoPreco">R$ 197</span>')
+    t = troca(t, '<span class="por" id="precoPor">R$ 147</span>', '<span class="por" id="precoPor">R$ 257</span><span class="de oculto" id="precoDe">R$ 257</span>')
+    t = troca(t, '<span id="fixoPreco">R$ 147</span>', '<span id="fixoPreco">R$ 257</span>')
     t = troca(t, "const BASE = TREINOS[TREINO].preco || 147;", '''const BASE = TREINOS[TREINO].preco;
-// promoção: R$ 147 até 31/12/2026, 23h59 (Brasília); a data e os valores estão em treinos.js
+// promoção: R$ 197 até 31/12/2026, 23h59 (Brasília); a data e os valores estão em treinos.js
 if (BASE < TREINOS[TREINO].precoCheio) {
   $("precoPor").textContent = $("fixoPreco").textContent = "R$ " + BASE;
   $("precoDe").classList.remove("oculto");
@@ -98,7 +98,7 @@ if (BASE < TREINOS[TREINO].precoCheio) {
         (p/sub).mkdir(exist_ok=True); (p/sub/"index.html").write_text((R/"tjpb"/sub/"index.html").read_text(encoding="utf-8").replace("TJPB", cod), encoding="utf-8")
 def entrada(cod):
     c, d = CFG[cod], J[cod]; g = d["tema_gratis"]["titulo"]; temas = [x["titulo"] for x in d["temas"]]
-    return f'''  {js(cod)}: {{ titulo: {js("Treino de Discursiva Receita Federal (" + c["cargo"] + ")")}, curto: {js(c["curto"])}, sub: {js(c["cargo"] + " · FGV · prova 21/03/2027")}, vitrine: {js(c["slug"])}, banca: "FGV", precoCheio: 197, precoPromo: 147, promoAte: "2026-12-31T23:59:59-03:00",
+    return f'''  {js(cod)}: {{ titulo: {js("Treino de Discursiva Receita Federal (" + c["cargo"] + ")")}, curto: {js(c["curto"])}, sub: {js(c["cargo"] + " · FGV · prova 21/03/2027")}, vitrine: {js(c["slug"])}, banca: "FGV", precoCheio: 257, precoPromo: 197, promoAte: "2026-12-31T23:59:59-03:00",
     texto: "resposta", minutos: 60, linhas: 30, gratisTema: {js("Amostra grátis · " + g)},
     gratisDesc: {js("O tema da aula gratuita: " + g[0].lower() + g[1:] + ". Questão discursiva de 20 a 30 linhas, 30 pontos.")},
     gratisPdf: {js("/" + c["slug"] + "/tema-gratis.pdf")},
