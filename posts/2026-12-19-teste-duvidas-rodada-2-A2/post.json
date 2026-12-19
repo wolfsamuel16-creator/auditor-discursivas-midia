@@ -66,5 +66,9 @@
  },
  "runway_falhou": "tipo C não tentado: servidor da Runway indisponível nesta sessão",
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 475713876,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4301432111457022440",
+ "agendado_em": "2026-12-19T07:37:00-03:00",
+ "shareTrialAutomatically": false
 }
