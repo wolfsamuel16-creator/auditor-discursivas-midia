@@ -8,5 +8,19 @@
  "status": "agendado",
  "metricool_id": 470928191,
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1559692745725657177",
- "agendado_em": "2026-12-16T07:47:00"
+ "agendado_em": "2026-12-16T07:47:00",
+ "anuncio_meta": {
+  "campanha_id": "120255985934590416",
+  "conjunto_id": "120255985934610416",
+  "anuncio_id": "120255985934620416",
+  "nome": "Rodada 2 Fiscal · Mensagens · não seguidores · 19/12–28/12 · R$ 150",
+  "orcamento_total": 150,
+  "inicio": "2026-12-19",
+  "fim": "2026-12-28T23:59",
+  "musica": "Kickstand (Lance Taber)",
+  "modelo_conversa": "Rodadas Fiscal - FISCAL",
+  "inro_cenario_dm": 45704,
+  "situacao": "publicada DESLIGADA em 19/12: teto de R$ 500 da semana 18–24/12 já tomado; aguarda o Samuel",
+  "criado_em": "2026-12-19T08:45:00"
+ }
 }
