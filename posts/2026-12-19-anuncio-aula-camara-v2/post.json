@@ -1,0 +1,9 @@
+{
+  "tipo": "anuncio_carrossel",
+  "origem": "Aula gratuita Câmara (Cebraspe, prova 17/01/2027) — versão curta no ar desde 18/12 (9 páginas, 1 questão com correção grátis)",
+  "palavra_chave": "CAMARA",
+  "status": "anuncio",
+  "observacao": "Substitui o criativo antigo, que prometia 26 páginas e 3 rodadas. Só anúncio, sem post. Fonte: fontes/aula-camara-v2-anuncio/gerar.py",
+  "campanha": "120255723358690416",
+  "anuncio": "120255740166740416"
+}
