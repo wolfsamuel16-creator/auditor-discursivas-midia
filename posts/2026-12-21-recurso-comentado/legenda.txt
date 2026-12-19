@@ -1,0 +1,19 @@
+A banca não deu os pontos do item. O aluno não escreveu "JOIN", mas a função estava na folha. O recurso apontou a linha.
+
+SEFAZ-RJ 2025 (Cebraspe), prova discursiva de Auditor Fiscal, Questão 1, quesito 2.2.3: como o SQL contribui para a análise de dados quanto a junções, view e integridade referencial.
+
+O padrão de resposta pedia a menção correta a junções (JOIN), view (VIEW) OU integridade referencial. Repare no "OU": uma delas atende ao quesito.
+
+Nas linhas 17 e 18, o aluno escreveu: "O SQL permite o cruzamento de dados entre diversas tabelas". Cruzar dados entre tabelas é o que a junção faz, e o próprio padrão diz que o JOIN permite "que se combinem tabelas".
+
+O recurso reconheceu o que faltou (view e integridade referencial), mostrou que o critério era alternativo e pediu a majoração do quesito.
+
+Recurso bom não reclama da nota: aponta a linha da folha que atende ao critério.
+
+Siga @auditor_discursivas e salve: toda segunda, um recurso real comentado.
+
+Nota não veio? Manda RECURSO no direct.
+
+Recurso real, com os dados do aluno omitidos por sigilo.
+
+#recursodiscursiva #provadiscursiva #sefazrj #cebraspe #auditorfiscal
