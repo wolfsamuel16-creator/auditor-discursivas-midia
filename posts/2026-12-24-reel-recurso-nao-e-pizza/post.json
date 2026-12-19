@@ -2,9 +2,10 @@
  "publicar_em": "2026-12-24T12:00:00",
  "tipo": "reel",
  "origem": "Central — Stories de 18/12 (08h37 e 08h38)",
- "status": "agendado",
- "observacao": "sem música (ele falando); trecho com preço retirado",
+ "status": "suspenso",
+ "observacao": "sem música (ele falando); trecho com preço retirado. NÃO AGENDAR NEM PUBLICAR: Samuel (18/12, 21h15) não gostou e vai pensar; só volta com pedido dele",
  "metricool_id": 475213496,
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-1981916428512374909",
- "agendado_em": "2026-12-18T19:09:00"
+ "agendado_em": "2026-12-18T19:09:00",
+ "suspenso_em": "2026-12-18"
 }
