@@ -1,0 +1,70 @@
+{
+ "publicar_em": "2026-12-19T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-01-reel-duvidas-discursivas-rodada-2",
+ "gancho": "Faltaram poucos décimos? / Vale recorrer.",
+ "montagem": {
+  "trechos": [
+   [
+    53.66,
+    55.66
+   ],
+   [
+    56.28,
+    60.45
+   ],
+   [
+    45.46,
+    47.56
+   ],
+   [
+    48.7,
+    49.76
+   ],
+   [
+    49.95,
+    53.5
+   ],
+   [
+    53.62,
+    55.66
+   ],
+   [
+    62.47,
+    64.97
+   ],
+   [
+    65.45,
+    66.46
+   ],
+   [
+    66.62,
+    70.85
+   ],
+   [
+    71.2,
+    77.52
+   ],
+   [
+    77.8,
+    84.35
+   ],
+   [
+    84.65,
+    88.48
+   ],
+   [
+    89.03,
+    91.53
+   ]
+  ],
+  "duracao": 41.83,
+  "enquadramento": "abre por 'cada décimo faz muita diferença'; Dúvidas 2 e 3 (sem a 1 e sem a abertura); punch-in 108% a 118% com posição horizontal alternada; faixas navy com textos novos cobrindo os rótulos antigos; gancho no topo; cartão final 100%"
+ },
+ "runway_falhou": "tipo C não tentado: servidor da Runway indisponível nesta sessão",
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
