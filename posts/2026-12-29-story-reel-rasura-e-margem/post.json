@@ -1,1 +1,19 @@
-{"publicar_em":"2026-12-29T12:15:00-03:00","tipo":"stories","origem":"Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)","post_do_feed":"Reel 'Rasura e margem tiram ponto na discursiva?' — 29/12 12h (Metricool 447378724)","stories_publicar_em":["2026-12-29T12:15:00-03:00","2026-12-29T12:25:00-03:00"],"primeiro_comentario":"","status":"aguardando","metricool_id":null,"stories_metricool":[]}
+{
+ "publicar_em": "2026-12-29T12:15:00-03:00",
+ "tipo": "stories",
+ "origem": "Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)",
+ "post_do_feed": "Reel 'Rasura e margem tiram ponto na discursiva?' — 29/12 12h (Metricool 447378724)",
+ "stories_publicar_em": [
+  "2026-12-29T12:15:00-03:00",
+  "2026-12-29T12:25:00-03:00"
+ ],
+ "primeiro_comentario": "",
+ "status": "agendado",
+ "metricool_id": null,
+ "stories_metricool": [
+  479162858,
+  479162906
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4470549850178171685",
+ "agendado_em": "2026-12-21T16:23:00-03:00"
+}
