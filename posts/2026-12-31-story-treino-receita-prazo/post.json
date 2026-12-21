@@ -1,0 +1,8 @@
+{
+  "publicar_em": "2026-12-31T12:30:00",
+  "tipo": "story",
+  "status": "aguardando",
+  "palavra": "RECEITA",
+  "origem": "Central de Marketing, 21/12/2026: prazo real do valor de lançamento do Treino Receita (R$ 197 até 31/12 23h59, depois R$ 257; docs/treinos.js). Pedido do Samuel: item 1 do diagnóstico das vendas.",
+  "fonte": "fontes/treino-receita-prazo/gerar.py (story 3)"
+}
