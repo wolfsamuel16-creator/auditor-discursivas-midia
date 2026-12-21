@@ -1,13 +1,43 @@
 {
- "publicar_em": "2026-12-21T16:30:00",
- "tipo": "trial_reel",
- "tipo_versao": "B",
- "canal": "Metricool (TRIAL_REEL)",
- "origem": "Reels de teste (diário)",
- "reel_original": "posts/2026-11-27-reel-quiz-onde-na-qual",
- "gancho": "Lei não é lugar: / use “na qual”.",
- "isAiGenerated": false,
- "runway_falhou": "dia ímpar previa C; sem ferramenta da Runway nesta execução — feito B",
- "montagem": {"trechos": [[24.95,30.45],[12.2,15.51],[16.96,24.9],[51.01,53.12],[53.49,58.5]], "duracao": 23.97, "enquadramento": "corte curto de uma ideia (lei/texto/situação → em que/na qual); abre por 'lei, texto, situação: em que'; quadro do quiz fora; punch-in 114/110/112/114% alinhado à esquerda (y 0/60/30/0) para manter legendas queimadas inteiras e 108% centralizado no CTA/cartão; painel do gancho embaixo, sem cobrir o rosto; sem música"},
- "status": "aguardando"
+  "publicar_em": "2026-12-21T16:30:00",
+  "tipo": "trial_reel",
+  "tipo_versao": "B",
+  "canal": "Metricool (TRIAL_REEL)",
+  "origem": "Reels de teste (diário)",
+  "reel_original": "posts/2026-11-27-reel-quiz-onde-na-qual",
+  "gancho": "Lei não é lugar: / use “na qual”.",
+  "isAiGenerated": false,
+  "runway_falhou": "dia ímpar previa C; sem ferramenta da Runway nesta execução — feito B",
+  "montagem": {
+    "trechos": [
+      [
+        24.95,
+        30.45
+      ],
+      [
+        12.2,
+        15.51
+      ],
+      [
+        16.96,
+        24.9
+      ],
+      [
+        51.01,
+        53.12
+      ],
+      [
+        53.49,
+        58.5
+      ]
+    ],
+    "duracao": 23.97,
+    "enquadramento": "corte curto de uma ideia (lei/texto/situação → em que/na qual); abre por 'lei, texto, situação: em que'; quadro do quiz fora; punch-in 114/110/112/114% alinhado à esquerda (y 0/60/30/0) para manter legendas queimadas inteiras e 108% centralizado no CTA/cartão; painel do gancho embaixo, sem cobrir o rosto; sem música"
+  },
+  "status": "agendado",
+  "metricool_id": 478255658,
+  "uuid": "1715176031989613945",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1715176031989613945",
+  "agendado_em": "2026-12-21T07:29:00-03:00",
+  "shareTrialAutomatically": false
 }
