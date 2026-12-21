@@ -2,5 +2,8 @@
   "publicar_em": "2026-12-21T20:00:00",
   "tipo": "carrossel",
   "origem": "Recurso PENAL RS (nota) · véspera, antes post D 474423029",
-  "status": "aguardando"
+  "status": "agendado",
+  "metricool_id": 478380167,
+  "agendado_em": "2026-12-21T08:55:00-03:00",
+  "obs": "já estava no Metricool (criado 21/12 08h51); agendador só sincronizou"
 }
