@@ -1,6 +1,6 @@
 Faltou o “JOIN”. A função estava lá.
 
-O aluno não usou a palavra “JOIN”, e a banca zerou o quesito. Só que a folha descrevia exatamente o que o JOIN faz.
+O aluno não usou a palavra “JOIN”, e a banca não deu os pontos do quesito. Só que a folha descrevia exatamente o que o JOIN faz.
 
 SEFAZ-RJ 2025 (Cebraspe), discursiva de Auditor Fiscal, Questão 1, quesito 2.2.3: como o SQL contribui para a análise de dados no que diz respeito a junções, view e integridade referencial.
 
