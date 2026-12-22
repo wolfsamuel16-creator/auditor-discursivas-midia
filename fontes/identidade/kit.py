@@ -87,9 +87,9 @@ def capa_treino(rotulo, numero, ao_lado, titulo, nota, aviso='', total=5, cta=No
         + ('' if cta else mao(nota, 72, 1040, s['tinta'], 82) + seta('direita', 824, 1040, s['tinta'])) + pe + rodape(s['apoio']))
 def capa_recurso(concurso, cargo_banca, prazo, nota='compare a folha com o espelho', rotulo='Prazo contra a nota', total=5):
     """concurso = até ~8 letras por linha; prazo = '23 a 30/12'."""
-    s = SERIES['recurso']; t = 178 if len(concurso) <= 9 else int(178*9/len(concurso))
+    s = SERIES['recurso']; p = 170 if len(prazo) <= 10 else int(170*10/len(prazo)); t = 178 if len(concurso) <= 9 else int(178*9/len(concurso))
     return _slide(s['fundo'], s['texto'], topo(f'1/{total}') + f'<h1 class="a" style="left:72px;top:172px;font-size:178px;line-height:.93;letter-spacing:-8px">RECURSO<br><span style="color:#FF6A3D;font-size:{t}px;letter-spacing:-{t//24}px">{concurso}</span></h1><div class="a" style="left:72px;right:72px;top:530px;font-size:34px;font-weight:600;color:{s["apoio"]}">{cargo_banca}</div>'
-        + f'<div class="a" style="left:72px;top:640px;font-size:34px;font-weight:600;color:{s["apoio"]}">{rotulo}</div><div class="a" style="left:88px;top:690px;font-size:170px;line-height:1.1;font-weight:800;letter-spacing:-7px;white-space:nowrap">{prazo}</div>'
+        + f'<div class="a" style="left:72px;top:640px;font-size:34px;font-weight:600;color:{s["apoio"]}">{rotulo}</div><div class="a" style="left:88px;top:{690+(170-p)//2}px;font-size:{p}px;line-height:1.1;font-weight:800;letter-spacing:-7px;white-space:nowrap">{prazo}</div>'
         + circulo(22, 672, 980, 250) + seta('cima_esq', 64, 930, '#FFFFFF') + mao(nota, 210, 948, '#FFFFFF', 78, -3) + caixa('Análise de viabilidade gratuita', '#FFFFFF', NAVY, 42) + rodape(s['apoio']))
 def capa_paragrafo(numero, tema, orgao_ano, banca, total=10):
     s = SERIES['paragrafo']
