@@ -70,6 +70,7 @@
   .oferta li{padding-left:16px;border-left:3px solid var(--laranja)}
   .oferta .preco{font:800 36px/1 Poppins,sans-serif;margin:4px 0}
   .oferta .preco s{font:400 17px Lato,sans-serif;color:#aeb8c6;margin-left:8px}
+  .soTema{background:#FFF1EA;border-left:4px solid var(--laranja);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45;color:var(--tinta)}
   .usada{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:18px;color:var(--suave)}
   .guarde{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:20px;font-size:15px;color:var(--suave)}
   .guarde b{color:var(--tinta);font-family:Poppins,sans-serif}
@@ -151,6 +152,7 @@
           <a class="btn claro" id="gratisPdf" href="#" target="_blank" rel="noopener" style="margin-bottom:18px">Baixar o tema e a folha (PDF)</a>
           <form id="fGratis" class="painel" novalidate>
             <label class="cargo">Seu cargo<select name="cargo"></select></label>
+            <p class="soTema" id="gratisSoTema"></p>
             <label class="arquivo">
               <input type="file" accept="image/*,application/pdf" multiple data-mini="miniG">
               <b>Tirar foto ou escolher arquivo</b>
@@ -315,6 +317,7 @@ function desenhaTreino(t){
   if (desenhado !== t.treino) {
     desenhado = t.treino;
     $("gratisExplica").textContent = C.gratisDesc + " Escreva à mão em até " + C.minutos + " minutos, na folha de " + C.linhas + " linhas, e envie a foto aqui. A devolutiva fica pronta nesta página em até 2 horas.";
+    { const av = $("gratisSoTema"), tb = document.createElement("b"); tb.textContent = "“" + C.gratisTema.replace(/^Amostra grátis · /, "") + "”"; av.textContent = "A correção grátis vale só para o tema "; av.append(tb, ". Redação sobre outro assunto não é corrigida."); }
     $("gratisPdf").href = C.gratisPdf;
     $("materialTxt").textContent = C.material + " Uma cópia também foi para o seu e-mail.";
     { const bb = $("bonusPdf"); if (C.bonusPdf) { bb.href = C.bonusPdf; bb.textContent = C.bonusTxt || "Baixar os temas bônus (PDF)"; bb.classList.remove("oculto"); } else bb.classList.add("oculto"); }
