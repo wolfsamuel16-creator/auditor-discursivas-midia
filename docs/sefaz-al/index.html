@@ -113,8 +113,8 @@
       <h1>Treine a discursiva com correção em até 2 horas</h1>
       <p class="lead">Você escreve à mão, manda a foto e recebe no e-mail a correção no formato do Cebraspe: nota estimada por quesito, o que faltou e um parágrafo seu reescrito.</p>
       <div class="acoes">
-        <a class="btn pri" href="#pacote">Comprar o pacote<small>10 temas, 10 correções e 10 reescritas</small></a>
-        <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
+        <a class="btn pri" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema corrigido, sem cartão</small></a>
+        <a class="btn contorno" href="#pacote">Ver o pacote<small>10 temas, 10 correções e 10 reescritas</small></a>
       </div>
       <p class="fatos"><span><b>Prova:</b> 10/01/2027</span><span><b>Formato:</b> 4 questões de até 30 linhas</span><span><b>Correção:</b> IA com supervisão do Samuel</span></p>
     </div>
@@ -124,7 +124,7 @@
         <source src="video/como-funciona.mp4" type="video/mp4">
       </video>
       <p>Assista: como funciona e tudo o que você recebe (2 min)</p>
-      <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
+      <a class="btn pri" href="/cadastro/?treino=SEFAZ-AL">Fazer o teste grátis<small>1 tema, sem cartão</small></a>
     </div>
   </div>
 </section>
@@ -302,8 +302,8 @@
 <footer class="rodape">Os enunciados são inéditos e de autoria do curso; órgãos e valores dos casos são fictícios.<br>© 2026 Auditor Discursivas, <a href="../">auditordiscursivas.com.br</a></footer>
 
 <div class="fixo" id="fixo">
-  <a class="btn contorno" href="/cadastro/?treino=SEFAZ-AL">Teste grátis</a>
-  <a class="btn pri" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
+  <a class="btn contorno" href="#pacote">Pacote <span id="fixoPreco">R$ 67</span></a>
+  <a class="btn pri" href="/cadastro/?treino=SEFAZ-AL">Teste grátis</a>
 </div>
 
 <script src="/treinos.js?v=15"></script>
@@ -374,5 +374,7 @@ $("fLiberar").addEventListener("submit", async ev => {
   b.disabled = false; b.textContent = "Conferir e abrir minha área";
 });
 </script>
+<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>
 </body>
 </html>
