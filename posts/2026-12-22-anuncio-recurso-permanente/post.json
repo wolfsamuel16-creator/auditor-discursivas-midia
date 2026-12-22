@@ -1,7 +1,7 @@
 {
  "tipo": "anuncio_carrossel",
- "origem": "Ideia 3 do Agente de Vendas: recurso contra a nota sem citar concurso. Dentro do teto de R$ 500 até o Samuel definir valor próprio.",
+ "origem": "Ideia 3 do Agente de Vendas: recurso contra a nota sem citar concurso.",
  "palavra_chave": "RECURSO",
  "status": "anuncio",
- "observacao": "Pedido do Samuel 22/12/2026 14h56. Sem post orgânico. Fonte: fontes/anuncios-ideias-2026-12-22/gerar.py"
+ "observacao": "Arte refeita na identidade 2027 em 22/12/2026 (~16h), a pedido do Samuel. Fora do teto de R$ 500, R$ 7/dia. Sem post organico. Fonte: fontes/anuncio-recurso-geral-2027/gerar.py"
 }
