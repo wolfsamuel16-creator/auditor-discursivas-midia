@@ -45,6 +45,9 @@ render_story(capa_aula(...), 'posts/<pasta>/story_01.png', 'aula')
 - Peças do Metricool usam slide_NN.png e story_01.png, como antes.
 - Exemplo completo com 5 séries: `exemplo_fila_2026-12-22.py`. Referência visual de cada capa: `amostras/`.
 
+- `capa_aula` traz por padrão a nota "você escreve à mão, eu corrijo de graça": só use quando a aula tem mesmo correção grátis; senão passe `nota='...'`.
+- `capa_radar`: siglas de até 7 letras; as datas vêm do concursos.md. `capa_comentado`: as linhas são o trecho literal e anonimizado.
+
 ## Stories
 Story da campanha = `render_story` com a capa. Story do post = capa inteira sobre o fundo DA SÉRIE (`SERIES[...]['fundo']`), nunca navy por padrão.
 

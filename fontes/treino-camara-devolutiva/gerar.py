@@ -1,3 +1,4 @@
+# ARTE ANTIGA (navy). Desde 22/12/2026 use fontes/identidade (GUIA.md, série "treino"); a versão nova deste carrossel está em fontes/identidade/exemplo_fila_2026-12-22.py. NÃO rode este arquivo: ele sobrescreve os posts.
 # Carrossel e story "Veja como é a correção" · Treino Câmara (19/12/2026). Uso: python3 gerar.py (grava em posts/)
 # Conteúdo: devolutiva de exemplo do site (docs/camara/amostra), aluno fictício. Serve para feed e anúncio (CTA "Mande").
 import re, pathlib, base64

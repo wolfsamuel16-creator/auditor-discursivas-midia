@@ -1,5 +1,7 @@
 # Rodadas de Discursiva — sistema (aprovado pelo Samuel em 11/11/2026)
 
+> **ARTE (Samuel, 22/12/2026): IDENTIDADE 2027.** Carrossel, story e Reel da rodada usam o kit `fontes/identidade` (leia GUIA.md), série `aula` (verde-lousa): `capa_aula` + `interior` + `final` e `render_story`. Os HTMLs de `carrossel/` (navy e creme) e o `render_carrossel.py` ficam só como referência do CONTEÚDO de cada slide; não copie o visual. O Reel usa fundo verde-lousa #0F4A3C no lugar do navy. O PDF da aula continua no `build_aula.py`. No Drive, grave o .py da peça e o HTML do `salvar_html`.
+
 Série semanal de aulas gratuitas em PDF, 3 trilhas × 5 rodadas = 15 rodadas, 1 por semana, alternando Controle → Fiscal → Policial.
 Cada rodada = mini-aula da trilha (método, "aula bacana" baseada nas aulas já enviadas) + **2 temas inéditos**, cada um com enunciado, esqueleto, padrão de resposta, espelho e **texto definitivo completo** + palavra final com CTA de recurso.
 
