@@ -1,0 +1,51 @@
+# 3 carrosséis de anúncio (22/12/2026), das ideias do Agente de Vendas de 21/12. Uso: python3 gerar.py (grava em posts/)
+# A) data da prova no gancho, TRT-8 · B) "abriu a folha e travou?", Câmara · C) recurso contra a nota, permanente, sem citar concurso
+# Fatos: docs/aulas/trt8.pdf, docs/aulas/camara.pdf, anúncios anteriores e marca.md. Sem preço e sem "Comente".
+import pathlib, base64, re
+from playwright.sync_api import sync_playwright
+A=pathlib.Path(__file__).resolve().parent; R=A.parents[1]
+h=(R/'fontes/aula-tjpb/carrossel-tjpb-anuncio.html').read_text(encoding='utf-8')
+css=h[h.find('<style>')+7:h.find('</style>')]
+src=(R/'fontes/treino-camara-carrosseis/carrossel-camara-anuncio-147-render.html').read_text(encoding='utf-8')
+ff=''.join(re.findall(r'@font-face\s*\{[^}]*\}',src)).replace('file:///home/claude/carrossel/fonts/',(R/'fontes/rodadas-discursiva/fonts').as_uri()+'/')
+foto=base64.b64encode((R/'docs/foto.jpg').read_bytes()).decode()
+css+='.data{font:900 230px/1 Poppins;color:var(--lar);letter-spacing:-8px;margin-top:64px}.h2{font-size:76px}.it .t{font-size:44px;padding-top:4px}.itens{gap:44px;margin-top:64px}.cl{padding:36px 34px}.cl .t{font-size:42px}.cal{gap:26px}.cl .d{min-width:80px!important;font-size:48px;white-space:nowrap}.larg .cl .d{min-width:170px!important;font-size:44px}.larg .cl .t{font-size:37px}.larg .cl{padding:28px 34px}.dica{font-size:38px;margin-top:40px}.cmp{font-size:40px;padding:36px}'
+top=lambda n:f'<div class="topo"><span class="marca">AUDITOR DISCURSIVAS</span><span class="cont">0{n} / 05</span></div>'
+it=lambda n,t:f'<div class="it"><div class="k">{n}</div><div class="t">{t}</div></div>'
+cl=lambda d,t,o='':f'<div class="cl {o}"><div class="d" style="min-width:170px">{d}</div><div class="t">{t}</div></div>'
+def monta(pal,rodape,sub,capa,meio,fim):
+    cta=f'<div class="cta"><div class="a">Mande <b>{pal}</b> no direct 👇</div><div class="b">{sub}</div></div>'
+    s=[f'<div class="slide dark">{top(1)}<div class="corpo">{capa}</div>{cta}<div class="rod"><span>@auditor_discursivas</span><b>arraste →</b></div></div>']
+    for i,(d,b) in enumerate(meio,2): s.append(f'<div class="slide {d}">{top(i)}<div class="corpo">{b}</div><div class="rod"><span>{rodape}</span><b>→</b></div></div>')
+    s.append(f'''<div class="slide dark">{top(5)}<div class="corpo">{fim[0]}<div class="autor"><div class="foto" style="background-image:url(data:image/jpeg;base64,{foto})"></div><div><div class="n">Samuel Wolf</div><div class="r">Discursivas para concursos</div><ul><li>Engenheiro pelo ITA</li><li>Auditor de Controle Externo do TCE-RJ</li><li>Nomeado Auditor Fiscal da SEFAZ-RS<br>e da SEFIN Manaus</li></ul></div></div><div class="sub" style="margin-top:44px;font-size:36px">{fim[1]}</div></div>{cta}<div class="rod"><span>@auditor_discursivas</span><b>{fim[2]}</b></div></div>''')
+    return ''.join(s)
+P={}
+P['2026-12-22-anuncio-trt8-data-da-prova']=monta('TRT8','aula grátis · TRT8 no direct','e eu te envio a aula grátis e o link da correção.',
+ '''<div class="eb">TRT-8 · FCC · prova em</div><div class="data">17/01</div><div class="h1" style="margin-top:44px;font-size:84px">Alguém já corrigiu<br><span>a sua redação?</span></div><div class="sub" style="margin-top:34px;font-size:38px">Melhor saber <b>onde você perde ponto</b> agora do que no resultado.</div>''',
+ [('',f'''<div class="eb">Analista e Técnico Judiciário</div><div class="h2" style="margin-top:18px">Menos de 6,00<br><span>elimina</span></div><div class="cal larg">{cl('0–10','<b>Uma redação</b>, de 20 a 30 linhas (cargos de código 03 a 24)','on')}{cl('7,00','<b>Tema:</b> recorte, uso dos textos de apoio e progressão')}{cl('3,00','<b>Norma-padrão:</b> vocabulário, coesão e morfossintaxe')}</div><div class="dica">Só a <b>progressão textual</b> vale 3 pontos, o mesmo que toda a norma-padrão.</div><div class="dica" style="font-size:24px;color:#6B737C">Fonte: Edital n.º 01/2026 do TRT-8.</div>'''),
+  ('dark',f'''<div class="eb">Correção grátis</div><div class="h2" style="margin-top:18px">O que volta para você<br><span>em até 2 horas</span></div><div class="itens">{it('✓','<b>Nota estimada</b> nos 6 critérios do edital')}{it('✓','<b>O que faltou</b> no seu texto')}{it('✓','<b>Um parágrafo seu</b>, reescrito')}{it('✓','<b>Padrão de resposta</b> e texto definitivo do tema')}</div><div class="sub" style="margin-top:48px;font-size:28px;color:#AEB7C2">Correção por IA, com a supervisão do Samuel.</div>'''),
+  ('',f'''<div class="eb">Dá para fazer hoje</div><div class="h2" style="margin-top:18px">Da aula à correção,<br><span>em 4 passos</span></div><div class="cal">{cl('1','<b>Receba a aula</b> grátis no direct (PDF curto)')}{cl('2','<b>Escreva à mão</b> o tema inédito, em cerca de 60 minutos')}{cl('3','<b>Envie a foto</b> da folha pelo site')}{cl('4','<b>Receba a correção</b> e veja o que treinar até a prova','on')}</div>''')],
+ ('<div class="eb">Prova em 17/01/2027</div><div class="h2" style="margin-top:18px">Mande <span>TRT8</span><br>no direct</div>','Vai fazer o TRT-8 ou conhece quem vai? <b>Guarde este post.</b>','aula gratuita'))
+P['2026-12-22-anuncio-camara-travou']=monta('CAMARA','aula grátis · CAMARA no direct','e eu te envio a aula grátis na hora.',
+ '''<div class="eb">Câmara · Cebraspe · prova 17/01</div><div class="h1" style="margin-top:60px;font-size:132px">Abriu a folha<br>e <span>travou?</span></div><div class="sub" style="margin-top:50px;font-size:42px">Você estudou a matéria, mas a <b>primeira linha não sai</b>. Isso se treina.</div>''',
+ [('',f'''<div class="eb">Por que o texto não anda</div><div class="h2" style="margin-top:18px">Três jeitos<br>de <span>travar</span></div><div class="cal">{cl('1','<b>Começar pela introdução</b>, quando a questão pede resposta')}{cl('2','<b>Ler o comando inteiro</b> como se fosse uma pergunta só')}{cl('3','<b>Escrever sem dividir</b> as 20 linhas entre os itens')}</div><div class="dica">Nenhum deles é falta de conteúdo. É <b>falta de roteiro</b>.</div>'''),
+  ('dark',f'''<div class="eb">O roteiro · salve</div><div class="h2" style="margin-top:18px">Antes de escrever,<br><span>faça isto</span></div><div class="itens">{it(1,'<b>Numere</b> o que o comando pede, item por item')}{it(2,'<b>Reserve as linhas</b> de cada item, conforme os pontos')}{it(3,'<b>Um parágrafo por item</b>, na ordem do comando')}{it(4,'<b>Comece respondendo.</b> Depois, a regra e a aplicação')}</div>'''),
+  ('',f'''<div class="eb">Na prática</div><div class="h2" style="margin-top:18px">A primeira frase<br><span>já responde</span></div><div class="cmp bad"><span class="l">NÃO PONTUA</span>“A participação popular é um dos pilares da democracia.”<br>Gasta linha e não responde.</div><div class="cmp good"><span class="l">PONTUA</span>“O projeto de lei complementar não foi aprovado: exige maioria absoluta, 257 votos, e teve 200.”<br>Resposta, regra e conta.</div><div class="dica">Na aula, você escreve uma questão assim e recebe a <b>correção grátis</b>.</div>''')],
+ ('<div class="eb">Analista Legislativo</div><div class="h2" style="margin-top:18px">Destrave antes<br>da prova de <span>17/01</span></div>','Aula em PDF e uma questão inédita, com <b>correção grátis em até 2 horas</b>.','aula gratuita'))
+P['2026-12-22-anuncio-recurso-permanente']=monta('RECURSO','análise gratuita · RECURSO no direct','e me diga qual foi o concurso.',
+ '''<div class="eb">Saiu a nota da discursiva</div><div class="h1" style="margin-top:50px;font-size:112px">Você escreveu.<br>A banca<br><span>não pontuou.</span></div><div class="sub" style="margin-top:44px;font-size:40px">Antes de aceitar a nota, <b>confira o espelho</b>. O prazo do recurso é curto.</div>''',
+ [('',f'''<div class="eb">Primeiro, confira</div><div class="h2" style="margin-top:18px">Três lugares onde<br>o ponto <span>pode sumir</span></div><div class="cal">{cl('1','<b>Item respondido</b> no seu texto e zerado no espelho')}{cl('2','<b>Desconto de português</b> em trecho que está correto')}{cl('3','<b>Resposta diferente</b> do padrão, mas com base na lei')}</div><div class="dica">Compare o seu texto com o padrão de resposta, <b>linha por linha</b>.</div>'''),
+  ('dark',f'''<div class="eb">Seja honesto com a prova</div><div class="h2" style="margin-top:18px">Nem todo caso<br><span>dá recurso</span></div><div class="cmp good"><span class="l">HÁ O QUE DISCUTIR</span>Você aponta a linha em que respondeu e o quesito que ficou sem ponto.</div><div class="cmp bad"><span class="l">É FRACO</span>“Estudei muito e achei a nota injusta.” Sem trecho e sem fundamento, a banca não tem o que rever.</div><div class="sub" style="margin-top:36px">Por isso a análise vem <b>antes</b> do recurso.</div>'''),
+  ('',f'''<div class="eb">Como funciona</div><div class="h2" style="margin-top:18px">Primeiro a análise,<br><span>depois você decide</span></div><div class="cal">{cl('1','<b>Você envia</b> a folha de resposta, o espelho, o padrão e o enunciado')}{cl('2','<b>Eu analiso</b> e digo se vale a pena recorrer. É gratuito')}{cl('3','<b>Você decide.</b> Só paga se quiser seguir com o recurso','on')}</div><div class="dica" style="font-size:28px;color:#6B737C">Não prometo aumento de nota: quem decide é a banca.</div>''')],
+ ('<div class="eb">Análise gratuita</div><div class="h2" style="margin-top:18px">Mande <span>RECURSO</span><br>no direct</div>','Não deixe para o último dia: o recurso precisa de <b>tempo para ser bem escrito</b>.','salve para o resultado'))
+tmp=A/'_tmp.html'
+with sync_playwright() as p:
+    b=p.chromium.launch(); q=b.new_page(viewport={'width':1200,'height':2000})
+    for nome,body in P.items():
+        d=R/'posts'/nome; d.mkdir(parents=True,exist_ok=True)
+        tmp.write_text(f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>{ff}{css}</style></head><body>{body}</body></html>',encoding='utf-8')
+        q.goto(tmp.as_uri()); q.evaluate('document.fonts.ready'); q.wait_for_timeout(500)
+        for i,e in enumerate(q.query_selector_all('.slide'),1): e.screenshot(path=str(d/f'slide_0{i}.png'))
+        print(nome,q.evaluate("()=>[...document.querySelectorAll('.slide')].map(s=>{const r=s.getBoundingClientRect(),c=s.querySelector('.corpo').getBoundingClientRect(),t=s.querySelector('.cta');return Math.round((t?t.getBoundingClientRect().top:r.top+1260)-c.bottom)})"))
+    b.close()
+tmp.unlink()
