@@ -116,10 +116,14 @@ def final(serie, n, total, titulo, texto, cta, foto=None, dir='salve'):
     s = SERIES[serie]; r = serie == 'recurso'
     if r:  # palavra-chave do CTA em grafite, para destacar do branco (Samuel, 23/12/2026)
         import re; cta = re.sub(r'(RECURSO.*?)(?=<br>|\s+no direct|$)', r'<span style="color:#1B2028">\1</span>', cta, count=1)
+        # caneta laranja sob a última linha do título, para conversar com a capa (Samuel, 23/12/2026)
+        *ini, ult = titulo.split('<br>')
+        risco = f'<svg viewBox="0 0 860 50" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-30px;width:100%;height:36px;overflow:visible"><path d="M8 30 C 200 8 420 10 850 20 C 620 22 400 28 250 42" fill="none" stroke="{LARANJA}" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+        titulo = '<br>'.join(ini + [f'<span style="position:relative;display:inline-block">{ult}{risco}</span>'])
     form = '' if r else 'Engenheiro pelo ITA<br>'
     ita = f'<div style="margin-top:28px;padding:20px 34px 18px;background:#fff;border-radius:22px;color:{NAVY};text-align:center"><img src="{_logo_ita()}" style="display:block;width:420px;margin:0 auto 12px"><div style="font-size:35px;line-height:1.25;font-weight:700;letter-spacing:-.5px;white-space:nowrap">Engenharia de Infraestrutura Aeronáutica</div></div>' if r else ''
-    return _slide(s['fundo'], s['texto'], topo(f'{n}/{total}') + f'<div class="corpo"><h2 style="font-size:{94 if r else 104}px;line-height:1.02;letter-spacing:-4px">{titulo}</h2><div style="margin-top:{22 if r else 30}px;font-size:{35 if r else 38}px;line-height:1.42">{texto}</div>'
-        + f'<div style="display:flex;gap:36px;align-items:center;margin-top:{36 if r else 60}px"><img src="{_foto(foto)}" style="width:{200 if r else 230}px;height:{200 if r else 230}px;border-radius:50%;border:7px solid {LARANJA};object-fit:cover"><div style="font-size:29px;line-height:1.45"><div style="font-size:46px;font-weight:800;letter-spacing:-1px">Samuel Wolf</div>{form}Auditor de Controle Externo do TCE-RJ<br>Nomeado Auditor Fiscal da SEFAZ-RS<br>e da SEFIN Manaus</div></div>{ita}</div>' + caixa(cta) + rodape(s['apoio'], dir))
+    return _slide(s['fundo'], s['texto'], topo(f'{n}/{total}') + f'<div class="corpo"><h2 style="font-size:{88 if r else 104}px;line-height:1.02;letter-spacing:-4px">{titulo}</h2><div style="margin-top:{44 if r else 30}px;font-size:{35 if r else 38}px;line-height:1.42">{texto}</div>'
+        + f'<div style="display:flex;gap:36px;align-items:center;margin-top:{28 if r else 60}px"><img src="{_foto(foto)}" style="width:{186 if r else 230}px;height:{186 if r else 230}px;border-radius:50%;border:7px solid {LARANJA};object-fit:cover"><div style="font-size:29px;line-height:1.45"><div style="font-size:46px;font-weight:800;letter-spacing:-1px">Samuel Wolf</div>{form}Auditor de Controle Externo do TCE-RJ<br>Nomeado Auditor Fiscal da SEFAZ-RS<br>e da SEFIN Manaus</div></div>{ita}</div>' + caixa(cta) + rodape(s['apoio'], dir))
 # ---------- saída ----------
 def _pg(b): return f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{b}</body></html>'
 def _abre(pw):
