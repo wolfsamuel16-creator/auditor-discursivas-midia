@@ -1,0 +1,39 @@
+{
+ "publicar_em": "2026-12-23T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-07-story-reel-5-perguntas-auditor",
+ "reel_original_obs": "Reel do feed '5 perguntas rápidas para um auditor' (07/12, Metricool 447358426); material = story_video_01..03 da pasta dos stories (vídeo inteiro de 172,6 s)",
+ "gancho": "Terceiro ano sem passar? / Bate o desespero.",
+ "serie_cor": "vida",
+ "montagem": {
+  "trechos": [
+   [
+    83.55,
+    99.66
+   ],
+   [
+    99.66,
+    133.0
+   ],
+   [
+    41.4,
+    66.5
+   ],
+   [
+    133.25,
+    169.95
+   ],
+   [
+    169.95,
+    172.6
+   ]
+  ],
+  "duracao": 113.9,
+  "enquadramento": "abre por 'Quando você começa a não passar...' (pior momento), depois vida depois da posse, do que abri mão, conselho e CTA; sem a abertura 'Perguntas rápidas' e sem a resposta das horas de estudo; punch-in 112/108/115/110% com posições alternadas, legendas e títulos queimados inteiros; cartão final 100%; gancho no topo em painel grafite"
+ },
+ "runway_falhou": "sem ferramenta da Runway nesta execução; feito tipo A",
+ "status": "aguardando"
+}
