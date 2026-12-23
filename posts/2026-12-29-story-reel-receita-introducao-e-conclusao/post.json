@@ -8,7 +8,15 @@
     "2026-12-29T18:25:00"
   ],
   "primeiro_comentario": "",
-  "status": "aguardando",
-  "metricool_id": null,
-  "stories_metricool": []
+  "status": "agendado",
+  "metricool_id": 483019919,
+  "stories_metricool": [
+    483019919,
+    483019971
+  ],
+  "plannerUrl": [
+    "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-3011778069595206630",
+    "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=8802377206271330193"
+  ],
+  "agendado_em": "2026-12-23T16:28:00-03:00"
 }
