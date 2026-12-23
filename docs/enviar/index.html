@@ -98,8 +98,12 @@
         <h1>Recebido, obrigado pelo envio! ✅</h1>
         <div class="painel">
           <p>O Samuel vai analisar seus documentos e em breve te manda a <strong>análise de viabilidade, gratuita</strong>, pelo direct do Instagram (<a href="https://instagram.com/auditor_discursivas">@auditor_discursivas</a>).</p>
+          <div id="oi" class="painel oculto">
+            <p><strong>Falta só um passo:</strong> se você ainda não me escreveu no direct, mande um oi. Sem isso, o Instagram pode não deixar a sua análise chegar.</p>
+            <a class="btn pri cheio" id="btOi" href="https://ig.me/m/auditor_discursivas" target="_blank" rel="noopener">Mandar um oi no direct</a>
+          </div>
           <p class="dica">Esqueceu algum arquivo? É só enviar de novo por esta página com o mesmo nome e o mesmo @: os novos arquivos se juntam aos anteriores.</p>
-          <a class="btn claro cheio" href="/enviar/">Enviar mais arquivos</a>
+          <a class="btn claro cheio" id="mais" href="/enviar/">Enviar mais arquivos</a>
         </div>
       </section>
 
@@ -110,6 +114,9 @@
 <script>
 const API_ENVIO = "https://script.google.com/macros/s/AKfycby5eTepsW3qcabiE32FkJiHMtSOH-DJxRZaQLqCzHqXNm8uULbsh8mPaZcYz8IRXHqnHA/exec";
 const $ = id => document.getElementById(id);
+// Link do direct (Inrō) traz inro_id: esse aluno já escreveu e não precisa do botão "Mandar um oi" (23/12/2026).
+if (!/[?&]inro_id=\d/.test(location.search)) $("oi").classList.remove("oculto");
+$("mais").href = "/enviar/" + location.search;
 let enviando = false;
 addEventListener("beforeunload", ev => { if (enviando) { ev.preventDefault(); ev.returnValue = ""; } });
 const m = $("m"), bt = $("bt"), prog = $("prog");
