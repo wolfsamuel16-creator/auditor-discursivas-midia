@@ -6,5 +6,13 @@
  "palavra_chave": "POLICIAL",
  "primeiro_comentario": "📌 Mande POLICIAL no direct que eu te envio a Rodada 2 em PDF. Próxima rodada: Tribunais, em 04/01.",
  "observacao": "13h30 porque 29/12 já tem Reel às 12h",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 482131712,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-9016829349945524153",
+ "agendado_em": "2026-12-23T07:47:00",
+ "musica": {
+  "audioId": "2477944699150252",
+  "titulo": "Peaceful Piano",
+  "artista": "Dr. Pheel"
+ }
 }
