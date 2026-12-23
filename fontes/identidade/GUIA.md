@@ -26,6 +26,7 @@ Peça que não se encaixa em nenhuma série: use a cor da série mais próxima p
 - Um título grande por slide, alinhado à esquerda. Capa com no máximo ~15 palavras fora do objeto.
 - No máximo UMA anotação à mão e UM círculo por slide, e só no que a pessoa precisa olhar primeiro.
 - Sem emoji na arte, sem selo em pílula, sem degradê (exceto sobre foto), sem ícone genérico, sem preço.
+- **CAMPANHA DE RECURSO (regra do Samuel, 23/12/2026):** toda peça de recurso (D-5, véspera, anúncio, anúncio permanente) deixa claro que ele é **Engenheiro de Infraestrutura Aeronáutica pelo ITA** e traz a **logo do ITA em tamanho médio/grande no último slide**. `final('recurso', ...)` já faz isso sozinho; não use outro slide final em recurso e não reduza a logo. A logo vem sempre ao lado da palavra "Formação", como credencial dele, nunca como apoio ou parceria do ITA. Na legenda, escreva a formação por extenso. Arquivo: `logo-ita.png` (não redesenhar, não mudar cor).
 - Samuel aparece no último slide (foto + credenciais). Foto sempre real, nunca gerada por IA. Fotos: docs/foto.jpg.
 
 ## Como fazer (Python + Playwright)

@@ -109,11 +109,15 @@ def compara(errado, certo, serie, r1='Assim você perde', r2='Assim você pontua
 def interior(serie, n, total, titulo, corpo, rotulo='', dir='arraste', extra=''):
     s = SERIES[serie]
     return _slide(s['claro'], s['titulo'], topo(f'{n}/{total}') + f'<div class="corpo">' + (f'<div style="font-size:30px;font-weight:700;color:{s["tinta"]};margin-bottom:12px">{rotulo}</div>' if rotulo else '') + f'<h2 style="font-size:76px;line-height:1.06;letter-spacing:-3px">{titulo}</h2>{corpo}</div>' + extra + rodape(s['titulo'], dir))
+def _logo_ita(): return 'data:image/png;base64,' + base64.b64encode((A/'logo-ita.png').read_bytes()).decode()
 def final(serie, n, total, titulo, texto, cta, foto=None, dir='salve'):
-    """Último slide: foto, credenciais e a chamada. Fundo na cor da série."""
-    s = SERIES[serie]
-    return _slide(s['fundo'], s['texto'], topo(f'{n}/{total}') + f'<div class="corpo"><h2 style="font-size:104px;line-height:1.02;letter-spacing:-4px">{titulo}</h2><div style="margin-top:30px;font-size:38px;line-height:1.42">{texto}</div>'
-        + f'<div style="display:flex;gap:36px;align-items:center;margin-top:60px"><img src="{_foto(foto)}" style="width:230px;height:230px;border-radius:50%;border:7px solid {LARANJA};object-fit:cover"><div style="font-size:29px;line-height:1.45"><div style="font-size:46px;font-weight:800;letter-spacing:-1px">Samuel Wolf</div>Engenheiro pelo ITA<br>Auditor de Controle Externo do TCE-RJ<br>Nomeado Auditor Fiscal da SEFAZ-RS<br>e da SEFIN Manaus</div></div></div>' + caixa(cta) + rodape(s['apoio'], dir))
+    """Último slide: foto, credenciais e a chamada. Fundo na cor da série.
+    Série 'recurso' (regra do Samuel, 23/12/2026): traz sempre a formação por extenso e a logo do ITA grande. Título em até 2 linhas, texto em até 3, CTA em até 2."""
+    s = SERIES[serie]; r = serie == 'recurso'
+    form = '' if r else 'Engenheiro pelo ITA<br>'
+    ita = f'<div style="display:flex;gap:34px;align-items:center;margin-top:32px;padding:24px 34px;background:#fff;border-radius:22px;color:{NAVY}"><img src="{_logo_ita()}" style="width:440px;flex:none"><div style="font-size:29px;line-height:1.3;font-weight:600">Formação:<br><b>Engenheiro de Infraestrutura Aeronáutica pelo ITA</b></div></div>' if r else ''
+    return _slide(s['fundo'], s['texto'], topo(f'{n}/{total}') + f'<div class="corpo"><h2 style="font-size:{94 if r else 104}px;line-height:1.02;letter-spacing:-4px">{titulo}</h2><div style="margin-top:{22 if r else 30}px;font-size:{35 if r else 38}px;line-height:1.42">{texto}</div>'
+        + f'<div style="display:flex;gap:36px;align-items:center;margin-top:{36 if r else 60}px"><img src="{_foto(foto)}" style="width:{200 if r else 230}px;height:{200 if r else 230}px;border-radius:50%;border:7px solid {LARANJA};object-fit:cover"><div style="font-size:29px;line-height:1.45"><div style="font-size:46px;font-weight:800;letter-spacing:-1px">Samuel Wolf</div>{form}Auditor de Controle Externo do TCE-RJ<br>Nomeado Auditor Fiscal da SEFAZ-RS<br>e da SEFIN Manaus</div></div>{ita}</div>' + caixa(cta) + rodape(s['apoio'], dir))
 # ---------- saída ----------
 def _pg(b): return f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{b}</body></html>'
 def _abre(pw):
