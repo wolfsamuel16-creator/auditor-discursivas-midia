@@ -15,6 +15,7 @@ PAG = {
  "camara":      [("1", "Nota estimada e espelho"), ("2", "Seu texto, com as marcações"), ("3", "Parágrafo reescrito")],
  "pc-pe":       [("1", "Nota estimada e espelho"), ("2", "Seu texto e a correção"), ("3", "Parágrafo reescrito e erros recorrentes")],
  "pm-pe":       [("1", "Nota estimada por critério"), ("2", P), ("3", "Parágrafo reescrito e erros recorrentes")],
+ "pmsp":        [("1", "Nota estimada nos 4 critérios"), ("2", "Seu texto e a correção comentada"), ("3", "Erros de língua e parágrafo reescrito")],
  "sefaz-al":    [("1", N), ("2", C), ("3", P), ("5", "Parágrafo reescrito e erros recorrentes")],
 }
 CSS = """<style>
