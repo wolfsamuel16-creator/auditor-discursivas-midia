@@ -60,7 +60,7 @@ Exceção da Rodada 1: anúncio sobe seg 16/11 18h47 (a semana 09–15/11 já es
 | 4 | 04/12/2026 | Tribunais | 1 | Terceirização na Administração e responsabilidade subsidiária (estudo de caso) · IA no Judiciário (redação) — publicada 19h30 (story 19h45) e Reel 05/12 13h30, por causa de outros posts no horário |
 | 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal (caso de município) e limitação de empenho — publicada 19h30 (story 19h45) e Reel 12/12 13h30, por causa de outros posts no horário |
 | 6 | 18/12/2026 | Fiscal | 2 | Transação tributária (caso com as contas do art. 11 da Lei 13.988/2020) · Conformidade cooperativa (LC 225/2026: Confia e devedor contumaz) — carrossel 18h (story 18h15) e Reel 19/12 13h30, por causa do Reel das 12h |
-| 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Susp e crime organizado · Saúde mental do policial |
+| 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Integração das forças contra o crime organizado (Susp + Lei Antifacção) · Saúde mental do policial como dever institucional — carrossel 18h (story 18h15) e Reel 29/12 13h30, por causa do Reel das 12h |
 | 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | a pesquisar |
 | 9 | 08/01/2027 | Controle | 3 | |
 | 10 | 15/01/2027 | Fiscal | 3 | |
@@ -95,3 +95,9 @@ Cada rodada ganha UM anúncio de 10 dias, cerca de R$ 150 no total, com o carros
 - Carrossel: carrossel/fiscal-2.html. Reel: gancho "Pediu 80% de desconto na dívida: o fisco pode dar?" (3,5 s) → 04 → 03 → 02 → 05, 28 s.
 - Fontes de render: copiar fontes/rodadas-discursiva/fonts/*.ttf para /home/claude/carrossel/fonts (o render_carrossel.py lê de lá).
 - Modelo de carrossel mais recente: carrossel/fiscal-2.html.
+
+## Policial 2 (Rodada 7, 28/12/2026) — 1.ª rodada na identidade 2027
+- Tema 1: redação sobre a integração das forças de segurança como condição para enfrentar o crime organizado. Fundamentos: CF, art. 144; Lei 13.675/2018 (arts. 1.º, 5.º, IV e VIII, 6.º, VII e X — texto do Planalto); Lei 15.358/2026, Lei Antifacção (sancionada em 24/3/2026: "domínio social estruturado", 20 a 40 anos; perda de bens em alguns casos sem condenação; Banco Nacional de Dados de Organizações Criminosas integrado às bases estaduais — Agência Senado 25/3/2026 e Agência Gov 24/3/2026; a íntegra no Planalto não foi lida, por isso o texto cita só esses pontos); Operação Carbono Oculto (28/8/2025, cerca de 1.400 agentes, R$ 52 bi movimentados por postos 2020–2024 — Correio Braziliense e InfoMoney).
+- Tema 2: redação sobre a saúde mental do policial como dever institucional. Fundamentos: Anuário FBSP 2026 (110 suicídios de policiais em 2025, 126 em 2024 — Jornal de Brasília 29/7/2026 e Revista Oeste 27/7/2026); Lei 14.531/2023, que incluiu o art. 42-A na Lei 13.675/2018 (Pró-Vida: diretrizes de prevenção da violência autoprovocada e do suicídio, atendimento não compulsório, discrição, acompanhamento psicológico regular, prevenção primária/secundária/terciária). Os números de policiais mortos em confronto em 2025 divergem entre as reportagens: não usados.
+- Arte: kit fontes/identidade, série aula (carrossel/policial-2.py). Reel: carrossel/policial-2-reel.py (fundo verde-lousa #0F4A3C, gancho "Crime organizado na redação: o que a banca quer ver?" 3,5 s → 04 → 03 → 02 → 05, 28 s).
+- Modelo mais recente: carrossel/policial-2.py (identidade 2027).
