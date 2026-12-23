@@ -114,6 +114,8 @@ def final(serie, n, total, titulo, texto, cta, foto=None, dir='salve'):
     """Último slide: foto, credenciais e a chamada. Fundo na cor da série.
     Série 'recurso' (regra do Samuel, 23/12/2026): traz sempre a logo do ITA grande, centralizada no retângulo branco, com "Engenharia de Infraestrutura Aeronáutica" embaixo. Título em até 2 linhas, texto em até 3, CTA em até 2."""
     s = SERIES[serie]; r = serie == 'recurso'
+    if r:  # palavra-chave do CTA em grafite, para destacar do branco (Samuel, 23/12/2026)
+        import re; cta = re.sub(r'(RECURSO.*?)(?=<br>|\s+no direct|$)', r'<span style="color:#1B2028">\1</span>', cta, count=1)
     form = '' if r else 'Engenheiro pelo ITA<br>'
     ita = f'<div style="margin-top:28px;padding:20px 34px 18px;background:#fff;border-radius:22px;color:{NAVY};text-align:center"><img src="{_logo_ita()}" style="display:block;width:420px;margin:0 auto 12px"><div style="font-size:35px;line-height:1.25;font-weight:700;letter-spacing:-.5px;white-space:nowrap">Engenharia de Infraestrutura Aeronáutica</div></div>' if r else ''
     return _slide(s['fundo'], s['texto'], topo(f'{n}/{total}') + f'<div class="corpo"><h2 style="font-size:{94 if r else 104}px;line-height:1.02;letter-spacing:-4px">{titulo}</h2><div style="margin-top:{22 if r else 30}px;font-size:{35 if r else 38}px;line-height:1.42">{texto}</div>'
