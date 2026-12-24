@@ -7,7 +7,31 @@
  "reel_original": "posts/2026-12-23-recurso-penal-rs-anuncio",
  "gancho": "Penal RS: compare / sua folha ao espelho.",
  "serie_cor": "recurso",
- "montagem": {"ordem": ["gancho 2,5s", "slide_03 4s", "slide_03 aproximação 3s", "slide_02 4s", "slide_02 aproximação 3s", "slide_01 4s", "slide_04 6s", "slide_05 CTA 5s"], "duracao": 29.4, "enquadramento": "fundo navy #2A3544, slide centralizado, zoom lento 100→104%, aproximações ~113% (largura do texto não permite 135% sem cortar), xfade 0,3 s, @auditor_discursivas fixo embaixo"},
+ "montagem": {
+  "ordem": [
+   "gancho 2,5s",
+   "slide_03 4s",
+   "slide_03 aproximação 3s",
+   "slide_02 4s",
+   "slide_02 aproximação 3s",
+   "slide_01 4s",
+   "slide_04 6s",
+   "slide_05 CTA 5s"
+  ],
+  "duracao": 29.4,
+  "enquadramento": "fundo navy #2A3544, slide centralizado, zoom lento 100→104%, aproximações ~113% (largura do texto não permite 135% sem cortar), xfade 0,3 s, @auditor_discursivas fixo embaixo"
+ },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 483981366,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-3870883161025917353",
+ "agendado_em": "2026-12-24T07:27:00-03:00",
+ "musica": {
+  "genero": "rock",
+  "faixa": "Made It Out (Instrumental) — Robin-Huws",
+  "via": "catalogo",
+  "audioId": "1018682932882496",
+  "audioVolume": 100,
+  "videoVolume": 0
+ }
 }
