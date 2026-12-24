@@ -3,9 +3,15 @@
  "tipo": "stories",
  "origem": "Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)",
  "post_do_feed": "Carrossel Parágrafo da Semana nº 11 — Encampação × caducidade (TCE-RJ 2021), 31/12 18h00",
- "stories_publicar_em": ["2026-12-31T18:15:00-03:00"],
+ "stories_publicar_em": [
+  "2026-12-31T18:15:00-03:00"
+ ],
  "primeiro_comentario": "",
- "status": "aguardando",
- "metricool_id": null,
- "stories_metricool": []
+ "status": "agendado",
+ "metricool_id": 484687527,
+ "stories_metricool": [
+  484687527
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=894361274378636096",
+ "agendado_em": "2026-12-24T16:20:00-03:00"
 }
