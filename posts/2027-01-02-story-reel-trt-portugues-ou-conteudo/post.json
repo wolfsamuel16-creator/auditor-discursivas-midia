@@ -3,9 +3,17 @@
  "tipo": "stories",
  "origem": "Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)",
  "post_do_feed": "Reel 'Na redação do TRT: português ou conteúdo?' — 02/01/2027 12h00 (Metricool 481578306)",
- "stories_publicar_em": ["2027-01-02T12:15:00", "2027-01-02T12:25:00"],
+ "stories_publicar_em": [
+  "2027-01-02T12:15:00",
+  "2027-01-02T12:25:00"
+ ],
  "primeiro_comentario": "",
- "status": "aguardando",
- "metricool_id": null,
- "stories_metricool": []
+ "status": "agendado",
+ "metricool_id": 485909976,
+ "stories_metricool": [
+  485909976,
+  485910015
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=3277922231448848801",
+ "agendado_em": "2026-12-25T16:21:00"
 }
