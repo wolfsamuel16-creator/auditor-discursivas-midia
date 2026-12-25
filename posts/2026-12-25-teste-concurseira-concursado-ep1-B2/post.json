@@ -1,0 +1,17 @@
+{
+ "publicar_em": "2026-12-25T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "B",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-21-reel-concurseira-concursado-ep1",
+ "gancho": "Se empolgou na discursiva? / Fugiu do enunciado.",
+ "serie_cor": "aula",
+ "montagem": {
+  "trechos": [[51.9, 53.1], [53.65, 57.6], [58.3, 60.92], [45.7, 51.55], [61.7, 65.6], [66.1, 71.9], [164.7, 169.21], [169.21, 171.6]],
+  "duracao": 30.33,
+  "enquadramento": "corte curto só da ideia 'aluno se empolga / fala do que não foi perguntado' (abre por 'O aluno se empolga', depois tema genérico, depois comando); pausas internas removidas; punch-in 113/110/116/108/112/115/106% com posições alternadas, legendas e painel queimados inteiros; cartão final 100%; gancho embaixo em painel verde-lousa"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
