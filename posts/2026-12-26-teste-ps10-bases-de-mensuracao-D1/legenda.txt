@@ -1,0 +1,23 @@
+Listou só as bases? Zerou dois quesitos.
+
+Foi o que aconteceu na questão 2 de Auditor do TCE-PR (Cebraspe, 2024): o comando pedia duas bases de mensuração de ativos do setor público, segundo a NBC T SP Estrutura Conceitual, e depois as características e a forma de reconhecimento de cada uma.
+
+O espelho tinha três quesitos, cada um de 0 a 2:
+✔ 2.1 — mencionou duas bases
+✔ 2.2 — 1ª base: características E reconhecimento
+✔ 2.3 — 2ª base: características E reconhecimento
+
+Quem só faz a lista garante o 2.1 e perde o aspecto de 2,25 pontos.
+
+O caminho que pontua, no vídeo:
+1. Fundamento e tópico frasal na mesma frase: "De acordo com a NBC TSP Estrutura Conceitual, duas bases… são o custo histórico e o valor de mercado."
+2. Custo histórico: valor de entrada; o ativo entra pelo custo incorrido e vai para despesa por depreciação, sem ajuste por mudança de preço.
+3. Valor de mercado: troca entre partes cientes e dispostas; na aquisição com contraprestação, coincide com o custo histórico.
+
+Fique atento: a NBC TSP 38 – Mensuração vale a partir de 1º/01/2027, com custo histórico, valor corrente operacional e valor justo. Na prova, siga a norma que o comando ou o edital citar.
+
+Pausa o vídeo, salve e mande para quem vai fazer prova da Cebraspe.
+
+Nota baixa na discursiva? Manda RECURSO no direct.
+
+#provadiscursiva #cebraspe #tcepr #contabilidadepublica #controleexterno

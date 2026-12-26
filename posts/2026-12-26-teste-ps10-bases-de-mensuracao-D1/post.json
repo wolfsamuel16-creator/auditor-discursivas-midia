@@ -1,0 +1,18 @@
+{
+ "publicar_em": "2026-12-26T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-24-ps-10-bases-de-mensuracao-de-ativos",
+ "gancho": "Listou só as bases? / Zerou dois quesitos.",
+ "serie_cor": "aula",
+ "montagem": {
+  "ordem": ["gancho 2,5s (caneta sublinha 'Zerou' 0,35–0,9s)", "slide_08 5s", "slide_08 aproximação 135% 3s", "slide_05 5,5s", "slide_07 6s", "slide_07 aproximação 135% 3,5s", "slide_04 5s", "slide_09 5s", "slide_10 CTA 5s"],
+  "duracao": 38.1,
+  "enquadramento": "fundo verde-lousa #0F4A3C, slide centralizado, zoom lento 100→104%, capa e slides 02/03/06 fora, xfade 0,3 s, @auditor_discursivas fixo embaixo"
+ },
+ "isAiGenerated": false,
+ "musica": {"genero": "folk", "faixa": "Riverbank — Goldenrod", "via": "catalogo", "audioId": "1011178941789966", "audioVolume": 100, "videoVolume": 0},
+ "status": "aguardando"
+}
