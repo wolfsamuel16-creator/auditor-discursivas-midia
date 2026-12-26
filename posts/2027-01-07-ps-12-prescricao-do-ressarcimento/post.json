@@ -3,6 +3,8 @@
   "tipo": "carrossel",
   "origem": "Parágrafo da Semana",
   "primeiro_comentario": "Sem olhar o carrossel: a pretensão de ressarcimento fundada em decisão do TCU é A) imprescritível ou B) prescritível? Comenta a letra 👇",
-  "status": "aguardando",
-  "metricool_id": null
+  "status": "agendado",
+  "metricool_id": 486667383,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=8201882678619490250",
+  "agendado_em": "2026-12-26T08:56:00-03:00"
 }

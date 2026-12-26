@@ -3,6 +3,8 @@
   "tipo": "carrossel",
   "origem": "Recurso comentado",
   "primeiro_comentario": "Você teria pedido a faixa intermediária ou a nota máxima nesse item? Comenta FAIXA ou MÁXIMA 👇",
-  "status": "aguardando",
-  "metricool_id": null
+  "status": "agendado",
+  "metricool_id": 486667357,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=6068906789523179559",
+  "agendado_em": "2026-12-26T08:56:00-03:00"
 }
