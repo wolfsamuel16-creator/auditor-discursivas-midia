@@ -3,6 +3,8 @@
   "tipo": "carrossel",
   "origem": "Radar dos Concursos",
   "primeiro_comentario": "📌 Qual destas provas você vai fazer? Comenta: ANPD, SEFAZ-AL, CÂMARA, TCE-GO ou TRIBUNAIS 👇",
-  "status": "aguardando",
-  "metricool_id": null
+  "status": "agendado",
+  "metricool_id": 488079032,
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-7293820256086241718",
+  "agendado_em": "2026-12-27T08:55:00-03:00"
 }
