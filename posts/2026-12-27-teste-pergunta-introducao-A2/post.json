@@ -10,9 +10,35 @@
   "isAiGenerated": false,
   "runway_falhou": "dia de tipo C, mas a Runway não está disponível nesta sessão; feito tipo A",
   "montagem": {
-    "trechos": [[24.95, 28.8], [0.15, 6.0], [6.85, 9.4], [29.35, 35.1], [35.9, 40.25]],
+    "trechos": [
+      [
+        24.95,
+        28.8
+      ],
+      [
+        0.15,
+        6.0
+      ],
+      [
+        6.85,
+        9.4
+      ],
+      [
+        29.35,
+        35.1
+      ],
+      [
+        35.9,
+        40.25
+      ]
+    ],
     "duracao": 24.97,
     "enquadramento": "punch-in 108–116% alternado a cada corte (posições diferentes); legendas e títulos queimados inteiros; tela da contagem e CTA SEFAZ-AL fora; abre pela frase 'não tem introdução nem conclusão'; cartão final novo verde-lousa com RECURSO"
   },
-  "status": "aguardando"
+  "status": "agendado",
+  "metricool_id": 487991764,
+  "uuid": "486536703563550583",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=486536703563550583",
+  "agendado_em": "2026-12-27T07:31:00",
+  "shareTrialAutomatically": false
 }
