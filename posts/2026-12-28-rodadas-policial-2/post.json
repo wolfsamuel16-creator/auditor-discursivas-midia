@@ -8,5 +8,19 @@
  "status": "agendado",
  "metricool_id": 482131613,
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-293752305967020291",
- "agendado_em": "2026-12-23T07:47:00"
+ "agendado_em": "2026-12-23T07:47:00",
+ "anuncio_meta": {
+  "campanha": "120256099100850416",
+  "conjunto": "120256099100870416",
+  "anuncio": "120256099100860416",
+  "nome": "Rodada 2 Policial · Mensagens · não seguidores · 28/12–06/01 · R$ 150",
+  "orcamento_total": 150,
+  "inicio": "2026-12-28T09:25",
+  "fim": "2027-01-06T23:59",
+  "musica": "Kickstand (Lance Taber)",
+  "modelo_conversa": "Rodadas Policial - POLICIAL",
+  "inro_cenario_dm": 45359,
+  "status": "publicada DESLIGADA (teto semanal R$ 500; aguarda o Samuel)",
+  "criado_em": "2026-12-28T08:50"
+ }
 }
