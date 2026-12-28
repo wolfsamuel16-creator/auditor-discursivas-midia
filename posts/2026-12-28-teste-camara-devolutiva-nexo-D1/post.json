@@ -21,5 +21,17 @@
   "enquadramento": "fundo lilás #CBC2F7, slide centralizado, zoom lento 100→104%, capa fora, xfade 0,3 s, @auditor_discursivas fixo embaixo (#221C4A 80%); aproximação limitada a 112% para não cortar o texto"
  },
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "musica": {
+  "genero": "rock",
+  "faixa": "Motive (Instrumental) — Giulio Cercato",
+  "via": "catalogo",
+  "audioId": "1579921342191993",
+  "audioVolume": 100,
+  "videoVolume": 0
+ },
+ "metricool_id": 489692744,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-5859194616192417318",
+ "agendado_em": "2026-12-28T07:31:00-03:00",
+ "shareTrialAutomatically": false
 }
