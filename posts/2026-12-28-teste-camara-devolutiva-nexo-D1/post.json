@@ -1,0 +1,25 @@
+{
+ "publicar_em": "2026-12-28T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-23-carrossel-treino-camara-devolutiva",
+ "gancho": "Imunidade parlamentar? / Sem nexo, não cobre.",
+ "serie_cor": "treino",
+ "montagem": {
+  "ordem": [
+   "gancho 2,5s (lilás #CBC2F7; caneta sublinha 'nexo' 0,4–0,7s)",
+   "slide_02 5,5s",
+   "slide_02 aproximação 112% 3,5s",
+   "slide_03 6s",
+   "slide_03 aproximação 112% 4s",
+   "slide_04 5,5s",
+   "slide_05 CTA 5s"
+  ],
+  "duracao": 30.2,
+  "enquadramento": "fundo lilás #CBC2F7, slide centralizado, zoom lento 100→104%, capa fora, xfade 0,3 s, @auditor_discursivas fixo embaixo (#221C4A 80%); aproximação limitada a 112% para não cortar o texto"
+ },
+ "isAiGenerated": false,
+ "status": "aguardando"
+}
