@@ -12,9 +12,10 @@ capa = kit._slide(s['fundo'], s['texto'], topo(f'1/{T}')
   + caixa('Compare com o concurso inteiro', '#FFFFFF', NAVY, 42) + rodape(s['apoio']))
 def barra(rot, val, pct, cor, tx):
     return f'<div style="margin-top:44px"><div style="font-size:36px;font-weight:700">{rot}</div><div style="margin-top:14px;height:130px;border-radius:18px;background:#E3DCD0;position:relative"><div style="width:{pct}%;height:130px;border-radius:18px;background:{cor}"></div><div class="a" style="left:{tx[0]};top:32px;font-size:52px;line-height:66px;font-weight:800;color:{tx[1]};white-space:nowrap">{val}</div></div></div>'
+# Samuel, 29/12/2026 09h26: a ressalva 'inclui quem não recorreu' NÃO vai no slide; fica só na legenda. O rótulo da barra ('Todos os candidatos com discursiva corrigida') permanece.
 s2 = interior('recurso', 2, T, 'Quem teve a nota<br>aumentada', 
   barra('Meus alunos', '8 de 8', 100, LARANJA, ('34px', '#fff')) + barra('Todos os candidatos com discursiva corrigida', '1 em cada 4', 25.3, NAVY, ('30%', NAVY))
-  + '<div class="card" style="margin-top:56px;font-size:33px"><b>793 de 3.132</b> candidatos subiram de nota entre o resultado provisório e o final. O total inclui quem não recorreu: os editais não informam quantos recursos foram feitos.</div>'
+  + '<div class="card" style="margin-top:56px;font-size:37px"><b>793 de 3.132</b> candidatos subiram de nota entre o resultado provisório e o final.</div>'
   + '<div style="margin-top:28px;font-size:26px;line-height:1.4">Fonte: comparação das notas dos Editais nº 6 e nº 7 da SEDUC-AL (Cebraspe).</div>')
 g = ['+3,4','+3,0','+1,8','+1,3','+0,6','+0,4','+0,2','+0,2']
 grade = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;margin-top:48px">' + ''.join(f'<div style="background:{NAVY if i>1 else LARANJA};color:#fff;border-radius:20px;padding:38px 0;text-align:center;font-size:66px;line-height:1.1;font-weight:800;letter-spacing:-2px">{x}</div>' for i, x in enumerate(g)) + '</div>'
