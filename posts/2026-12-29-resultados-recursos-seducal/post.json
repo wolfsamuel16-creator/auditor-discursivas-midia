@@ -1,7 +1,9 @@
 {
- "publicar_em": "2026-12-29T10:30:00-03:00",
+ "publicar_em": "2026-12-29T09:45:00-03:00",
  "tipo": "carrossel",
  "origem": "Central (resultados SEDUC-AL; pedido do Samuel em 29/12/2026 09h13)",
  "primeiro_comentario": "Quer saber se vale a pena recorrer da sua discursiva? Mande RECURSO no direct. A análise de viabilidade é gratuita.",
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 491979702,
+ "metricool_story_id": 491979730
 }
