@@ -7,8 +7,36 @@
  "reel_original": "posts/2026-12-22-reel-duvidas-discursivas-rodada-5",
  "gancho": "Nota 4,5? / Média de dois corretores.",
  "serie_cor": "aula",
- "montagem": {"trechos": [[103.2, 107.5], [107.5, 115.9], [125.1, 133.667], [133.667, 141.367], [141.367, 143.9]], "duracao": 31.5, "enquadramento": "corte curto só da dúvida 3 (nota quebrada); punch-in 112%/108%/112%/110% com posições diferentes a cada corte; título e legendas queimados do original cobertos por painéis verde-lousa com título e legendas novas; cartão final original"},
+ "montagem": {
+  "trechos": [
+   [
+    103.2,
+    107.5
+   ],
+   [
+    107.5,
+    115.9
+   ],
+   [
+    125.1,
+    133.667
+   ],
+   [
+    133.667,
+    141.367
+   ],
+   [
+    141.367,
+    143.9
+   ]
+  ],
+  "duracao": 31.5,
+  "enquadramento": "corte curto só da dúvida 3 (nota quebrada); punch-in 112%/108%/112%/110% com posições diferentes a cada corte; título e legendas queimados do original cobertos por painéis verde-lousa com título e legendas novas; cartão final original"
+ },
  "runway_falhou": "C não feito: servidor da Runway indisponível nesta sessão",
  "isAiGenerated": false,
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 491812502,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=7422543739496776467",
+ "agendado_em": "2026-12-29T07:39:00"
 }
