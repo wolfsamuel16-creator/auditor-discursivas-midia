@@ -7,7 +7,11 @@
     "2027-01-05T12:15:00"
   ],
   "primeiro_comentario": "",
-  "status": "aguardando",
-  "metricool_id": null,
-  "stories_metricool": []
+  "status": "agendado",
+  "metricool_id": 494799958,
+  "stories_metricool": [
+    494799958
+  ],
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=4152196401474915525",
+  "agendado_em": "2026-12-30T16:32:00-03:00"
 }
