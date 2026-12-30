@@ -10,7 +10,7 @@
 //   NTFY_TOKEN    token do ntfy.sh (SECRET, tk_...) — a cota diária passa a ser da conta, não do IP compartilhado da Cloudflare
 //   TG_TOKEN      token do bot do Telegram (SECRET) — aviso "falar com Samuel" no celular (TG_CHAT opcional)
 //   MODO          "ouvir" (padrão: só registra e pausa) | "teste" (responde SÓ a quem está em PERMITIDOS) | "responder" (todos)
-//   PERMITIDOS    ids do Instagram liberados no modo "teste", separados por vírgula (vazio = ninguém)
+//   PERMITIDOS    @ (ou id) liberados no modo "teste", separados por vírgula (vazio = ninguém); o @ é conferido na Meta
 //   CEREBRO       service binding → Worker ia-pausa (POST /ia): mesmo texto-base, preços e links do atendimento atual
 //   MODO_COMENTARIOS "sombra" (padrão: registra o que faria) | "responder" (resposta pública + aula no direct)
 //   MODELO        opcional (padrão claude-opus-5-5)
@@ -202,7 +202,7 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
       await env.CONVERSAS.put("pausa:" + aluno, JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
       const user = await usernameDe(aluno, env);
       if (user) await env.CONVERSAS.put("pausa-user:" + user.toLowerCase(), JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
-      if (podeResponder(aluno, env)) await env.CONVERSAS.put("retomar:" + aluno, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
+      if (await podeResponder(aluno, env)) await env.CONVERSAS.put("retomar:" + aluno, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
       info.pausou = true;
     }
     await registrar(env, info);
@@ -214,7 +214,7 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
     await guardarEvento(env, { campo: "messages", conta: contaId, de: sender, user: await usernameDe(sender, env).catch(() => null), texto: m.text || (m.attachments ? "[" + m.attachments.map(a => a.type).join(",") + "]" : ""), mid: m.mid || null });
     const info = { ...base, tipo: "msg_aluno", len: (m.text || "").length, anexo: m.attachments ? m.attachments.map(a => a.type).join(",") : undefined, story: m.reply_to?.story ? true : undefined, pausada: !!pausa };
     await registrar(env, info);
-    if (!podeResponder(sender, env) || ev._standby) return;
+    if (ev._standby || !(await podeResponder(sender, env))) return;
     if (pausa) { await env.CONVERSAS.put("pendente:" + sender, "1", { expirationTtl: 6 * 3600 }); return; }
     await responder(sender, m, env);
   }
@@ -261,11 +261,16 @@ async function eventoComentario(v, env, semSegredo) {
 }
 
 // ---------- quem pode receber resposta ----------
-const permitidos = env => String(env.PERMITIDOS || "").split(",").map(x => x.trim()).filter(Boolean);
-function podeResponder(id, env) {
+const permitidos = env => String(env.PERMITIDOS || "").split(",").map(x => x.trim().replace(/^@/, "").toLowerCase()).filter(Boolean);
+async function podeResponder(id, env) {
   const modo = env.MODO || "ouvir";
   if (modo === "responder") return true;
-  return modo === "teste" && permitidos(env).includes(String(id));
+  if (modo !== "teste") return false;
+  const l = permitidos(env);
+  if (!l.length) return false;
+  if (l.includes(String(id))) return true;
+  const u = await usernameDe(id, env).catch(() => null);
+  return !!u && l.includes(u.toLowerCase());
 }
 
 // ---------- resposta (cérebro = ia-pausa → ia-direct, o mesmo do atendimento atual) ----------
@@ -333,7 +338,7 @@ async function retomarPausadas(env) {
     if (await env.CONVERSAS.get("pausa:" + id)) continue;
     const pend = await env.CONVERSAS.get("pendente:" + id);
     await env.CONVERSAS.delete(k.name); await env.CONVERSAS.delete("pendente:" + id);
-    if (!pend || !podeResponder(id, env)) continue;
+    if (!pend || !(await podeResponder(id, env))) continue;
     const username = await usernameDe(id, env).catch(() => null);
     if (!username) continue;
     const r = await perguntar(username, RETOMADA, env);
