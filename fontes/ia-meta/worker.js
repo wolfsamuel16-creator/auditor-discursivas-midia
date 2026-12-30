@@ -25,7 +25,7 @@
 
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v5.9 (30/12/2026)";
+const VERSAO = "ia-meta v5.10 (30/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -194,7 +194,8 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
   if (m.is_echo) {
     // Mensagem que SAIU do @auditor_discursivas. Pode ser: o Samuel (app do Instagram), o próprio ia-meta ou outro app (InfluenciMax).
     const aluno = recipient;
-    const nossa = m.mid ? await env.CONVERSAS.get("enviado:" + m.mid) : null;
+    // v5.10: reconhece pelo TEXTO, gravado antes do envio. Ler "enviado:<mid>" antes de ele existir deixava o "não existe" em cache no KV e a IA se pausava sozinha.
+    const nossa = m.text ? await env.CONVERSAS.get(await chaveSaida(aluno, m.text)) : null;
     await guardarEvento(env, { campo: "messages (echo)", conta: contaId, de: contaId, para: recipient, texto: m.text || "", mid: m.mid || null });
     const info = { ...base, tipo: "eco", mid: m.mid ? m.mid.slice(-12) : null, nossa: !!nossa, app_id: m.app_id ?? ev.app_id ?? null, chaves: Object.keys(m).join(","), len: (m.text || "").length, self: m.is_self || undefined };
     if (nossa || m.is_self) { await registrar(env, info); return; }
@@ -418,9 +419,16 @@ function buscar(o, c, prof = 0) {
   return null;
 }
 
+async function chaveSaida(alunoId, texto) {
+  const limpo = String(texto).normalize("NFC").replace(/\s+/g, " ").trim();
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(limpo));
+  return "saida:" + alunoId + ":" + [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function enviar(alunoId, texto, env) {
   const auth = await env.CONVERSAS.get("meta:auth", "json");
   if (!auth?.page_token) return null;
+  await env.CONVERSAS.put(await chaveSaida(alunoId, texto), "1", { expirationTtl: 3600 });
   const r = await fetch(auth.envio === "ig" ? `${GRAPH}/${auth.ig_id}/messages` : `${GRAPH}/me/messages`, {
     method: "POST",
     headers: { authorization: "Bearer " + auth.page_token, "content-type": "application/json" },
