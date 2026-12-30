@@ -227,8 +227,21 @@ export class Conversa {
     if (/liberando a Rodada Fiscal/i.test(texto) && R.regras["45704"]) await this.rodar("45704");
     this.log({ ia: "enviada", n: texto.length });
   }
+  // Reserva de memória do ia-direct (KV hist:<@>): conversa real até a última fala da conta; a mensagem atual vai no pedido.
+  async sincronizar() {
+    const f = this.f; if (!f.user) return;
+    const ult = f.hist.findLastIndex(h => h.de !== "pessoa"), out = [];
+    for (const h of f.hist.slice(0, ult + 1)) {
+      const role = h.de === "pessoa" ? "user" : "assistant", c = role === "user" ? (h.x.startsWith("[") && h.tipo !== "text" ? "[a pessoa enviou " + h.x.slice(1) : h.x) : (h.de === "samuel" ? "[SAMUEL, pessoalmente] " : "[automação] ") + h.x;
+      if (out.at(-1)?.role === role) out.at(-1).content += "\n" + c; else out.push({ role, content: c });
+    }
+    while (out.length && out[0].role !== "user") out.shift();
+    let h = out.slice(-20); while (h.length && h[0].role !== "user") h = h.slice(1);
+    await this.env.CONVERSAS.put("hist:" + f.user.toLowerCase(), JSON.stringify(h), { expirationTtl: 14 * 86400 });
+  }
   async perguntar(mensagem) {
     if (!this.env.CEREBRO) return { st: 0 };
+    await this.sincronizar().catch(e => this.log({ erro_hist: String(e).slice(0, 100) }));
     try {
       const f = this.f, r = await this.env.CEREBRO.fetch("https://ia-pausa/ia", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: f.user, nome: f.nome || f.user, mensagem, contexto: "porta" }) });
       const d = await r.json().catch(() => ({}));
