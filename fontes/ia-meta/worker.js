@@ -9,7 +9,9 @@
 //   ANTHROPIC_API_KEY  chave da Anthropic (SECRET — só o Samuel cola; só precisa no modo "responder")
 //   NTFY_TOKEN    token do ntfy.sh (SECRET, tk_...) — a cota diária passa a ser da conta, não do IP compartilhado da Cloudflare
 //   TG_TOKEN      token do bot do Telegram (SECRET) — aviso "falar com Samuel" no celular (TG_CHAT opcional)
-//   MODO          "ouvir" (padrão: só registra e pausa) | "responder" (o Claude responde no direct)
+//   MODO          "ouvir" (padrão: só registra e pausa) | "teste" (responde SÓ a quem está em PERMITIDOS) | "responder" (todos)
+//   PERMITIDOS    ids do Instagram liberados no modo "teste", separados por vírgula (vazio = ninguém)
+//   CEREBRO       service binding → Worker ia-pausa (POST /ia): mesmo texto-base, preços e links do atendimento atual
 //   MODO_COMENTARIOS "sombra" (padrão: registra o que faria) | "responder" (resposta pública + aula no direct)
 //   MODELO        opcional (padrão claude-opus-5-5)
 //   NTFY_TOPICO   tópico do aviso no celular
@@ -23,14 +25,15 @@
 
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v5.7 (23/11/2026)";
+const VERSAO = "ia-meta v5.8 (30/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
 // (a 1313923144139531, "API do Instagram (login unificado)", deu token de sistema sem a conta — não usar)
 const NEGOCIO = "1530179278566154";     // portfólio "Samuel Wolf | Recursos Profissionais"
 const IG_CONHECIDO = "17841472070663168"; // @auditor_discursivas (Configurações do negócio → Contas do Instagram)
-const PAUSA_SEG = 24 * 60 * 60;
+const PAUSA_SEG = 60 * 60;             // v5.8: 1 h (regra do Samuel de 29/11/2026)
+const ESPERA_MS = 3000;                // junta mensagens mandadas em sequência
 const LOG_MAX = 80;
 
 export default {
@@ -43,7 +46,7 @@ export default {
     if (req.method === "GET" && p === "/" && (req.headers.get("accept") || "").includes("text/html")) return Response.redirect(url.origin + "/app", 302);
     if (req.method === "GET" && (p === "/" || p === "/status")) {
       const auth = await env.CONVERSAS.get("meta:auth", "json");
-      return json({ versao: VERSAO, modo: env.MODO || "ouvir", segredo_app: !!env.IG_APP_SECRET, conectado: !!(auth && auth.page_token), instagram: auth?.ig_username || null, pagina: auth?.page_name || null, assinatura: auth?.assinatura || null, conectado_em: auth?.em || null, chave_anthropic: !!env.ANTHROPIC_API_KEY });
+      return json({ versao: VERSAO, modo: env.MODO || "ouvir", permitidos: permitidos(env).length, cerebro: !!env.CEREBRO, segredo_app: !!env.IG_APP_SECRET, conectado: !!(auth && auth.page_token), instagram: auth?.ig_username || null, pagina: auth?.page_name || null, assinatura: auth?.assinatura || null, conectado_em: auth?.em || null, chave_anthropic: !!env.ANTHROPIC_API_KEY });
     }
     if (req.method === "GET" && p === "/conectar") {
       if (!env.IG_APP_SECRET) return html(pagina("Falta um passo", "Antes de conectar, cole o <b>IG_APP_SECRET</b> no Cloudflare (Workers → ia-meta → Settings → Variables and Secrets, tipo Secret)."));
@@ -148,6 +151,8 @@ export default {
     }
     return new Response("not found", { status: 404 });
   },
+  // Cron (a cada 5 min): fim da pausa de 1 h → lê a conversa e responde o que ficou pendente.
+  async scheduled(ev, env, ctx) { ctx.waitUntil(retomarPausadas(env)); },
 };
 
 // ---------- eventos ----------
@@ -178,6 +183,9 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
     return;
   }
 
+  // v5.8: mensagem apagada não é resposta do Samuel nem mensagem nova.
+  if (m.is_deleted) { await registrar(env, { ...base, tipo: "apagada", eco: !!m.is_echo }); return; }
+
   if (m.is_echo) {
     // Mensagem que SAIU do @auditor_discursivas. Pode ser: o Samuel (app do Instagram), o próprio ia-meta ou outro app (InfluenciMax).
     const aluno = recipient;
@@ -194,6 +202,7 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
       await env.CONVERSAS.put("pausa:" + aluno, JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
       const user = await usernameDe(aluno, env);
       if (user) await env.CONVERSAS.put("pausa-user:" + user.toLowerCase(), JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
+      if (podeResponder(aluno, env)) await env.CONVERSAS.put("retomar:" + aluno, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
       info.pausou = true;
     }
     await registrar(env, info);
@@ -205,7 +214,9 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
     await guardarEvento(env, { campo: "messages", conta: contaId, de: sender, user: await usernameDe(sender, env).catch(() => null), texto: m.text || (m.attachments ? "[" + m.attachments.map(a => a.type).join(",") + "]" : ""), mid: m.mid || null });
     const info = { ...base, tipo: "msg_aluno", len: (m.text || "").length, anexo: m.attachments ? m.attachments.map(a => a.type).join(",") : undefined, story: m.reply_to?.story ? true : undefined, pausada: !!pausa };
     await registrar(env, info);
-    if ((env.MODO || "ouvir") === "responder" && !pausa && m.text && !ev._standby) await responder(sender, m.text, env);
+    if (!podeResponder(sender, env) || ev._standby) return;
+    if (pausa) { await env.CONVERSAS.put("pendente:" + sender, "1", { expirationTtl: 6 * 3600 }); return; }
+    await responder(sender, m, env);
   }
 }
 
@@ -249,36 +260,87 @@ async function eventoComentario(v, env, semSegredo) {
   await registrar(env, info);
 }
 
-// ---------- resposta do Claude (modo "responder") ----------
-async function responder(alunoId, texto, env) {
-  const t = texto.toLowerCase();
-  if (/falar com (o )?samuel|falar com (um )?humano|atendente humano/.test(t)) return passarParaSamuel(alunoId, env);
-  const prompt = await env.CONVERSAS.get("prompt");
-  if (!prompt || !env.ANTHROPIC_API_KEY) return passarParaSamuel(alunoId, env);
-  const histKey = "histig:" + alunoId;
-  const hist = (await env.CONVERSAS.get(histKey, "json")) || [];
-  const ctxIg = (await env.CONVERSAS.get("contexto:instagram")) || "";
-  const msgs = [...hist, { role: "user", content: texto }].slice(-20);
-  while (msgs.length && msgs[0].role !== "user") msgs.shift();
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: env.MODELO || "claude-opus-5-5", max_tokens: 800, system: prompt + (ctxIg ? "\n\nCONTEXTO DESTA CONVERSA:\n" + ctxIg : ""), messages: msgs }),
-  });
-  if (!r.ok) return passarParaSamuel(alunoId, env);
-  const d = await r.json();
-  let resp = (d.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim();
-  if (!resp || resp.includes("[HUMANO]")) return passarParaSamuel(alunoId, env);
-  // Pausa pode ter entrado enquanto o Claude pensava.
-  if (await env.CONVERSAS.get("pausa:" + alunoId)) return;
-  for (const parte of partes(resp, 990)) await enviar(alunoId, parte, env);
-  await env.CONVERSAS.put(histKey, JSON.stringify([...msgs, { role: "assistant", content: resp }].slice(-20)), { expirationTtl: 14 * 86400 });
+// ---------- quem pode receber resposta ----------
+const permitidos = env => String(env.PERMITIDOS || "").split(",").map(x => x.trim()).filter(Boolean);
+function podeResponder(id, env) {
+  const modo = env.MODO || "ouvir";
+  if (modo === "responder") return true;
+  return modo === "teste" && permitidos(env).includes(String(id));
+}
+
+// ---------- resposta (cérebro = ia-pausa → ia-direct, o mesmo do atendimento atual) ----------
+const TRIAGEM = "[CONTEXTO AUTOMÁTICO: TRIAGEM INTERNA. A sua resposta agora NÃO vai para a pessoa; é lida por um sistema. Ela mandou uma mensagem sem texto. Olhe no histórico o que chegou dela desde a última resposta nossa e responda com UMA palavra só, sem mais nada. SILENCIO: se o que chegou é apenas vídeo, reel ou post compartilhado que não é do perfil @auditor_discursivas e não trata de concurso, discursiva, redação ou recurso, ou cujo conteúdo não dá para saber. RESPONDER: se há foto, áudio, arquivo, post nosso, post sobre concurso ou alguma pergunta escrita dela ainda sem resposta.] Mensagem da pessoa: (sem texto)";
+const RETOMADA = "[CONTEXTO AUTOMÁTICO: RETOMADA APÓS PAUSA. O Samuel (ou a Central, a pedido dele) conversou com esta pessoa e a IA ficou pausada por 1 hora. Leia o histórico com atenção. Se a pessoa deixou alguma pergunta ou pedido sem resposta, responda agora: com continuidade, sem se apresentar de novo, sem repetir o que o Samuel já disse e sem contrariar nada do que ele combinou. Se for algo que você não sabe, diga que o Samuel responde pessoalmente. Se não houver nada pendente, responda exatamente: SEM_PENDENCIA] (sem mensagem nova da pessoa)";
+
+async function perguntar(username, mensagem, env) {
+  if (!env.CEREBRO) return { st: 0 };
+  try {
+    const r = await env.CEREBRO.fetch("https://ia-pausa/ia", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username, nome: username, mensagem, contexto: "porta" }) });
+    const d = await r.json().catch(() => ({}));
+    return { st: r.status, texto: String(d.resposta || "").trim(), humano: r.status === 409 && !!d.humano, pacote: d.pacote_liberado === "sim" };
+  } catch (e) { return { st: -1, erro: String(e).slice(0, 150) }; }
+}
+
+async function responder(alunoId, m, env) {
+  const t0 = Date.now(), marca = m.mid || String(t0);
+  await env.CONVERSAS.put("ultima:" + alunoId, marca, { expirationTtl: 3600 }).catch(() => {});
+  await dormir(ESPERA_MS);
+  const superada = async () => { const u = await env.CONVERSAS.get("ultima:" + alunoId); return !!u && u !== marca; };
+  if (await superada()) return;                         // chegou outra mensagem: a execução dela responde por todas
+  const username = await usernameDe(alunoId, env).catch(() => null);
+  const info = { t: agora(), tipo: "resposta", para: alunoId };
+  if (!username) { await registrar(env, { ...info, fim: "sem_username" }); await falhou(alunoId, env, "não achei o @"); return; }
+  const story = m.reply_to?.story ? "[respondeu a um story do perfil] " : "";
+  if (!m.text) {
+    const tri = await perguntar(username, TRIAGEM, env);
+    if (tri.st === 200 && /SILENCIO/i.test(tri.texto)) { await registrar(env, { ...info, fim: "silencio" }); return; }
+  }
+  const r = await perguntar(username, story + (m.text || ""), env);
+  info.status = r.st; info.ms = Date.now() - t0;
+  // Outra mensagem ou pausa pode ter entrado enquanto o Claude pensava.
+  if (await superada()) { await registrar(env, { ...info, fim: "superada" }); return; }
+  if (await env.CONVERSAS.get("pausa:" + alunoId)) { await env.CONVERSAS.put("pendente:" + alunoId, "1", { expirationTtl: 6 * 3600 }); await registrar(env, { ...info, fim: "pausada" }); return; }
+  if (r.st === 423) { await registrar(env, { ...info, fim: "pausada_ia_pausa" }); return; }
+  if (r.humano) { await registrar(env, { ...info, fim: "humano" }); return passarParaSamuel(alunoId, env); }
+  if (r.st !== 200 || !r.texto) { await registrar(env, { ...info, fim: "falha", erro: r.erro }); await falhou(alunoId, env, "o servidor devolveu " + r.st); return; }
+  let ok = true;
+  for (const parte of partes(r.texto, 990)) if (!(await enviar(alunoId, parte, env))) { ok = false; break; }
+  if (r.pacote) await telegramTexto(env, "📦 Pacote liberado para @" + username + ", mas o arquivo não sai por este servidor. Mande pelo direct.");
+  await registrar(env, { ...info, fim: ok ? "enviada" : "erro_envio", len: r.texto.length });
+  if (!ok) await falhou(alunoId, env, "a Meta recusou o envio");
+}
+
+// Falha: não manda texto ao aluno; avisa o Samuel no Telegram.
+async function falhou(alunoId, env, motivo) {
+  const u = await usernameDe(alunoId, env).catch(() => null);
+  await telegramTexto(env, "⚠️ A IA (servidor da Meta) não conseguiu responder" + (u ? " @" + u + ": https://ig.me/m/" + u : " um aluno") + ".\nMotivo: " + motivo + ".");
 }
 
 async function passarParaSamuel(alunoId, env) {
-  await enviar(alunoId, "Combinado! Já avisei o Samuel e ele vai te responder pessoalmente aqui no direct assim que puder. 🙏", env);
+  await enviar(alunoId, "Combinado! 🙌 Já avisei o Samuel, e ele te responde pessoalmente aqui no direct assim que puder.", env);
   await env.CONVERSAS.put("pausa:" + alunoId, JSON.stringify({ desde: agora(), motivo: "pediu_samuel" }), { expirationTtl: PAUSA_SEG });
+  await env.CONVERSAS.put("retomar:" + alunoId, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
   await avisarSamuel(env, alunoId);
+}
+
+// Fim da pausa: só responde se a pessoa escreveu durante a pausa ("pendente:").
+async function retomarPausadas(env) {
+  const l = await env.CONVERSAS.list({ prefix: "retomar:" });
+  for (const k of l.keys) {
+    const id = k.name.slice("retomar:".length);
+    const d = await env.CONVERSAS.get(k.name, "json");
+    if (!d || d.em > Date.now()) continue;
+    if (await env.CONVERSAS.get("pausa:" + id)) continue;
+    const pend = await env.CONVERSAS.get("pendente:" + id);
+    await env.CONVERSAS.delete(k.name); await env.CONVERSAS.delete("pendente:" + id);
+    if (!pend || !podeResponder(id, env)) continue;
+    const username = await usernameDe(id, env).catch(() => null);
+    if (!username) continue;
+    const r = await perguntar(username, RETOMADA, env);
+    const vai = r.st === 200 && r.texto && !/SEM_PENDENCIA/.test(r.texto) && !(await env.CONVERSAS.get("pausa:" + id));
+    if (vai) for (const parte of partes(r.texto, 990)) if (!(await enviar(id, parte, env))) break;
+    await registrar(env, { t: agora(), tipo: "retomada", para: id, status: r.st, fim: vai ? "enviada" : "nada" });
+  }
 }
 
 // Aviso no celular (ntfy). Registra o status no log; se o envio JSON falhar, tenta o formato simples.
