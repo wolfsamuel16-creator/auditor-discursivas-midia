@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recurso de prova discursiva: análise de viabilidade gratuita | Auditor Discursivas</title>
+<meta name="description" content="Recebeu a nota da discursiva e acha que merecia mais? Envie a folha e o espelho: a análise de viabilidade é gratuita e sai em até 2 horas. Qualquer concurso, qualquer banca.">
+<link rel="canonical" href="https://auditordiscursivas.com.br/recurso/">
+<meta property="og:title" content="Recurso de prova discursiva: análise de viabilidade gratuita | Auditor Discursivas">
+<meta property="og:description" content="Recebeu a nota da discursiva e acha que merecia mais? Envie a folha e o espelho: a análise de viabilidade é gratuita e sai em até 2 horas. Qualquer concurso, qualquer banca.">
+<meta property="og:image" content="https://auditordiscursivas.com.br/og-logo.jpg">
+<meta name="theme-color" content="#FCFBF7">
+<link rel="icon" href="/foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=1">
+</head>
+<body>
+<header class="cabeca"><div class="wrap">
+  <a class="marca" href="/">AUDITOR DISCURSIVAS</a>
+  <nav aria-label="Principal"><a href="/#treinos">Treinos</a><a href="/recurso/" aria-current="page">Recurso</a><a href="/gratis/">Grátis</a><a href="/recurso/#resultados">Resultados</a></nav>
+  <a class="entrar" href="/entrar/">Entrar</a>
+</div></header>
+<main>
+<section class="secao f-navy r-topo" style="padding:clamp(28px,5vw,64px) 0"><div class="wrap duas" style="gap:40px 72px">
+  <div style="flex-basis:480px">
+    <h1>A nota veio abaixo do que você <span class="risco">escreveu?<svg aria-hidden="true" viewBox="0 0 860 50" preserveAspectRatio="none"><path d="M8 30 C 200 8 420 10 850 20 C 620 22 400 28 250 42" fill="none" stroke="#F04E23" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+    <p class="lead">Eu comparo a sua folha com o espelho da banca, linha por linha, e digo onde há argumento para recorrer. A análise é gratuita e sai em até 2 horas. Você só contrata se quiser seguir.</p>
+    <div class="rosto"><img src="/foto.jpg" alt="Samuel Wolf" width="68" height="68"><p><strong>Samuel Wolf</strong><br>Auditor de Controle Externo do TCE-RJ e engenheiro pelo ITA. Mais de 6 anos e centenas de recursos deferidos.</p></div>
+  </div>
+  <div class="cartao" id="enviar">
+  <div id="envio">
+    <h2 style="font-size:26px;margin-bottom:16px">Análise gratuita</h2>
+    <form id="f" novalidate>
+      <label>Nome completo<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Seu @ no Instagram (a resposta vai por lá)<input type="text" name="insta" autocomplete="off" placeholder="@seuperfil" required></label>
+      <label>Concurso e cargo<input type="text" name="concurso" placeholder="Ex.: SEDUC-AL, Professor" required></label>
+      <label>Banca<select name="banca" required><option value="">Escolha…</option><option>Cebraspe</option><option>FGV</option><option>FCC</option><option>Vunesp</option><option>Instituto AOCP</option><option>Fundatec</option><option>IBFC</option><option>Cesgranrio</option><option>IBAM</option><option>Outra</option></select></label>
+      <label>Folha de resposta (foto ou PDF de cada página)<input type="file" data-campo="prova" multiple accept="image/*,application/pdf"></label>
+      <label>Espelho com a sua nota (foto ou PDF)<input type="file" data-campo="espelho" multiple accept="image/*,application/pdf"></label>
+      <details class="mais-docs"><summary>Tenho mais documentos ou observações</summary><div>
+        <label>Padrão de resposta da banca<input type="file" data-campo="padrao" multiple accept="image/*,application/pdf"></label>
+        <label>Enunciado das questões<input type="file" data-campo="enunciado" multiple accept="image/*,application/pdf"></label>
+        <label>O que você acha que cabe recurso, e por quê?<textarea name="opiniao" rows="3"></textarea></label>
+        <label>Prazo do recurso, dúvidas ou outro contato<textarea name="obs" rows="2"></textarea></label>
+      </div></details>
+      <label class="aut"><input type="checkbox" name="autoriza" required><span>Autorizo o uso dos documentos só para a análise e a elaboração do meu recurso. <a href="/privacidade/" target="_blank" rel="noopener">Privacidade</a></span></label>
+      <div class="barra-prog" id="prog"><div></div></div>
+      <div class="msg" role="status" id="m"></div>
+      <button class="btn pri cheio" type="submit" id="bt">Enviar para análise</button>
+    </form>
+  </div>
+  <div id="feito" class="oculto">
+    <h2 style="font-size:26px;margin-bottom:16px">Recebido, obrigado pelo envio!</h2>
+    <p>O Samuel vai analisar os seus documentos e mandar a análise de viabilidade, gratuita, pelo direct do Instagram (<a href="https://www.instagram.com/auditor_discursivas/">@auditor_discursivas</a>).</p>
+    <div id="oi" class="oculto" style="margin-top:18px"><p><strong>Falta só um passo:</strong> se você ainda não escreveu no direct, mande um oi. Sem isso, o Instagram pode não deixar a análise chegar.</p>
+    <a class="btn pri cheio" style="margin-top:12px" href="https://ig.me/m/auditor_discursivas" target="_blank" rel="noopener">Mandar um oi no direct</a></div>
+    <p class="nota" style="margin-top:18px">Esqueceu algum arquivo? Envie de novo com o mesmo nome e o mesmo @: os novos se juntam aos anteriores.</p>
+    <a class="btn claro cheio" style="margin-top:12px" id="mais" href="/enviar/">Enviar mais arquivos</a>
+  </div>
+</div>
+</div></section>
+
+<section class="secao" id="resultados"><div class="wrap">
+  <h2>O que mudou para quem recorreu</h2>
+  <div class="placar">
+    <div><h3>SEDUC-AL, Cebraspe</h3><p class="n">8 de 8</p><p>Todos os meus alunos subiram, de 0,2 a 3,4 pontos. Um deles estava abaixo do mínimo e saiu da eliminação. No concurso, subiu 1 em cada 4.</p></div>
+    <div><h3>TCE-PE, FGV</h3><p class="n">+23</p><p>Pontos somados por 5 alunos. O maior ganho foi de 5,5, com aprovação na discursiva. Outro chegou à nota máxima.</p></div>
+    <div><h3>TCE-SC, FGV</h3><p class="n">14 alunos</p><p>Ganharam pontos na discursiva com o recurso. O maior ganho também foi de 5,5.</p></div>
+  </div>
+  <div class="tres">
+    <blockquote>“Conseguimos os 4 pontos pedidos e eu subi a classificação. […] Fui da posição 24 para a posição 15.”</blockquote>
+    <blockquote>“Achei bem construído e estruturado. Ademais, o atendimento foi rápido e atencioso.”</blockquote>
+    <blockquote>“O recurso foi muito bem estruturado, fui bem orientado.”</blockquote>
+  </div>
+  <p class="nota" style="margin-top:26px;max-width:52em">SEDUC-AL: comparação das notas dos Editais nº 6 e nº 7. TCE-PE e TCE-SC: resultados informados pelos alunos. Mensagens do direct, sem nome. Resultado passado não garante o seu: quem decide é a banca.</p>
+</div></section>
+
+<section class="secao f-cinza"><div class="wrap duas" style="gap:48px 80px">
+  <div>
+    <h2 class="media">Do envio ao protocolo</h2>
+    <ol class="passos">
+      <li><h3>Você envia a folha e o espelho</h3><p>Não precisa transcrever nada.</p></li>
+      <li><h3>Eu respondo com a viabilidade</h3><p>Em até 2 horas: quais itens têm argumento, quais não têm e o valor.</p></li>
+      <li><h3>Você decide</h3><p>Se seguir, paga por questão, peça ou redação recorrida.</p></li>
+      <li><h3>Você recebe o texto pronto</h3><p>Antes do fim do prazo da banca, para colar no sistema.</p></li>
+    </ol>
+  </div>
+  <div>
+    <h2 class="media">O que enviar</h2>
+    <dl class="papeis">
+      <div><dt>Folha de resposta</dt><dd>A imagem do seu texto manuscrito, na área do candidato.</dd></div>
+      <div><dt>Espelho individual</dt><dd>A tela ou o PDF com a sua nota por quesito.</dd></div>
+      <div><dt>Padrão de resposta e enunciado, se tiver</dt><dd>Se faltar algum, envie o que tem. A gente avisa pelo direct.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="secao"><div class="wrap duas" style="gap:48px 80px">
+  <div>
+    <h2 class="media">Quem escreve o seu recurso</h2>
+    <p style="margin-top:16px">O meu trabalho no TCE-RJ é apontar o que está errado e provar com documento. No recurso é igual: o trecho da sua folha, o quesito do espelho e a norma, lado a lado.</p>
+    <p style="margin-top:14px">Também fui nomeado Auditor Fiscal na SEFAZ-RS e na SEFIN Manaus.</p>
+    <div class="ita"><img src="/logo-ita.png" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica">Engenharia de Infraestrutura Aeronáutica</div>
+  </div>
+  <div>
+    <h2 class="media" style="margin-bottom:14px">Dúvidas sobre recurso</h2>
+    <details class="faq" open><summary>Minha nota pode cair?</summary><p>Em mais de 6 anos, nunca vi uma nota cair por causa de recurso. A regra está no edital de cada concurso, e eu confiro a do seu na análise.</p></details>
+<details class="faq"><summary>Quanto custa?</summary><p>A análise é gratuita. O recurso é cobrado por item recorrido e o valor vem junto com a análise, antes de você decidir.</p></details>
+<details class="faq"><summary>Vale recorrer por poucos décimos?</summary><p>Pode valer. Na SEDUC-AL, um aluno saiu da eliminação por décimos. A análise mostra quanto está em jogo no seu caso.</p></details>
+<details class="faq"><summary>Atende o meu concurso?</summary><p>Sim. Qualquer concurso com prova discursiva, de qualquer banca.</p></details>
+    <div class="acoes"><a class="btn pri" href="#enviar">Enviar minha prova</a></div>
+  </div>
+</div></section>
+</main>
+<footer class="pe"><div class="wrap">
+  <div><strong>AUDITOR DISCURSIVAS</strong><p>Discursivas para concursos, da primeira linha ao recurso.</p><p><a href="mailto:contato@auditordiscursivas.com.br">contato@auditordiscursivas.com.br</a></p></div>
+  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
+  <div class="col"><a href="https://www.instagram.com/auditor_discursivas/">@auditor_discursivas</a><a href="/termos/">Termos de uso e cancelamento</a><a href="/privacidade/">Política de privacidade</a></div>
+</div></footer>
+<script src="/envio.js?v=1"></script>
+<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>
+</body>
+</html>

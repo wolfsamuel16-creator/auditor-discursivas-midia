@@ -32,7 +32,7 @@ Temas são o plano aprovado; a tarefa pode trocar um tema se o assunto ficar des
 - `carrossel/<area>-<n>.html` → 5 slides 1080×1350 + 1 story 1080×1920; `python3 render_carrossel.py carrossel/<area>-<n>.html <saida> foto.jpg` (fontes em /home/claude/carrossel/fonts — baixar Poppins/Lato do google/fonts se faltar). Modelo: `carrossel/controle-1.html` (capa navy com selo AULA GRATUITA · PDF, temas, calendário das trilhas, o que tem, prévia de conteúdo, CTA com foto).
 
 ## Publicação de cada rodada
-1. PDF → `docs/rodadas/<area>-<n>.pdf` e cópia em `docs/rodadas/<area>.pdf` (link fixo da trilha, usado pela IA do direct); linha nova no topo de `<div id="rodadas">` em docs/index.html.
+1. PDF → `docs/rodadas/<area>-<n>.pdf` e cópia em `docs/rodadas/<area>.pdf` (link fixo da trilha, usado pela IA do direct); linha nova no TOPO de RODADAS em `docs/gratis.js` (site novo desde 30/12/2026; NÃO editar docs/index.html). O início e /gratis se montam sozinhos. Aula nova: topo de AULAS, no mesmo arquivo. Depois, suba o número de `gratis.js?v=` em docs/index.html e docs/gratis/index.html.
 2. `posts/<data>-rodadas-<area>-<n>/` (slides, legenda.txt, post.json com palavra_chave) e `posts/<data>-story-rodadas-<area>-<n>/`.
 3. Metricool (blogId 7469898): carrossel 18h, story 18h15, autoPublish true.
 4. Planilha "Anúncios – controle semanal" (1niXBXQGUd0WHBea1JWwkjx4Q7Cmc-iUmtq09iZZz3A4): linha PLANEJADO — post da rodada, Mensagens, semelhantes aos seguidores (Brasil), R$ 20/dia × 5 dias, sobe no dia seguinte às 18h47.
