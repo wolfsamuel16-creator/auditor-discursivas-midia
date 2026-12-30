@@ -23,9 +23,11 @@
 //        GET /app (painel em inglês para o App Review: login Meta, Pages, Webhooks, Comments, Messages, Engagement)
 //        v5.6: o painel usa token PRÓPRIO da sessão (KV app:sess:*); NÃO mexe em meta:auth (token do robô).
 
+import { WorkerEntrypoint } from "cloudflare:workers";
+import { Conversa, telegram } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v5.10 (30/12/2026)";
+const VERSAO = "ia-meta v6.0 (30/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -36,12 +38,72 @@ const PAUSA_SEG = 60 * 60;             // v5.8: 1 h (regra do Samuel de 29/11/20
 const ESPERA_MS = 3000;                // junta mensagens mandadas em sequência
 const LOG_MAX = 80;
 
+export { Conversa };
+// v6.0: cada pessoa tem uma ficha (Durable Object CONVERSA). MODO=ouvir só registra; teste = PERMITIDOS; responder = todos.
+const ficha = (env, id, rota, corpo) => env.CONVERSA.get(env.CONVERSA.idFromName(String(id))).fetch("https://c" + rota, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...corpo, id: String(id) }) }).then(r => r.json());
+const idDe = async (env, u) => /^\d{8,}$/.test(u) ? u : env.CONVERSAS.get("id:" + String(u || "").replace(/^@/, "").toLowerCase());
+
+// Entrada PRIVADA (só por service binding, entrypoint "Historico"): responde ao ia-direct no formato da API do Inrō.
+export class Historico extends WorkerEntrypoint {
+  async fetch(req) {
+    const u = new URL(req.url), env = this.env, m = u.pathname.match(/\/contacts\/(\d+)\/messages$/);
+    if (/\/contacts\/search$/.test(u.pathname)) {
+      const user = (u.searchParams.get("query") || "").replace(/^@/, "").toLowerCase(), id = user && await idDe(env, user);
+      if (!id) return new Response("{}", { status: 404 });
+      const h = await ficha(env, id, "/historico", {});
+      if (!h.ativo || !h.hist.length) return new Response("{}", { status: 404 });
+      return Response.json({ contacts: [{ id: Number(id) > Number.MAX_SAFE_INTEGER ? id : Number(id), username: h.user || user, name: h.user || user }], pagination: { total_count: 1 } });
+    }
+    if (m) {
+      const h = await ficha(env, m[1], "/historico", {});
+      const msgs = h.hist.map((x, i) => ({ id: i + 1, content: x.de === "pessoa" && x.tipo && !["text", "story"].includes(x.tipo) ? null : x.x, message_type: x.de === "pessoa" ? (x.tipo === "ig_reel" || x.tipo === "ig_post" ? "share" : x.tipo || "text") : "text", attachment_text: x.leg || undefined, share_url: x.url || undefined, received: x.de === "pessoa", sent_from: x.de === "ia" ? "automation" : "instagram", automated: x.de === "ia", received_at: new Date(x.t).toISOString() }));
+      return Response.json({ messages: msgs.slice(-40).reverse(), pagination: { total_count: msgs.length } });
+    }
+    return new Response("{}", { status: 404 });
+  }
+}
+
+// ---------- pedidos das rotinas (envio da análise etc.) ----------
+async function enviarPedido(env, b) {
+  const id = await idDe(env, b.id || b.username);
+  if (!id) return { ok: false, motivo: "pessoa não encontrada: ela ainda não escreveu depois da troca de servidor" };
+  const { id: _i, username: _u, ...corpo } = b;
+  return ficha(env, id, "/envio", corpo);
+}
+const FERRAMENTAS = [
+  { name: "direct_enviar", description: "Envia mensagem no direct do @auditor_discursivas. tipo: recebi | analise | faltam | pago | avulso | dados. Só entrega se a pessoa escreveu nas últimas 24 h. ok=false traz o motivo. chave evita envio repetido.", inputSchema: { type: "object", properties: { username: { type: "string" }, tipo: { type: "string", enum: ["recebi", "analise", "faltam", "pago", "avulso", "dados"] }, nome: { type: "string" }, link: { type: "string" }, caso: { type: "string" }, texto: { type: "string" }, chave: { type: "string" }, dados: { type: "object", properties: { concurso: { type: "string" }, cargo: { type: "string" }, caso: { type: "string" } } } }, required: ["username", "tipo"] } },
+  { name: "direct_ler", description: "Lê as últimas mensagens da conversa e o estado (pausa, análise enviada, dados do recurso) de uma pessoa.", inputSchema: { type: "object", properties: { username: { type: "string" } }, required: ["username"] }, annotations: { readOnlyHint: true } },
+];
+async function mcp(req, env) {
+  if (req.method !== "POST") return new Response(null, { status: 405 });
+  const m = await req.json().catch(() => null); if (!m) return new Response("bad json", { status: 400 });
+  if (m.id === undefined) return new Response(null, { status: 202 });
+  const ok = result => Response.json({ jsonrpc: "2.0", id: m.id, result });
+  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.0" } });
+  if (m.method === "ping") return ok({});
+  if (m.method === "tools/list") return ok({ tools: FERRAMENTAS });
+  if (m.method === "tools/call") {
+    const a = m.params?.arguments || {}; let r;
+    if (m.params?.name === "direct_enviar") r = await enviarPedido(env, a);
+    else if (m.params?.name === "direct_ler") { const id = await idDe(env, a.username); r = id ? { ...(await ficha(env, id, "/ficha", {})), mensagens: (await ficha(env, id, "/historico", {})).hist.slice(-30) } : { ok: false, motivo: "pessoa não encontrada" }; }
+    else return Response.json({ jsonrpc: "2.0", id: m.id, error: { code: -32602, message: "ferramenta desconhecida" } });
+    return ok({ content: [{ type: "text", text: JSON.stringify(r) }], isError: r.ok === false });
+  }
+  return Response.json({ jsonrpc: "2.0", id: m.id, error: { code: -32601, message: "método desconhecido" } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
 
     setDeps({ registrar, assinarPagina });
+    if (p.startsWith("/mcp/")) return env.CHAVE_ENVIO && p.slice(5) === env.CHAVE_ENVIO ? mcp(req, env) : new Response("not found", { status: 404 });
+    if (p === "/envio" && req.method === "POST") return env.CHAVE_ENVIO && req.headers.get("x-chave") === env.CHAVE_ENVIO ? json(await enviarPedido(env, await req.json())) : new Response("forbidden", { status: 403 });
+    if (req.method === "GET" && p === "/ficha") {
+      if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
+      const id = await idDe(env, url.searchParams.get("u") || ""); return json(id ? await ficha(env, id, "/ficha", {}) : { erro: "não encontrada" });
+    }
     if (p === "/app" || p.startsWith("/app/")) return painel(req, url, p, env);
     if (req.method === "GET" && p === "/" && (req.headers.get("accept") || "").includes("text/html")) return Response.redirect(url.origin + "/app", 302);
     if (req.method === "GET" && (p === "/" || p === "/status")) {
@@ -156,8 +218,6 @@ export default {
     }
     return new Response("not found", { status: 404 });
   },
-  // Cron (a cada 5 min): fim da pausa de 1 h → lê a conversa e responde o que ficou pendente.
-  async scheduled(ev, env, ctx) { ctx.waitUntil(retomarPausadas(env)); },
 };
 
 // ---------- eventos ----------
@@ -179,223 +239,36 @@ async function processar(body, env, semSegredo) {
 }
 
 async function eventoMensagem(ev, contaId, env, semSegredo) {
-  const m = ev.message || {};
+  const m = ev.message || {}, pb = ev.postback;
   const sender = String(ev.sender?.id || ""), recipient = String(ev.recipient?.id || "");
-  const base = { t: agora(), conta: contaId, de: sender, para: recipient, standby: ev._standby || undefined, sem_segredo: semSegredo || undefined };
-
-  if (ev.read || ev.reaction || ev.postback || ev.referral) {
-    await registrar(env, { ...base, tipo: ev.read ? "lida" : ev.reaction ? "reacao" : ev.postback ? "postback" : "referral" });
-    return;
-  }
-
-  // v5.8: mensagem apagada não é resposta do Samuel nem mensagem nova.
+  const base = { t: agora(), de: sender, para: recipient, standby: ev._standby || undefined };
+  if (ev.read || ev.reaction) return;
   if (m.is_deleted) { await registrar(env, { ...base, tipo: "apagada", eco: !!m.is_echo }); return; }
-
+  const at = (m.attachments || [])[0], pl = at?.payload || {};
   if (m.is_echo) {
-    // Mensagem que SAIU do @auditor_discursivas. Pode ser: o Samuel (app do Instagram), o próprio ia-meta ou outro app (InfluenciMax).
-    const aluno = recipient;
-    // v5.10: reconhece pelo TEXTO, gravado antes do envio. Ler "enviado:<mid>" antes de ele existir deixava o "não existe" em cache no KV e a IA se pausava sozinha.
-    const nossa = m.text ? await env.CONVERSAS.get(await chaveSaida(aluno, m.text)) : null;
-    await guardarEvento(env, { campo: "messages (echo)", conta: contaId, de: contaId, para: recipient, texto: m.text || "", mid: m.mid || null });
-    const info = { ...base, tipo: "eco", mid: m.mid ? m.mid.slice(-12) : null, nossa: !!nossa, app_id: m.app_id ?? ev.app_id ?? null, chaves: Object.keys(m).join(","), len: (m.text || "").length, self: m.is_self || undefined };
-    if (nossa || m.is_self) { await registrar(env, info); return; }
-    // Espera curta: o eco pode chegar antes de o envio ser gravado.
-    await dormir(4000);
-    if (m.mid && await env.CONVERSAS.get("enviado:" + m.mid)) { info.nossa = true; await registrar(env, info); return; }
-    const humano = await ehHumano(m, env);
-    info.humano = humano;
-    if (humano) {
-      await env.CONVERSAS.put("pausa:" + aluno, JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
-      const user = await usernameDe(aluno, env);
-      if (user) await env.CONVERSAS.put("pausa-user:" + user.toLowerCase(), JSON.stringify({ desde: agora(), motivo: "samuel" }), { expirationTtl: PAUSA_SEG });
-      if (await podeResponder(aluno, env)) await env.CONVERSAS.put("retomar:" + aluno, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
-      info.pausou = true;
-    }
-    await registrar(env, info);
+    if (m.is_self) return;
+    await ficha(env, recipient, "/eco", { mid: m.mid, texto: m.text || "", anexo: at?.type || null });
+    await registrar(env, { ...base, tipo: "eco", len: (m.text || "").length });
     return;
   }
-
-  if (sender && sender !== contaId) {
-    const pausa = await env.CONVERSAS.get("pausa:" + sender);
-    await guardarEvento(env, { campo: "messages", conta: contaId, de: sender, user: await usernameDe(sender, env).catch(() => null), texto: m.text || (m.attachments ? "[" + m.attachments.map(a => a.type).join(",") + "]" : ""), mid: m.mid || null });
-    const info = { ...base, tipo: "msg_aluno", len: (m.text || "").length, anexo: m.attachments ? m.attachments.map(a => a.type).join(",") : undefined, story: m.reply_to?.story ? true : undefined, pausada: !!pausa };
-    await registrar(env, info);
-    if (ev._standby || !(await podeResponder(sender, env))) return;
-    if (pausa) { await env.CONVERSAS.put("pendente:" + sender, "1", { expirationTtl: 6 * 3600 }); return; }
-    await responder(sender, m, env);
-  }
-}
-
-// Eco de quem? Regra configurável na chave KV "meta:apps_automacao" (lista de app_id que NÃO são o Samuel, ex.: InfluenciMax).
-// Sem app_id no eco = mensagem digitada no app do Instagram = Samuel.
-async function ehHumano(m, env) {
-  const appId = m.app_id ?? null;
-  if (appId == null) return true;
-  const lista = (await env.CONVERSAS.get("meta:apps_automacao", "json")) || [];
-  return !lista.map(String).includes(String(appId));
+  if (!sender || sender === contaId || ev._standby) return;
+  const rf = ev.referral || m.referral || pb?.referral;
+  const ad = rf?.ad_id ? { id: rf.ad_id, ti: rf.ads_context_data?.ad_title || "" } : null;
+  await ficha(env, sender, "/mensagem", { mid: m.mid || pb?.mid || null, texto: m.text || "", anexo: at?.type || (m.is_unsupported ? "unsupported" : null), legenda: pl.title || "", url: pl.url || "", story: !!m.reply_to?.story, payload: pb?.payload || m.quick_reply?.payload || null, titulo: pb?.title || "", ad, so_ad: !!ad && !m.mid && !pb });
+  await guardarEvento(env, { campo: pb ? "messaging_postbacks" : "messages", conta: contaId, de: sender, texto: m.text || (at ? "[" + at.type + "]" : ""), mid: m.mid || null });
+  await registrar(env, { ...base, tipo: pb ? "botao" : ad && !m.mid ? "anuncio" : "msg_aluno", len: (m.text || "").length, anexo: at?.type, ad: ad?.id });
 }
 
 // ---------- comentários ----------
-// Campanhas no KV "meta:campanhas": [{ id, nome, palavras: [...], aula, publica, direct }]
-const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-function acharCampanha(texto, campanhas) {
-  const t = " " + norm(texto).replace(/[^A-Z0-9-]+/g, " ") + " ";
-  for (const c of campanhas) for (const w of c.palavras || []) {
-    const k = norm(w).replace(/[^A-Z0-9-]+/g, " ").trim();
-    if (k && t.includes(" " + k + " ")) return c;
-  }
-  return null;
-}
-async function eventoComentario(v, env, semSegredo) {
-  const auth = await env.CONVERSAS.get("meta:auth", "json");
-  const autor = v.from?.id, user = v.from?.username || null;
+async function eventoComentario(v, env) {
+  const auth = await env.CONVERSAS.get("meta:auth", "json"), autor = v.from?.id, user = v.from?.username || null;
   await guardarEvento(env, { campo: "comments", de: autor || null, user, texto: v.text || "", media: v.media?.id || null, comentario: v.id || null });
-  if (auth?.ig_id && autor === auth.ig_id) { await registrar(env, { t: agora(), tipo: "comentario_proprio", media: v.media?.id || null }); return; }
-  const campanhas = (await env.CONVERSAS.get("meta:campanhas", "json")) || [];
-  const c = acharCampanha(v.text, campanhas);
-  const modo = env.MODO_COMENTARIOS || "sombra";
-  const info = { t: agora(), tipo: "comentario", user, media: v.media?.id || null, len: (v.text || "").length, campanha: c?.id || null, modo, sem_segredo: semSegredo || undefined };
-  if (!c) { info.faria = "nada (sem palavra-chave)"; await registrar(env, info); return; }
-  info.faria = "resposta pública + aula " + c.id + " no direct";
-  if (modo === "responder" && auth?.page_token) {
-    // ainda não usar sem aprovação da Meta (resposta privada exige acesso avançado às mensagens)
-    const pub = await fetch(`${GRAPH}/${v.id}/replies`, { method: "POST", headers: { authorization: "Bearer " + auth.page_token, "content-type": "application/json" }, body: JSON.stringify({ message: c.publica || "Te mandei no direct! 📩" }) });
-    const priv = await fetch(`${GRAPH}/${auth.ig_id}/messages`, { method: "POST", headers: { authorization: "Bearer " + auth.page_token, "content-type": "application/json" }, body: JSON.stringify({ recipient: { comment_id: v.id }, message: { text: (c.direct || "Aqui está a sua aula gratuita:") + "\n" + c.aula } }) });
-    info.resultado = `publica ${pub.status} · direct ${priv.status}`;
-  }
-  await registrar(env, info);
+  if (!autor || autor === auth?.ig_id || v.parent_id) return;           // comentário próprio ou resposta a comentário
+  await ficha(env, autor, "/comentario", { cid: v.id, texto: v.text || "", user });
+  await registrar(env, { t: agora(), tipo: "comentario", de: autor, user, len: (v.text || "").length });
 }
 
-// ---------- quem pode receber resposta ----------
-const permitidos = env => String(env.PERMITIDOS || "").split(",").map(x => x.trim().replace(/^@/, "").toLowerCase()).filter(Boolean);
-async function podeResponder(id, env) {
-  const modo = env.MODO || "ouvir";
-  if (modo === "responder") return true;
-  if (modo !== "teste") return false;
-  const l = permitidos(env);
-  if (!l.length) return false;
-  if (l.includes(String(id))) return true;
-  const u = await usernameDe(id, env).catch(() => null);
-  return !!u && l.includes(u.toLowerCase());
-}
-
-// ---------- resposta (cérebro = ia-pausa → ia-direct, o mesmo do atendimento atual) ----------
-const TRIAGEM = "[CONTEXTO AUTOMÁTICO: TRIAGEM INTERNA. A sua resposta agora NÃO vai para a pessoa; é lida por um sistema. Ela mandou uma mensagem sem texto. Olhe no histórico o que chegou dela desde a última resposta nossa e responda com UMA palavra só, sem mais nada. SILENCIO: se o que chegou é apenas vídeo, reel ou post compartilhado que não é do perfil @auditor_discursivas e não trata de concurso, discursiva, redação ou recurso, ou cujo conteúdo não dá para saber. RESPONDER: se há foto, áudio, arquivo, post nosso, post sobre concurso ou alguma pergunta escrita dela ainda sem resposta.] Mensagem da pessoa: (sem texto)";
-const RETOMADA = "[CONTEXTO AUTOMÁTICO: RETOMADA APÓS PAUSA. O Samuel (ou a Central, a pedido dele) conversou com esta pessoa e a IA ficou pausada por 1 hora. Leia o histórico com atenção. Se a pessoa deixou alguma pergunta ou pedido sem resposta, responda agora: com continuidade, sem se apresentar de novo, sem repetir o que o Samuel já disse e sem contrariar nada do que ele combinou. Se for algo que você não sabe, diga que o Samuel responde pessoalmente. Se não houver nada pendente, responda exatamente: SEM_PENDENCIA] (sem mensagem nova da pessoa)";
-
-async function perguntar(username, mensagem, env) {
-  if (!env.CEREBRO) return { st: 0 };
-  try {
-    const r = await env.CEREBRO.fetch("https://ia-pausa/ia", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username, nome: username, mensagem, contexto: "porta" }) });
-    const d = await r.json().catch(() => ({}));
-    return { st: r.status, texto: String(d.resposta || "").trim(), humano: r.status === 409 && !!d.humano, pacote: d.pacote_liberado === "sim" };
-  } catch (e) { return { st: -1, erro: String(e).slice(0, 150) }; }
-}
-
-async function responder(alunoId, m, env) {
-  const t0 = Date.now(), marca = m.mid || String(t0);
-  await env.CONVERSAS.put("ultima:" + alunoId, marca, { expirationTtl: 3600 }).catch(() => {});
-  await dormir(ESPERA_MS);
-  const superada = async () => { const u = await env.CONVERSAS.get("ultima:" + alunoId); return !!u && u !== marca; };
-  if (await superada()) return;                         // chegou outra mensagem: a execução dela responde por todas
-  const username = await usernameDe(alunoId, env).catch(() => null);
-  const info = { t: agora(), tipo: "resposta", para: alunoId };
-  if (!username) { await registrar(env, { ...info, fim: "sem_username" }); await falhou(alunoId, env, "não achei o @"); return; }
-  const story = m.reply_to?.story ? "[respondeu a um story do perfil] " : "";
-  if (!m.text) {
-    const tri = await perguntar(username, TRIAGEM, env);
-    if (tri.st === 200 && /SILENCIO/i.test(tri.texto)) { await registrar(env, { ...info, fim: "silencio" }); return; }
-  }
-  const r = await perguntar(username, story + (m.text || ""), env);
-  info.status = r.st; info.ms = Date.now() - t0;
-  // Outra mensagem ou pausa pode ter entrado enquanto o Claude pensava.
-  if (await superada()) { await registrar(env, { ...info, fim: "superada" }); return; }
-  if (await env.CONVERSAS.get("pausa:" + alunoId)) { await env.CONVERSAS.put("pendente:" + alunoId, "1", { expirationTtl: 6 * 3600 }); await registrar(env, { ...info, fim: "pausada" }); return; }
-  if (r.st === 423) { await registrar(env, { ...info, fim: "pausada_ia_pausa" }); return; }
-  if (r.humano) { await registrar(env, { ...info, fim: "humano" }); return passarParaSamuel(alunoId, env); }
-  if (r.st !== 200 || !r.texto) { await registrar(env, { ...info, fim: "falha", erro: r.erro }); await falhou(alunoId, env, "o servidor devolveu " + r.st); return; }
-  let ok = true;
-  for (const parte of partes(r.texto, 990)) if (!(await enviar(alunoId, parte, env))) { ok = false; break; }
-  if (r.pacote) await telegramTexto(env, "📦 Pacote liberado para @" + username + ", mas o arquivo não sai por este servidor. Mande pelo direct.");
-  await registrar(env, { ...info, fim: ok ? "enviada" : "erro_envio", len: r.texto.length });
-  if (!ok) await falhou(alunoId, env, "a Meta recusou o envio");
-}
-
-// Falha: não manda texto ao aluno; avisa o Samuel no Telegram.
-async function falhou(alunoId, env, motivo) {
-  const u = await usernameDe(alunoId, env).catch(() => null);
-  await telegramTexto(env, "⚠️ A IA (servidor da Meta) não conseguiu responder" + (u ? " @" + u + ": https://ig.me/m/" + u : " um aluno") + ".\nMotivo: " + motivo + ".");
-}
-
-async function passarParaSamuel(alunoId, env) {
-  await enviar(alunoId, "Combinado! 🙌 Já avisei o Samuel, e ele te responde pessoalmente aqui no direct assim que puder.", env);
-  await env.CONVERSAS.put("pausa:" + alunoId, JSON.stringify({ desde: agora(), motivo: "pediu_samuel" }), { expirationTtl: PAUSA_SEG });
-  await env.CONVERSAS.put("retomar:" + alunoId, JSON.stringify({ em: Date.now() + PAUSA_SEG * 1000 }), { expirationTtl: 6 * 3600 });
-  await avisarSamuel(env, alunoId);
-}
-
-// Fim da pausa: só responde se a pessoa escreveu durante a pausa ("pendente:").
-async function retomarPausadas(env) {
-  const l = await env.CONVERSAS.list({ prefix: "retomar:" });
-  for (const k of l.keys) {
-    const id = k.name.slice("retomar:".length);
-    const d = await env.CONVERSAS.get(k.name, "json");
-    if (!d || d.em > Date.now()) continue;
-    if (await env.CONVERSAS.get("pausa:" + id)) continue;
-    const pend = await env.CONVERSAS.get("pendente:" + id);
-    await env.CONVERSAS.delete(k.name); await env.CONVERSAS.delete("pendente:" + id);
-    if (!pend || !(await podeResponder(id, env))) continue;
-    const username = await usernameDe(id, env).catch(() => null);
-    if (!username) continue;
-    const r = await perguntar(username, RETOMADA, env);
-    const vai = r.st === 200 && r.texto && !/SEM_PENDENCIA/.test(r.texto) && !(await env.CONVERSAS.get("pausa:" + id));
-    if (vai) for (const parte of partes(r.texto, 990)) if (!(await enviar(id, parte, env))) break;
-    await registrar(env, { t: agora(), tipo: "retomada", para: id, status: r.st, fim: vai ? "enviada" : "nada" });
-  }
-}
-
-// Aviso no celular (ntfy). Registra o status no log; se o envio JSON falhar, tenta o formato simples.
-async function avisarSamuel(env, alunoId) {
-  await avisarTelegram(env, alunoId);
-  if (!env.NTFY_TOPICO) return;
-  let st1 = 0, st2 = 0, erro = null;
-  try {
-    const r = await fetch("https://ntfy.sh/", { method: "POST", headers: { "content-type": "application/json", "user-agent": "ia-meta-auditor/1.0", ...(env.NTFY_TOKEN ? { authorization: "Bearer " + env.NTFY_TOKEN } : {}) }, body: JSON.stringify({ topic: env.NTFY_TOPICO, title: "Aluno quer falar com voce", message: "Abra o direct do @auditor_discursivas.", priority: 5 }) });
-    st1 = r.status;
-    const b1 = await r.text().catch(() => "");
-    console.log("ntfy json", st1, b1.slice(0, 300));
-    if (!r.ok) {
-      const r2 = await fetch("https://ntfy.sh/" + env.NTFY_TOPICO, { method: "POST", headers: { "Title": "Aluno quer falar com voce", "Priority": "5", "user-agent": "ia-meta-auditor/1.0", ...(env.NTFY_TOKEN ? { authorization: "Bearer " + env.NTFY_TOKEN } : {}) }, body: "Abra o direct do @auditor_discursivas." });
-      st2 = r2.status;
-      console.log("ntfy simples", st2, (await r2.text().catch(() => "")).slice(0, 300));
-    }
-  } catch (e) { erro = String(e).slice(0, 150); console.log("ntfy erro", erro); }
-  await env.CONVERSAS.put("meta:ultimo_aviso", JSON.stringify({ t: agora(), para: alunoId, status: st1, status2: st2, erro }));
-  await registrar(env, { t: agora(), tipo: "aviso_ntfy", para: alunoId, status: st1, status2: st2 || undefined, erro: erro || undefined });
-}
-
-// Aviso pelo Telegram (bot do Samuel). TG_TOKEN = token do @BotFather (SECRET). O chat é descoberto
-// sozinho na 1ª vez (o Samuel manda /start ao bot) e guardado em meta:tg_chat; TG_CHAT força um chat fixo.
-async function avisarTelegram(env, alunoId) {
-  if (!env.TG_TOKEN) return;
-  const base = "https://api.telegram.org/bot" + env.TG_TOKEN;
-  let chat = env.TG_CHAT || (await env.CONVERSAS.get("meta:tg_chat"));
-  let st = 0, erro = null;
-  try {
-    if (!chat) {
-      const u = await (await fetch(base + "/getUpdates")).json();
-      const ult = (u.result || []).reverse().find(x => x.message && x.message.chat);
-      if (ult) { chat = String(ult.message.chat.id); await env.CONVERSAS.put("meta:tg_chat", chat); }
-    }
-    if (chat) {
-      const user = await usernameDe(alunoId, env).catch(() => null);
-      const r = await fetch(base + "/sendMessage", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: chat, text: "🔔 Aluno quer falar com você" + (user ? " (@" + user + ")" : "") + ".\nAbra o direct do @auditor_discursivas." }) });
-      st = r.status;
-      console.log("telegram", st, (await r.text().catch(() => "")).slice(0, 200));
-    } else erro = "sem chat: mande /start ao bot";
-  } catch (e) { erro = String(e).slice(0, 150); }
-  await env.CONVERSAS.put("meta:ultimo_telegram", JSON.stringify({ t: agora(), para: alunoId, status: st, erro }));
-}
+const permitidos = env => String(env.PERMITIDOS || "").split(",").map(x => x.trim()).filter(Boolean);
 
 // Texto livre no Telegram do Samuel (usado pela rota /aviso). Devolve o status HTTP (0 = sem token/chat).
 async function telegramTexto(env, texto) {
@@ -417,27 +290,6 @@ function buscar(o, c, prof = 0) {
   if (o[c] != null && typeof o[c] !== "object") return o[c];
   for (const v of Object.values(o)) { const x = buscar(v, c, prof + 1); if (x != null) return x; }
   return null;
-}
-
-async function chaveSaida(alunoId, texto) {
-  const limpo = String(texto).normalize("NFC").replace(/\s+/g, " ").trim();
-  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(limpo));
-  return "saida:" + alunoId + ":" + [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function enviar(alunoId, texto, env) {
-  const auth = await env.CONVERSAS.get("meta:auth", "json");
-  if (!auth?.page_token) return null;
-  await env.CONVERSAS.put(await chaveSaida(alunoId, texto), "1", { expirationTtl: 3600 });
-  const r = await fetch(auth.envio === "ig" ? `${GRAPH}/${auth.ig_id}/messages` : `${GRAPH}/me/messages`, {
-    method: "POST",
-    headers: { authorization: "Bearer " + auth.page_token, "content-type": "application/json" },
-    body: JSON.stringify({ recipient: { id: alunoId }, message: { text: texto } }),
-  });
-  const d = await r.json().catch(() => ({}));
-  if (d.message_id) await env.CONVERSAS.put("enviado:" + d.message_id, "1", { expirationTtl: 3 * 86400 });
-  else await registrar(env, { t: agora(), tipo: "erro_envio", status: r.status, erro: JSON.stringify(d.error || {}).slice(0, 200) });
-  return d.message_id || null;
 }
 
 async function usernameDe(id, env) {
