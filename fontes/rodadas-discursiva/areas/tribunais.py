@@ -63,3 +63,66 @@ def aula():
 <p><b>Abrir:</b> “De início”, “Em primeiro lugar”. <b>Somar:</b> “Além disso”, “Ademais”. <b>Opor:</b> “Contudo”, “Por outro lado”. <b>Passar ao próximo item do caso:</b> “Quanto a...”, “Por fim,”. <b>Concluir:</b> “Portanto”, “Dessa forma”. Varie: repetir o mesmo conectivo empobrece a coesão.</p>
 </section>''',
     ]
+
+
+# ---------------------------------------------------------------------------
+# Variante TRF3 / Vunesp (criada em 30/12/2026 para a Rodada 2 de Tribunais).
+# Base: Edital NI n.º 1/2026 do TRF da 3.ª Região (Vunesp), itens 9.26 a 9.57, 11, 12 e 15,
+# lido no PDF oficial (trf3.jus.br/documentos/sege/RING_-_Concursos/2026/Editais/Edital_01_2026_completo.pdf).
+def aula_trf3():
+    return [
+'''<section class="pb"><div class="parte"><span class="eyebrow">Mini-aula · Trilha Tribunais · TRF3</span><h2>Como a discursiva do TRF3 pontua</h2><p>Os dois formatos do concurso do TRF3 (Vunesp, prova em 31/01/2027), o que o edital manda avaliar e o parágrafo que responde ao corretor.</p></div>
+<span class="eyebrow">01</span><h2 class="sec">Dois formatos, no mesmo dia da objetiva</h2>
+<p>No TRF3, a discursiva é feita no mesmo período da prova objetiva, num total de 4h30. O cargo decide o formato: o <b>Analista Judiciário</b> resolve uma <b>questão prática</b> (estudo de caso); o <b>Técnico Judiciário</b> escreve uma <b>redação</b> dissertativo-argumentativa.</p>
+<table><thead><tr><th>Regra do edital</th><th>Analista · questão prática</th><th>Técnico · redação</th></tr></thead><tbody>
+<tr><td class="k">Formato</td><td>1 questão prática, com a solução por escrito (9.26.2)</td><td>Texto dissertativo-argumentativo, em prosa, na norma-padrão (9.51)</td></tr>
+<tr><td class="k">Linhas</td><td>Até 30, “sob pena de perda de pontos” (9.26.2.2)</td><td>Sem máximo expresso; com 7 linhas ou menos, zera (9.53)</td></tr>
+<tr><td class="k">Nota</td><td>0 a 10; habilitado com 5,00 (11.1)</td><td>0 a 10; habilitado com 5,00 (12.1)</td></tr>
+<tr><td class="k">Quem é corrigido</td><td>Os mais bem classificados na objetiva, até o corte de cada cargo (9.26.2.4)</td><td>Conforme o quadro do edital para cada cargo</td></tr>
+</tbody></table>
+<div class="box nv"><span class="eyebrow">O que o edital manda avaliar no estudo de caso</span>A capacidade teórico-prática de desenvolver a proposta <b>“de forma precisa”</b>, além de clareza, coerência, objetividade, organização, análise e síntese, gramática, raciocínio, <b>fundamentação</b> e interpretação (9.38). O edital não dá peso numérico a cada critério: a nota é única, de 0 a 10.</div>
+<h3>O que zera a prova</h3>
+<p>Resposta inadequada ao caso, marca que identifique o candidato, uso de corretivo ou marca-texto, folha em branco, letra ilegível e texto definitivo fora do espaço reservado (9.40). Na redação, também zeram a fuga ao tema ou ao gênero e o texto com predomínio de cópia (9.53).</p>
+<p class="nota">Fonte: Edital NI n.º 1/2026 do TRF da 3.ª Região (Vunesp). Na redação, cotistas e PcD são habilitados com 4,00. Vista com a grade e recurso em 2 dias úteis após o resultado preliminar (15.2 e 15.8).</p>
+</section>''',
+'''<section class="pb"><span class="eyebrow">02</span><h2 class="sec">Como a Vunesp corrige a redação</h2>
+<p>A redação do Técnico é corrigida por dois examinadores (9.54.1) em quatro critérios, sem peso numérico no edital (9.52):</p>
+<table><thead><tr><th>Critério</th><th>O que avalia</th><th>O que derruba a nota</th></tr></thead><tbody>
+<tr><td class="k">A · Tema</td><td>Se o texto responde à proposta</td><td>Fuga total zera; tangenciar reduz</td></tr>
+<tr><td class="k">B · Estrutura</td><td>Tipo dissertativo-argumentativo e coerência</td><td>Narrar em vez de argumentar; tese que muda no meio</td></tr>
+<tr><td class="k">C · Expressão</td><td>Norma-padrão, registro, convenções da escrita</td><td>Desvios gramaticais; informalidade</td></tr>
+<tr><td class="k">D · Coesão</td><td>Ligação entre frases e parágrafos</td><td>Conectivo errado ou repetido; pronome sem referente</td></tr>
+</tbody></table>
+<div class="box lr"><span class="eyebrow">Três regras que pouca gente lê</span><b>1.</b> Com 20 linhas ou menos, a redação não alcança a nota máxima em C e D; com 15 ou menos, perde 1 ponto nesses critérios (9.54.4). Escreva de 25 a 30. <b>2.</b> O título não é avaliado (9.54.3). <b>3.</b> Não se exige proposta de intervenção (9.54.6): a conclusão pode fechar a tese sem “o governo deve...”.</div>
+<span class="eyebrow">03</span><h2 class="sec">Roteiro de 4 passos para a questão prática</h2>
+<div class="passo"><div class="bn">1</div><div><h4>Leia os itens antes do caso</h4>Assim você lê a narrativa já sabendo o que procurar, e marca as datas e os valores de cada item.</div></div>
+<div class="passo"><div class="bn">2</div><div><h4>Responda em uma palavra</h4>Pode ou não pode, devolve ou não devolve, procede ou não procede. Essa palavra abre o parágrafo.</div></div>
+<div class="passo"><div class="bn">3</div><div><h4>Um fundamento por ideia</h4>Artigo de lei ou tese de tribunal superior. Se não lembrar o número, cite o diploma: “a Lei do Processo Administrativo”, “o STJ, em recurso repetitivo”.</div></div>
+<div class="passo"><div class="bn">4</div><div><h4>Feche aplicando ao caso</h4>Diga o que acontece com as partes: o desconto é anulado, o servidor devolve só uma parcela, o pedido procede em parte.</div></div>
+</section>''',
+'''<section class="pb"><span class="eyebrow">04</span><h2 class="sec">O parágrafo que pontua</h2>
+<p>Na questão prática, escreva <b>um parágrafo por item</b>, na ordem do comando, sem letras (a, b, c) e ligando os parágrafos por conectivos. “De forma precisa”, como pede o edital, quer dizer: resposta, fundamento e consequência no caso, sem rodeio.</p>
+<div class="box bad"><span class="eyebrow">Assim não pontua</span>“A Administração Pública deve sempre obedecer ao princípio da legalidade e pode rever seus atos a qualquer tempo, conforme a Súmula 473 do STF.” — genérico e incompleto: ignora o prazo e o direito de defesa.</div>
+<div class="box good"><span class="eyebrow">Assim pontua</span>“A universidade podia anular a gratificação, pois a Lei n.º 9.784/1999 lhe dá cinco anos, contados do primeiro pagamento, prazo que só termina em março de 2027. Não podia, porém, cortá-la sem processo com contraditório.” — resposta, fundamento, data do caso e limite.</div>
+<h3>Na redação, a estrutura que os critérios premiam</h3>
+<table><thead><tr><th>Parágrafo</th><th>O que faz</th><th>Critério que alimenta</th></tr></thead><tbody>
+<tr><td class="k">Introdução</td><td>Situa o tema e apresenta a tese em uma frase</td><td>A · Tema</td></tr>
+<tr><td class="k">Desenvolvimento 1</td><td>Primeiro argumento, com um exemplo concreto</td><td>B · Estrutura</td></tr>
+<tr><td class="k">Desenvolvimento 2</td><td>Enfrenta a objeção mais forte</td><td>B e D · Coesão</td></tr>
+<tr><td class="k">Conclusão</td><td>Retoma a tese e mostra a consequência</td><td>B · Estrutura</td></tr>
+</tbody></table>
+<h3>Conectivos que fazem a coesão</h3>
+<p><b>Abrir:</b> “De início”, “Em primeiro lugar”. <b>Somar:</b> “Além disso”, “Ademais”. <b>Opor:</b> “Contudo”, “Por outro lado”. <b>Passar ao próximo item do caso:</b> “Quanto a...”, “Por fim,”. <b>Concluir:</b> “Portanto”, “Dessa forma”. Varie: repetir o mesmo conectivo empobrece a coesão.</p>
+</section>''',
+    ]
+
+VARIANTES = {
+    'trf3': dict(
+        PADRAO_BANCA='padrão Vunesp',
+        FORMATO_CURTO='questão prática e redação',
+        NOTA_DESCONTO=('No edital do TRF3 2026 (Vunesp), a questão prática e a redação valem de 0 a 10 pontos, com habilitação a partir de 5,00 '
+                       '(4,00 para cotistas e PcD). O edital lista os critérios, mas não dá peso numérico a cada um: o espelho acima é um modelo '
+                       'didático, e a grade oficial aparece na vista da prova. Confira sempre o edital do seu concurso.'),
+        aula=aula_trf3,
+    ),
+}

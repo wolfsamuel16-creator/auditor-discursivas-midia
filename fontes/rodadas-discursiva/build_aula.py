@@ -14,6 +14,9 @@ def load(path):
 
 C = load(sys.argv[1])
 A_ = load(ROOT / 'areas' / f'{C.AREA}.py')
+# variante da mini-aula por rodada (ex.: Tribunais 2 = TRF3/Vunesp): conteudo define VARIANTE; areas/<area>.py define VARIANTES
+if getattr(C, 'VARIANTE', None):
+    for _k, _v in A_.VARIANTES[C.VARIANTE].items(): setattr(A_, _k, _v)
 FOTO = 'data:image/jpeg;base64,' + base64.b64encode((ROOT / 'foto.jpg').read_bytes()).decode()
 CSS = (ROOT / 'base.css').read_text().replace("url('fonts/", f"url('file://{ROOT}/fonts/") + """
 .texto{border-left:3pt solid var(--lar);background:#fffdf9;padding:6pt 10pt;margin:0 0 8pt;font-size:9.6pt}
