@@ -1,0 +1,33 @@
+{
+ "publicar_em": "2026-12-30T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "D",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-12-28-recurso-comentado",
+ "gancho": "Item veio parcial? / Peça a faixa certa.",
+ "serie_cor": "recurso",
+ "montagem": {
+  "ordem": [
+   "gancho 2,5s (azul-marinho #2A3544; branco / #FF6A3D; caneta sublinha 'faixa' 0,4–0,7s)",
+   "slide_04 6s",
+   "slide_04 aproximação nos 3 argumentos 108% 3,5s",
+   "slide_02 6s",
+   "slide_02 aproximação nas faixas 108% 3,5s",
+   "slide_03 5,5s",
+   "slide_05 CTA 5s"
+  ],
+  "duracao": 30.2,
+  "enquadramento": "fundo azul-marinho #2A3544, slide centralizado, zoom lento 100→104%, capa fora, xfade 0,3 s, @auditor_discursivas fixo embaixo (branco 80%)"
+ },
+ "isAiGenerated": false,
+ "musica": {
+  "genero": "folk",
+  "faixa": "Guitars On The Dock — Lance Taber",
+  "via": "catalogo",
+  "audioId": "201296182631816",
+  "audioVolume": 100,
+  "videoVolume": 0
+ },
+ "status": "aguardando"
+}
