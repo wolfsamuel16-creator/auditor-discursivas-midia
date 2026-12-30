@@ -210,11 +210,13 @@
 
     <section class="bloco oculto" id="ofertaBox">
       <div class="oferta">
-        <h2 style="font-size:24px">Treine até a prova com o pacote</h2>
-        <p>Tudo fica nesta mesma área, com o mesmo e-mail e senha.</p>
+        <h2 style="font-size:24px" id="ofTit">Treine até a prova com o pacote</h2>
+        <p id="ofTxt">Tudo fica nesta mesma área, com o mesmo e-mail e senha.</p>
         <ul id="ofLista"></ul>
         <div class="preco" id="ofPreco">R$ 67<s>R$ 147</s></div>
-        <p style="font-size:14px;margin-bottom:16px" id="ofObs"></p>
+        <p style="font-size:14px;margin-bottom:6px" id="ofObs"></p>
+        <p style="font-size:14px;margin-bottom:6px" id="parcelaTxt"></p>
+        <p style="font-size:14px;margin-bottom:16px">7 dias para desistir, com devolução integral do valor.</p>
         <label style="color:#fff;margin-bottom:14px">Forma de pagamento <small style="color:#c9d2de">(no cartão, há acréscimo das taxas; na tela seguinte, escolha o mesmo número de parcelas)</small><select id="selForma"></select></label>
         <button class="btn pri" type="button" id="btnComprar">Comprar o pacote</button>
         <div class="msg" id="mComprar" role="status" style="margin-top:12px"></div>
@@ -236,7 +238,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=21"></script>
+<script src="/treinos.js?v=22"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -335,6 +337,11 @@ function desenhaTreino(t){
   mostrar("areaPaga", t.pago);
   mostrar("areaGratis", !t.pago);
   mostrar("ofertaBox", !t.pago);
+  { // devolutiva grátis pronta: a oferta fala do próximo passo (30/12/2026)
+    const pronta = !t.pago && (t.envios || []).some(e => e.pronta), n = C.nTemas || C.temas.length;
+    $("ofTit").textContent = pronta ? "Você já viu onde perdeu ponto. Agora treine os outros " + n + " temas" : "Treine até a prova com o pacote";
+    $("ofTxt").textContent = pronta ? "Os próximos: " + C.temas.slice(0, 3).join("; ") + ". Em cada um você recebe a devolutiva, reescreve e manda corrigir de novo." : "Tudo fica nesta mesma área, com o mesmo e-mail e senha.";
+  }
   mostrar("gratisLivre", !t.gratisUsada);
   mostrar("gratisUsada", !!t.gratisUsada);
   return desenhaLista(t.envios);
@@ -363,7 +370,10 @@ function desenhaLista(envios){
     if (e.pronta) {
       s.className = "estado pronta"; s.textContent = "Devolutiva pronta" + (e.nota ? ": nota estimada " + e.nota : "");
       const a = document.createElement("a"); a.className = "btn pri"; a.href = e.pdf; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Baixar a devolutiva";
-      li.appendChild(s); li.appendChild(a); li.appendChild(blocoAvaliacao(e));
+      li.appendChild(s); li.appendChild(a);
+      const tr = R.treinos.find(x => x.treino === ATUAL);
+      if (tr && !tr.pago) { const v = document.createElement("a"); v.className = "btn claro"; v.href = "#ofertaBox"; v.textContent = "Ver os próximos temas"; li.appendChild(v); }
+      li.appendChild(blocoAvaliacao(e));
     } else {
       if (!/^descartada/.test(e.situacao || "")) pendente = true;
       s.className = "estado espera"; s.textContent = e.situacao && !/^na fila|^corrigindo/.test(e.situacao) ? "Situação: " + e.situacao : "Em correção: fica pronta em até 2 horas";

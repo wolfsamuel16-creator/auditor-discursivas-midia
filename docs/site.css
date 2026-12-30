@@ -291,3 +291,7 @@ body .amostra .leg{color:var(--suave);font-size:17px;max-width:40em;margin:0 0 2
 .pe strong{color:#fff}.pe p{margin-top:10px;max-width:34em}
 .pe .col{display:flex;flex-direction:column}
 .pe a{color:#fff;padding:6px 0}
+
+/* página de treino: parcela e desistência (30/12/2026) */
+#comprar .parcela{font-weight:700;margin-top:4px}
+#comprar .desiste{margin-top:18px;padding-left:16px;border-left:4px solid #1F8A4C}

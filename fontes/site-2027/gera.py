@@ -5,7 +5,7 @@ treinos: migra para o modelo novo as páginas de treino que ainda estão no mode
 Listas de treinos e de PDFs NÃO ficam aqui: docs/treinos.js e docs/gratis.js."""
 import re, sys, json, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[2] / "docs"
-V = "4"
+V = "5"
 BASE = "https://auditordiscursivas.com.br"
 BEACON = """<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>"""
@@ -148,7 +148,7 @@ def inicio():
 </main>'''
     return pagina("/", "Auditor Discursivas: treino, correção e recurso de discursiva para concursos",
         "Treino de discursiva com correção em até 2 horas, recurso contra a nota com análise de viabilidade gratuita e aulas grátis em PDF. Com Samuel Wolf, auditor do TCE-RJ e engenheiro pelo ITA.",
-        corpo, scripts=f'<script src="/treinos.js?v=20"></script>\n<script src="/gratis.js?v={V}"></script>\n<script src="/depoimentos.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
+        corpo, scripts=f'<script src="/treinos.js?v=22"></script>\n<script src="/gratis.js?v={V}"></script>\n<script src="/depoimentos.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ envio de documentos (formulário único de /recurso e /enviar)
 BANCAS = "".join(f"<option>{b}</option>" for b in "Cebraspe|FGV|FCC|Vunesp|Instituto AOCP|Fundatec|IBFC|Cesgranrio|IBAM|Outra".split("|"))
@@ -374,7 +374,7 @@ def treino(slug, T):
     cab = s[:s.index('<link rel="icon"')]
     if "canonical" not in cab: cab += f'<link rel="canonical" href="{BASE}/{slug}/">\n'
     js = s[s.index('<script src="/treinos.js'):]
-    js = re.sub(r"/treinos\.js\?v=\d+", "/treinos.js?v=20", js)
+    js = re.sub(r"/treinos\.js\?v=\d+", "/treinos.js?v=22", js)
     js = js.replace("</script>\n<!-- Cloudflare", f'</script>\n<script src="/site.js?v={V}"></script>\n<!-- Cloudflare', 1); assert "/site.js" in js
     conc = um(r'(<p class="concurso"[^>]*>.*?</p>)', s); conc_id = ' id="concursoLinha"' if 'id="concursoLinha"' in conc else ""
     conc_t = re.sub(r"<[^>]+>", "", conc)

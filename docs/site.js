@@ -97,7 +97,7 @@
   }
   function iniciaResultados() {
     if (typeof RESULTADOS === "undefined") return;
-    [["falasInicio", "inicio"], ["falasRecurso", "recurso"]].forEach(function (p) {
+    [["falasInicio", "inicio"], ["falasRecurso", "recurso"], ["falasTreino", "inicio"]].forEach(function (p) {
       var c = $(p[0]); if (c) RESULTADOS.forEach(function (r) { r.falas.forEach(function (f) { if (f[p[1]]) c.appendChild(fala(f, r, true)); }); });
     });
     var l = $("listaResultados"); if (!l) return;

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=5">
 </head>
 <body>
 
@@ -158,6 +158,8 @@
       <p>Treino de Redação CBM-PE. O material é liberado assim que o pagamento é aprovado.</p>
       <div class="preco"><span class="por" id="precoPor">R$ 147</span></div>
       <p id="precoObs">Pix, ou cartão em até 12x com acréscimo das taxas.</p>
+      <p id="parcelaTxt" class="parcela"></p>
+      <p class="desiste"><b>7 dias para desistir.</b> Se o treino não for para você, peça o cancelamento em até 7 dias da compra e receba o valor de volta, integral.</p>
     </div>
     <div>
       <form id="fComprar" novalidate>
@@ -171,6 +173,13 @@
         </form>
       <p class="depois" style="margin-top:16px">Pagamento aprovado, você volta direto para a sua área do aluno, com o material liberado. Depois, é só entrar com o seu e-mail e senha. Já tem conta? <a href="/entrar/?treino=CBMPE">Entre</a> e compre pela sua área. <a href="/termos/">Termos de uso e cancelamento</a>.</p>
     </div>
+  </div></section>
+
+  <section class="secao f-navy" id="provas"><div class="wrap">
+    <h2>Quem já recorreu com o Samuel</h2>
+    <p class="intro">Falas de alunos do recurso contra a nota, não do treino. O corretor do treino foi montado com a experiência desses recursos.</p>
+    <div class="tres" id="falasTreino"></div>
+    <p style="margin-top:26px"><a class="link" href="/resultados/">Ver todos os resultados</a></p>
   </div></section>
 
   <section class="secao" id="quem"><div class="wrap duas" style="gap:48px 80px">
@@ -231,7 +240,7 @@
   <a class="btn pri" href="/cadastro/?treino=CBMPE">Correção grátis</a>
 </div>
 
-<script src="/treinos.js?v=21"></script>
+<script src="/treinos.js?v=22"></script>
 <script>
 const TREINO = "CBMPE";
 const AREA = "/aluno/?treino=" + TREINO;
@@ -291,7 +300,8 @@ $("fLiberar").addEventListener("submit", async ev => {
   b.disabled = false; b.textContent = "Conferir e abrir minha área";
 });
 </script>
-<script src="/site.js?v=4"></script>
+<script src="/depoimentos.js?v=4"></script>
+<script src="/site.js?v=5"></script>
 <!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>
 </body>

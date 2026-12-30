@@ -209,6 +209,8 @@ function montaFormas(sel, base) {
   add("pix", "Pix: " + reais(base));
   for (let n = 1; n <= 12; n++) { const k = cartao(base, n); add(String(n), n === 1 ? "Cartão em 1x: " + reais(k.total) : "Cartão em " + n + "x de " + reais(k.parcela) + " (total " + reais(k.total) + ")"); }
   if (antes) sel.value = antes;
+  const pt = document.getElementById("parcelaTxt"); // parcela à vista, junto do preço (30/12/2026)
+  if (pt) pt.textContent = "No cartão: 12x de " + reais(cartao(base, 12).parcela) + ".";
 }
 function formaEscolhida(sel) { return sel.value === "pix" ? { forma: "pix" } : { forma: "cartao", parcelas: Number(sel.value) }; }
 
