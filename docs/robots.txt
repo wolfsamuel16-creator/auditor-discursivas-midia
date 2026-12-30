@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /aluno/
+Disallow: /pagar/
+Sitemap: https://auditordiscursivas.com.br/sitemap.xml

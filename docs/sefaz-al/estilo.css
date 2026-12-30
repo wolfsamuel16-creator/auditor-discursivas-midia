@@ -1,14 +1,14 @@
-/* Treino de Discursiva SEFAZ-AL · estilo compartilhado (página, teste grátis, área do aluno) */
+/* Estilo de cadastro, entrar, aluno e pagar (ajustado à identidade 2027 em 30/12/2026). O resto do site usa /site.css. */
 :root{
-  --navy:#2A3544; --tinta:#1F2835; --laranja:#F04E23; --laranja-esc:#C93A14;
-  --creme:#F6F2EC; --papel:#FFFDF8; --pauta:#D9E1EA; --linha:#E4DDD2; --suave:#5B6676;
+  --navy:#2A3544; --tinta:#1F2835; --laranja:#F04E23; --laranja-esc:#B8330E;
+  --creme:#FCFBF7; --papel:#FFFDF8; --pauta:#D9E1EA; --linha:#E4DDD2; --suave:#5B6676;
   --verde:#1F7A47; --erro:#B42318;
-  --r:14px;
+  --r:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--creme);color:var(--tinta);font:17px/1.6 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--creme);color:var(--tinta);font:17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--laranja-esc)}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
 img{max-width:100%;display:block}
@@ -33,9 +33,9 @@ p+p{margin-top:10px}
 
 /* botões */
 .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:0;cursor:pointer;
-  font-family:Poppins,sans-serif;font-weight:700;font-size:16px;line-height:1.25;border-radius:12px;padding:15px 22px;min-height:54px}
-.btn small{font-family:Lato,sans-serif;font-weight:400;font-size:13px;opacity:.88;margin-top:3px}
-.btn.pri{background:var(--laranja);color:#fff}
+  font-family:Poppins,sans-serif;font-weight:700;font-size:16px;line-height:1.25;border-radius:6px;padding:15px 22px;min-height:54px}
+.btn small{font-family:Poppins,sans-serif;font-weight:400;font-size:13px;opacity:.88;margin-top:3px}
+.btn.pri{background:#CF3B12;color:#fff}
 .btn.pri:hover{background:var(--laranja-esc)}
 .btn.contorno{background:transparent;color:inherit;border:2px solid currentColor}
 .btn.claro{background:#fff;color:var(--navy);border:2px solid var(--navy)}
@@ -55,7 +55,7 @@ p+p{margin-top:10px}
 form{display:grid;gap:16px}
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
 label small{font-weight:400;color:var(--suave)}
-input[type=text],input[type=email],input[type=password],select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #D6CCBD;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
+input[type=text],input[type=email],input[type=password],select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #6B7484;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
 input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,78,35,.18)}
 .arquivo{border:2px dashed #CDBFAE;border-radius:12px;padding:22px 16px;text-align:center;background:#fff;cursor:pointer;display:block;font-weight:400}
 .arquivo:focus-within{border-color:var(--laranja)}

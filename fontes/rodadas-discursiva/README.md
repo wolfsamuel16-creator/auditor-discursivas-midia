@@ -32,7 +32,7 @@ Temas são o plano aprovado; a tarefa pode trocar um tema se o assunto ficar des
 - `carrossel/<area>-<n>.html` → 5 slides 1080×1350 + 1 story 1080×1920; `python3 render_carrossel.py carrossel/<area>-<n>.html <saida> foto.jpg` (fontes em /home/claude/carrossel/fonts — baixar Poppins/Lato do google/fonts se faltar). Modelo: `carrossel/controle-1.html` (capa navy com selo AULA GRATUITA · PDF, temas, calendário das trilhas, o que tem, prévia de conteúdo, CTA com foto).
 
 ## Publicação de cada rodada
-1. PDF → `docs/rodadas/<area>-<n>.pdf` e cópia em `docs/rodadas/<area>.pdf` (link fixo da trilha, usado pela IA do direct); linha nova no topo de `<div id="rodadas">` em docs/index.html.
+1. PDF → `docs/rodadas/<area>-<n>.pdf` e cópia em `docs/rodadas/<area>.pdf` (link fixo da trilha, usado pela IA do direct); linha nova no TOPO de RODADAS em `docs/gratis.js` (site novo desde 30/12/2026; NÃO editar docs/index.html). O início e /gratis se montam sozinhos. Aula nova: topo de AULAS, no mesmo arquivo. Depois, suba o número de `gratis.js?v=` em docs/index.html e docs/gratis/index.html.
 2. `posts/<data>-rodadas-<area>-<n>/` (slides, legenda.txt, post.json com palavra_chave) e `posts/<data>-story-rodadas-<area>-<n>/`.
 3. Metricool (blogId 7469898): carrossel 18h, story 18h15, autoPublish true.
 4. Planilha "Anúncios – controle semanal" (1niXBXQGUd0WHBea1JWwkjx4Q7Cmc-iUmtq09iZZz3A4): linha PLANEJADO — post da rodada, Mensagens, semelhantes aos seguidores (Brasil), R$ 20/dia × 5 dias, sobe no dia seguinte às 18h47.
@@ -61,7 +61,7 @@ Exceção da Rodada 1: anúncio sobe seg 16/11 18h47 (a semana 09–15/11 já es
 | 5 | 11/12/2026 | Controle | 2 | Transparência (LAI + LRF) · LRF: despesa com pessoal (caso de município) e limitação de empenho — publicada 19h30 (story 19h45) e Reel 12/12 13h30, por causa de outros posts no horário |
 | 6 | 18/12/2026 | Fiscal | 2 | Transação tributária (caso com as contas do art. 11 da Lei 13.988/2020) · Conformidade cooperativa (LC 225/2026: Confia e devedor contumaz) — carrossel 18h (story 18h15) e Reel 19/12 13h30, por causa do Reel das 12h |
 | 7 | 28/12/2026 (seg, Natal) | Policial | 2 | Integração das forças contra o crime organizado (Susp + Lei Antifacção) · Saúde mental do policial como dever institucional — carrossel 18h (story 18h15) e Reel 29/12 13h30, por causa do Reel das 12h |
-| 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | a pesquisar |
+| 8 | 04/01/2027 (seg, Ano-Novo) | Tribunais | 2 | Foco TRF3 (Vunesp): anulação de vantagem e reposição ao erário (questão prática) · Linguagem simples e acesso à Justiça (redação) — carrossel 18h (story 18h15) e Reel 05/01 12h |
 | 9 | 08/01/2027 | Controle | 3 | |
 | 10 | 15/01/2027 | Fiscal | 3 | |
 | 11 | 22/01/2027 | Policial | 3 | |
@@ -101,3 +101,11 @@ Cada rodada ganha UM anúncio de 10 dias, cerca de R$ 150 no total, com o carros
 - Tema 2: redação sobre a saúde mental do policial como dever institucional. Fundamentos: Anuário FBSP 2026 (110 suicídios de policiais em 2025, 126 em 2024 — Jornal de Brasília 29/7/2026 e Revista Oeste 27/7/2026); Lei 14.531/2023, que incluiu o art. 42-A na Lei 13.675/2018 (Pró-Vida: diretrizes de prevenção da violência autoprovocada e do suicídio, atendimento não compulsório, discrição, acompanhamento psicológico regular, prevenção primária/secundária/terciária). Os números de policiais mortos em confronto em 2025 divergem entre as reportagens: não usados.
 - Arte: kit fontes/identidade, série aula (carrossel/policial-2.py). Reel: carrossel/policial-2-reel.py (fundo verde-lousa #0F4A3C, gancho "Crime organizado na redação: o que a banca quer ver?" 3,5 s → 04 → 03 → 02 → 05, 28 s).
 - Modelo mais recente: carrossel/policial-2.py (identidade 2027).
+
+## Tribunais 2 (Rodada 8, 04/01/2027) — foco TRF3 (Vunesp)
+- Escolha: concursos de tribunal mais próximos em concursos.md = TRT-8 (17/01, FCC), TRT-4 e TRF3 (ambos 31/01). A Rodada 1 já foi TRT/FCC; pela alternância TRT → TRE → TRF e por não haver TRE com prova próxima, a Rodada 2 foi para o **TRF3** (Vunesp): Analista = 1 questão prática (até 30 l., 0–10, mín. 5,00); Técnico = redação dissertativo-argumentativa (critérios A tema, B estrutura, C expressão, D coesão; ≤ 20 l. não alcança nota máxima em C e D; sem proposta de intervenção). Fonte: Edital NI 1/2026 do TRF3 (PDF oficial no trf3.jus.br), itens 9.26–9.57, 11, 12 e 15.
+- Mini-aula: variante `trf3` em areas/tribunais.py (`VARIANTES`), ligada por `VARIANTE = 'trf3'` no conteudo. `build_aula.py` aplica a variante (30/12/2026); sem VARIANTE, nada muda.
+- Tema 1 (questão prática, Direito Administrativo do edital: Lei 8.112 e Lei 9.784): servidor de universidade federal com gratificação paga por erro de interpretação desde mar./2022 + adicional de férias em dobro por falha do sistema; ofício de 10/11/2026 cancela e desconta tudo em parcela única. Fundamentos conferidos: Lei 9.784, arts. 2.º, 53, 54 e §§ 1.º e 2.º (Planalto); Lei 8.112, art. 46 e §§ 1.º e 2.º (Planalto, compilado, redação MP 2.225-45/2001); STF Tema 138 (Damásio; RE 594.296, julgado em 21/9/2011); STJ Temas 531 (REsp 1.244.182/PB) e 1.009 (REsp 1.769.306/AL) — Dizer o Direito e Damásio. Modulação do Tema 1.009 não conferida: não usada.
+- Tema 2 (redação): linguagem simples no Judiciário — Lei 15.263/2025, arts. 1.º, 4.º e 5.º (Planalto).
+- Arte: carrossel/tribunais-2.py (kit identidade, série aula). Reel: carrossel/tribunais-2-reel.py (gancho "Pagaram a mais ao servidor: ele tem de devolver?" 3,5 s → 04 → 03 → 02 → 05, 28 s).
+- Próxima de Tribunais (Rodada 12, 29/01): TRE (eleitoral) ou TRT, conforme concursos.md.
