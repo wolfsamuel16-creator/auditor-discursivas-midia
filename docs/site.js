@@ -127,6 +127,11 @@
     var h = document.querySelector(".amostra h3"); if (h) h.textContent = "Abra uma correção por dentro";
   }
   if (matchMedia("(min-width:760px)").matches) [].forEach.call(document.querySelectorAll(".sumario details.lista"), function (d) { d.open = true; });
+  (function () { // abertura do treino: dias até a prova
+    var f = $("faltam"), t = document.querySelector(".t-topo .fatos"), m = f && t && /Prova[^:]*:\s*(\d\d)\/(\d\d)\/(\d{4})/.exec(t.textContent); if (!m) return;
+    var h = new Date(); h.setHours(0, 0, 0, 0); var d = Math.round((new Date(+m[3], m[2] - 1, +m[1]) - h) / 864e5);
+    if (d > 0) { f.textContent = d === 1 ? "A prova é amanhã" : "Faltam " + d + " dias para a prova"; f.hidden = false; }
+  })();
   if ($("fixo")) document.body.classList.add("com-fixo");
   iniciaTreinos(); iniciaGratis(); iniciaResultados(); iniciaAmostra();
 })();

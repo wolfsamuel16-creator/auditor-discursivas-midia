@@ -5,7 +5,7 @@ treinos: migra para o modelo novo as páginas de treino que ainda estão no mode
 Listas de treinos e de PDFs NÃO ficam aqui: docs/treinos.js e docs/gratis.js."""
 import re, sys, json, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[2] / "docs"
-V = "3"
+V = "4"
 BASE = "https://auditordiscursivas.com.br"
 BEACON = """<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>"""
@@ -341,20 +341,18 @@ def nao_achei():
 
 # ------------------------------------------------------------------ treinos
 SLUGS = {"sefaz-al": "SEFAZ-AL", "camara": "CAMARA", "trts": "TRTS", "tjpb": "TJPB", "pm-pe": "PM-PE", "pmsp": "PMSP", "cbmpe": "CBMPE", "pc-pe": "PC-PE", "rfbauditor": "RFBAUDITOR", "rfbanalista": "RFBANALISTA", "controle": "CONTROLE"}
-# nota da devolutiva de demonstração (docs/<slug>/amostra/1.jpg) e o que mais pesou nela
-PLACA = {
- "camara": ("7,31", "15", "A imunidade formal está perfeita. O que pesou foi a imunidade material sem o nexo com o mandato."),
- "controle": ("2,70", "20", "O texto usou 60% como limite do Executivo. Isso derrubou o item a e a conclusão."),
- "sefaz-al": ("5,97", "10", "O produto X está impecável. No Y, o texto chamou de omissão de saídas o que é omissão de entradas."),
- "pc-pe": ("19,75", "30", "O primeiro aspecto está ótimo, mas a receptação, centro do tema, ficou em duas frases."),
- "pm-pe": ("24,50", "40", "São 13 linhas, abaixo do mínimo de 15, e os desafios da prevenção não aparecem."),
- "trts": ("2,34", "10", "O texto fala do aquecimento global em geral e sai do recorte. Tem 15 linhas, e o edital pede 20."),
- "tjpb": ("10,50", "40", "A monitoração eletrônica, pedida no item c, ficou de fora, e o item b usa uma pena antiga."),
- "pmsp": ("8,00", "40", "Fala da violência escolar em geral e não responde se a lei do bullying basta. Tem só 11 linhas."),
- "cbmpe": ("8,40", "30", "Fala do trânsito em geral, e não dos motociclistas. Tem só 9 linhas."),
- "rfbanalista": ("9,00", "30", "O texto usou o prazo antigo de 30 dias corridos. A regra atual é de 20 dias úteis."),
- "rfbauditor": ("11,17", "30", "Prazos trocados, um item incompleto e 15 linhas onde o edital pede 20."),
-}
+# abertura do treino: o que a pessoa leva (Samuel, 30/12/2026: a nota do exemplo saiu do topo). A linha "faltam X dias" é do site.js, pela data em "Prova:".
+def placa(n, com_data=True):
+    return f'''<div class="placa">
+    <p class="n">{n}{CIRCULO}</p>
+    <p class="de">temas inéditos para treinar{" até a prova" if com_data else ""}</p>
+    <ul>
+      <li>{n} correções, cada uma em até 2 horas</li>
+      <li>{n} reescritas, também corrigidas</li>
+      <li>A 1ª correção é grátis, sem cartão</li>
+    </ul>
+    <p class="faltam" id="faltam" hidden></p>
+  </div>'''
 def catalogo():
     js = "const fs=require('fs');const T=new Function('location','localStorage','history','document',fs.readFileSync(process.argv[1],'utf8')+';return TREINOS')({search:'',href:'https://a.b/'},{getItem(){},setItem(){}},{},{});console.log(JSON.stringify(T))"
     return json.loads(subprocess.check_output(["node", "-e", js, str(R / "treinos.js")]))
@@ -409,7 +407,6 @@ def treino(slug, T):
     alu, k = re.subn(r'<h3>(Paguei pelo direct)</h3>(.*?</form>)', r'<details class="lista"><summary><b>\1</b></summary>\2</details>', alu, flags=re.S); assert k == 1, slug
     rod = um(r'<footer class="rodape">(.*?)<br>', s)
     assert temas.count('<li>') >= n, slug
-    nota, de, peso = PLACA[slug]
     desc = "R$ 50" if "R$ 50" in t["recurso"] else "Sim"
     linhas = [("Temas inéditos", "1", n), ("Correções completas", "1", n), ("Reescritas corrigidas", "Não", n), ("Aula", "Mini-aula do tema", "Completa"), ("Desconto no recurso", "Não", desc)]
     tab = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td class="pac">{c}</td></tr>\n' for a, b, c in linhas)
@@ -427,11 +424,7 @@ def treino(slug, T):
     <div class="acoes"><a class="btn pri" href="/cadastro/?treino={cod}">Fazer a correção grátis</a><a class="link" href="#pacote">Ver o pacote</a></div>
     <p class="fatos">{fatos}</p>
   </div>
-  <div class="placa">
-    <p class="n">{nota}{CIRCULO}</p>
-    <p class="de">de {de}. A nota de um texto de exemplo na nossa correção.</p>
-    <p>{peso} <a href="#devolutiva"><b>Veja por dentro</b></a></p>
-  </div>
+  {placa(n, "prova " in t["sub"])}
 </div></section>
 
 <main>

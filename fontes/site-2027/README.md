@@ -1,6 +1,6 @@
 # Site 2027 (no ar desde 30/12/2026)
-- Treino novo: entrada em `docs/treinos.js` (com `area`, `nome`, `conteudo`; a data sai de "prova dd/mm/aaaa" no `sub`). A lista do início se monta sozinha, por data. Página: copie `docs/camara/index.html` (modelo novo) e troque os textos, a nota de exemplo do topo e a tabela.
-- Página feita no modelo ANTIGO: acrescente o slug em SLUGS e PLACA de `gera.py` e rode `python3 fontes/site-2027/gera.py treinos`. As já migradas são puladas.
+- Treino novo: entrada em `docs/treinos.js` (com `area`, `nome`, `conteudo`; a data sai de "prova dd/mm/aaaa" no `sub`). A lista do início se monta sozinha, por data. Página: copie `docs/camara/index.html` (modelo novo) e troque os textos, o quadro do topo (número de temas) e a tabela.
+- Página feita no modelo ANTIGO: acrescente o slug em SLUGS de `gera.py` e rode `python3 fontes/site-2027/gera.py treinos`. As já migradas são puladas.
 - Rodada ou aula gratuita nova: só `docs/gratis.js`.
 - Resultado de recurso ou depoimento novo: só `docs/depoimentos.js` (alimenta /resultados, o início e /recurso). Regras no topo do arquivo.
 - Textos do início, /recurso, /enviar, /gratis, /termos, /privacidade e 404: edite `gera.py` e rode `gera.py paginas`.
