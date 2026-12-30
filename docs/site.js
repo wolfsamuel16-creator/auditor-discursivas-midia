@@ -88,6 +88,29 @@
     desenha();
   }
 
+  // ---------- resultados e depoimentos (depoimentos.js) ----------
+  function fala(f, r, comConcurso) {
+    var fg = el("figure", "fala"); if (f.g) fg.appendChild(el("p", "ganho", f.g));
+    fg.appendChild(el("blockquote", "", "“" + f.t + "”"));
+    var leg = f.nota || (comConcurso ? "Recurso " + r.concurso + ", " + r.banca : ""); if (leg) fg.appendChild(el("figcaption", "nota", leg));
+    return fg;
+  }
+  function iniciaResultados() {
+    if (typeof RESULTADOS === "undefined") return;
+    [["falasInicio", "inicio"], ["falasRecurso", "recurso"]].forEach(function (p) {
+      var c = $(p[0]); if (c) RESULTADOS.forEach(function (r) { r.falas.forEach(function (f) { if (f[p[1]]) c.appendChild(fala(f, r, true)); }); });
+    });
+    var l = $("listaResultados"); if (!l) return;
+    RESULTADOS.forEach(function (r) {
+      var s = el("section", "caso"), a = el("div", "caso-n"), b = el("div", "caso-f");
+      s.id = limpo(r.concurso).replace(/[^a-z0-9]+/g, "-");
+      a.appendChild(el("h2", "", r.concurso)); a.appendChild(el("p", "nota", r.banca + ", " + r.quando)); a.appendChild(el("p", "n", r.numero));
+      a.appendChild(el("p", "", r.resumo)); a.appendChild(el("p", "nota", r.fonte));
+      r.falas.forEach(function (f) { b.appendChild(fala(f, r)); });
+      s.appendChild(a); s.appendChild(b); l.appendChild(s);
+    });
+  }
+
   // ---------- exemplo de devolutiva em abas ----------
   function iniciaAmostra() {
     var fitas = document.querySelector(".amostra .fitas"); if (!fitas) return;
@@ -105,5 +128,5 @@
   }
   if (matchMedia("(min-width:760px)").matches) [].forEach.call(document.querySelectorAll(".sumario details.lista"), function (d) { d.open = true; });
   if ($("fixo")) document.body.classList.add("com-fixo");
-  iniciaTreinos(); iniciaGratis(); iniciaAmostra();
+  iniciaTreinos(); iniciaGratis(); iniciaResultados(); iniciaAmostra();
 })();

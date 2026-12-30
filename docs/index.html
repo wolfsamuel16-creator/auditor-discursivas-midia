@@ -14,12 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 <header class="cabeca"><div class="wrap">
   <a class="marca" href="/">AUDITOR DISCURSIVAS</a>
-  <nav aria-label="Principal"><a href="/#treinos">Treinos</a><a href="/recurso/">Recurso</a><a href="/gratis/">Grátis</a><a href="/recurso/#resultados">Resultados</a></nav>
+  <nav aria-label="Principal"><a href="/#treinos">Treinos</a><a href="/recurso/">Recurso</a><a href="/gratis/">Grátis</a><a href="/resultados/">Resultados</a></nav>
   <a class="entrar" href="/entrar/">Entrar</a>
 </div></header>
 <!-- COMO MANTER (30/12/2026): treino novo → docs/treinos.js (a lista daqui se monta sozinha) · rodada ou aula nova → docs/gratis.js · textos → fontes/site-2027/gera.py.
@@ -71,10 +71,9 @@
       <p class="nota">Ganhos de 0,2 a 3,4 pontos. No concurso, 793 de 3.132 candidatos subiram. Fonte: Editais nº 6 e nº 7 da SEDUC-AL (Cebraspe). Nem todo recurso é aceito, por isso a análise vem antes.</p>
     </div>
     <div class="falas">
-      <blockquote>“O recurso foi muito bem estruturado, fui bem orientado. A análise foi minuciosamente colocada.”</blockquote>
-      <blockquote>“Consegui ser aprovada na discursiva! […] Minha pontuação passou de 7,5 para 13.”</blockquote>
-      <p class="nota">Mensagens de alunos da SEDUC-AL e do TCE-PE no direct, sem nome.</p>
-      <div><a class="btn claro" href="/recurso/">Quero a análise gratuita</a></div>
+      <div class="falas" id="falasInicio"></div>
+      <p class="nota">Mensagens reais de alunos, sem nome.</p>
+      <div class="acoes" style="margin-top:0"><a class="btn claro" href="/recurso/">Quero a análise gratuita</a><a class="link" href="/resultados/" style="color:#fff">Ver todos os depoimentos</a></div>
     </div>
   </div>
 </div></section>
@@ -88,7 +87,7 @@
 
 <section class="secao" id="samuel"><div class="wrap duas" style="gap:48px 80px">
   <div>
-    <img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy">
+    <div class="sobre-fotos"><img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy"><div class="ita"><img src="/logo-ita.png" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica">Engenharia de Infraestrutura Aeronáutica</div></div>
     <h2 class="media" style="margin-top:24px">Quem corrige e recorre</h2>
     <p style="margin-top:14px">Sou Samuel Wolf, Engenheiro de Infraestrutura Aeronáutica pelo ITA e Auditor de Controle Externo do TCE-RJ. Também fui nomeado Auditor Fiscal na SEFAZ-RS e na SEFIN Manaus.</p>
     <p style="margin-top:14px">Passei por discursivas de controle e de fisco como candidato. Há mais de 6 anos trabalho com elas do outro lado: comparo folha com espelho e escrevo recursos, com centenas deles deferidos.</p>
@@ -104,12 +103,13 @@
 </main>
 <footer class="pe"><div class="wrap">
   <div><strong>AUDITOR DISCURSIVAS</strong><p>Discursivas para concursos, da primeira linha ao recurso.</p><p><a href="mailto:contato@auditordiscursivas.com.br">contato@auditordiscursivas.com.br</a></p></div>
-  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
+  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/resultados/">Resultados e depoimentos</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
   <div class="col"><a href="https://www.instagram.com/auditor_discursivas/">@auditor_discursivas</a><a href="/termos/">Termos de uso e cancelamento</a><a href="/privacidade/">Política de privacidade</a></div>
 </div></footer>
 <script src="/treinos.js?v=20"></script>
-<script src="/gratis.js?v=1"></script>
-<script src="/site.js?v=1"></script>
+<script src="/gratis.js?v=2"></script>
+<script src="/depoimentos.js?v=2"></script>
+<script src="/site.js?v=2"></script>
 <!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>
 </body>

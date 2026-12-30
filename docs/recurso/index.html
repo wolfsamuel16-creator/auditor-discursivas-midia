@@ -14,12 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 <header class="cabeca"><div class="wrap">
   <a class="marca" href="/">AUDITOR DISCURSIVAS</a>
-  <nav aria-label="Principal"><a href="/#treinos">Treinos</a><a href="/recurso/" aria-current="page">Recurso</a><a href="/gratis/">Grátis</a><a href="/recurso/#resultados">Resultados</a></nav>
+  <nav aria-label="Principal"><a href="/#treinos">Treinos</a><a href="/recurso/" aria-current="page">Recurso</a><a href="/gratis/">Grátis</a><a href="/resultados/">Resultados</a></nav>
   <a class="entrar" href="/entrar/">Entrar</a>
 </div></header>
 <main>
@@ -69,12 +69,10 @@
     <div><h3>TCE-PE, FGV</h3><p class="n">+23</p><p>Pontos somados por 5 alunos. O maior ganho foi de 5,5, com aprovação na discursiva. Outro chegou à nota máxima.</p></div>
     <div><h3>TCE-SC, FGV</h3><p class="n">14 alunos</p><p>Ganharam pontos na discursiva com o recurso. O maior ganho também foi de 5,5.</p></div>
   </div>
-  <div class="tres">
-    <blockquote>“Conseguimos os 4 pontos pedidos e eu subi a classificação. […] Fui da posição 24 para a posição 15.”</blockquote>
-    <blockquote>“Achei bem construído e estruturado. Ademais, o atendimento foi rápido e atencioso.”</blockquote>
-    <blockquote>“O recurso foi muito bem estruturado, fui bem orientado.”</blockquote>
+  <div class="tres" id="falasRecurso">
   </div>
   <p class="nota" style="margin-top:26px;max-width:52em">SEDUC-AL: comparação das notas dos Editais nº 6 e nº 7. TCE-PE e TCE-SC: resultados informados pelos alunos. Mensagens do direct, sem nome. Resultado passado não garante o seu: quem decide é a banca.</p>
+  <div class="acoes"><a class="btn claro" href="/resultados/">Ver todos os resultados e depoimentos</a></div>
 </div></section>
 
 <section class="secao f-cinza"><div class="wrap duas" style="gap:48px 80px">
@@ -83,7 +81,7 @@
     <ol class="passos">
       <li><h3>Você envia a folha e o espelho</h3><p>Não precisa transcrever nada.</p></li>
       <li><h3>Eu respondo com a viabilidade</h3><p>Em até 2 horas: quais itens têm argumento, quais não têm e o valor.</p></li>
-      <li><h3>Você decide</h3><p>Se seguir, paga por questão, peça ou redação recorrida.</p></li>
+      <li><h3>Você decide</h3><p>Se seguir, paga por texto recorrido: questão, redação ou peça.</p></li>
       <li><h3>Você recebe o texto pronto</h3><p>Antes do fim do prazo da banca, para colar no sistema.</p></li>
     </ol>
   </div>
@@ -107,7 +105,7 @@
   <div>
     <h2 class="media" style="margin-bottom:14px">Dúvidas sobre recurso</h2>
     <details class="faq" open><summary>Minha nota pode cair?</summary><p>Em mais de 6 anos, nunca vi uma nota cair por causa de recurso. A regra está no edital de cada concurso, e eu confiro a do seu na análise.</p></details>
-<details class="faq"><summary>Quanto custa?</summary><p>A análise é gratuita. O recurso é cobrado por item recorrido e o valor vem junto com a análise, antes de você decidir.</p></details>
+<details class="faq"><summary>Quanto custa?</summary><p>A análise é gratuita. O recurso é cobrado por texto da prova (questão, redação ou peça), não por item, e o valor vem junto com a análise, antes de você decidir.</p></details>
 <details class="faq"><summary>Vale recorrer por poucos décimos?</summary><p>Pode valer. Na SEDUC-AL, um aluno saiu da eliminação por décimos. A análise mostra quanto está em jogo no seu caso.</p></details>
 <details class="faq"><summary>Atende o meu concurso?</summary><p>Sim. Qualquer concurso com prova discursiva, de qualquer banca.</p></details>
     <div class="acoes"><a class="btn pri" href="#enviar">Enviar minha prova</a></div>
@@ -116,10 +114,12 @@
 </main>
 <footer class="pe"><div class="wrap">
   <div><strong>AUDITOR DISCURSIVAS</strong><p>Discursivas para concursos, da primeira linha ao recurso.</p><p><a href="mailto:contato@auditordiscursivas.com.br">contato@auditordiscursivas.com.br</a></p></div>
-  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
+  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/resultados/">Resultados e depoimentos</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
   <div class="col"><a href="https://www.instagram.com/auditor_discursivas/">@auditor_discursivas</a><a href="/termos/">Termos de uso e cancelamento</a><a href="/privacidade/">Política de privacidade</a></div>
 </div></footer>
-<script src="/envio.js?v=1"></script>
+<script src="/envio.js?v=2"></script>
+<script src="/depoimentos.js?v=2"></script>
+<script src="/site.js?v=2"></script>
 <!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>
 </body>

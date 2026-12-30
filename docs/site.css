@@ -120,6 +120,16 @@ blockquote{font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.38}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 48px;margin-top:48px}
 .tres blockquote{font-size:20px}
 
+.fala .ganho{font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em;color:var(--ferrugem);margin-bottom:6px}
+.f-navy .fala .ganho{color:#FF8A66}
+.fala figcaption{margin-top:8px}
+.caso{display:flex;flex-wrap:wrap;gap:32px 72px;border-top:2px solid var(--tinta);padding:36px 0 64px}
+.caso-n{flex:1 1 300px;min-width:0}.caso-f{flex:2 1 520px;min-width:0;columns:2 280px;column-gap:48px}
+.caso-n .n{font-weight:800;font-size:clamp(44px,4.6vw,62px);line-height:1;letter-spacing:-.04em;margin:20px 0 16px}
+.caso-n .nota:last-child{margin-top:12px}
+.caso-f .fala{break-inside:avoid;padding-bottom:32px}
+.caso-f blockquote{font-size:19px}
+
 /* materiais gratuitos */
 .pdfs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:0 32px;margin-top:30px}
 .pdfs a{display:block;height:100%;text-decoration:none;border-top:2px solid currentColor;padding:18px 0 28px}
@@ -145,6 +155,9 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--ferrugem);font-weight:800;font-size:24px;line-height:1;flex:none}
 details.faq[open] summary::after{content:"\2013"}
 details.faq p{margin-top:10px;color:var(--suave)}
+.sobre-fotos{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+.sobre-fotos .ita{margin-top:0;flex:0 1 230px;padding:18px;font-size:14px}
+.quem+.ita{max-width:250px;padding:18px;font-size:14px}
 .ita{margin-top:28px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:26px;text-align:center;max-width:380px;font-weight:600;font-size:16px}
 .ita img{width:100%;max-width:270px;margin:0 auto 12px}
 

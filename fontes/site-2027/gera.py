@@ -5,7 +5,7 @@ treinos: migra para o modelo novo as páginas de treino que ainda estão no mode
 Listas de treinos e de PDFs NÃO ficam aqui: docs/treinos.js e docs/gratis.js."""
 import re, sys, json, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[2] / "docs"
-V = "1"
+V = "2"
 BASE = "https://auditordiscursivas.com.br"
 BEACON = """<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>"""
@@ -16,10 +16,11 @@ FONTES = """<link rel="icon" href="/foto.jpg">
 <link rel="stylesheet" href="/site.css?v=""" + V + '">'
 INSTA = "https://www.instagram.com/auditor_discursivas/"
 RISCO = '<svg aria-hidden="true" viewBox="0 0 860 50" preserveAspectRatio="none"><path d="M8 30 C 200 8 420 10 850 20 C 620 22 400 28 250 42" fill="none" stroke="#F04E23" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+ITA = '<div class="ita"><img src="/logo-ita.png" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica">Engenharia de Infraestrutura Aeronáutica</div>'
 CIRCULO = '<svg aria-hidden="true" viewBox="0 0 980 250" preserveAspectRatio="none"><path d="M60 130 C 60 20 480 10 760 40 C 960 62 930 210 700 222 C 420 240 40 230 50 110 C 56 60 180 30 330 24" fill="none" stroke="#F04E23" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
 
 def cabeca(ativo="", entrar="/entrar/"):
-    itens = [("treinos", "/#treinos", "Treinos"), ("recurso", "/recurso/", "Recurso"), ("gratis", "/gratis/", "Grátis"), ("resultados", "/recurso/#resultados", "Resultados")]
+    itens = [("treinos", "/#treinos", "Treinos"), ("recurso", "/recurso/", "Recurso"), ("gratis", "/gratis/", "Grátis"), ("resultados", "/resultados/", "Resultados")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == ativo else ""}>{t}</a>' for k, h, t in itens)
     return f'''<header class="cabeca"><div class="wrap">
   <a class="marca" href="/">AUDITOR DISCURSIVAS</a>
@@ -30,7 +31,7 @@ def cabeca(ativo="", entrar="/entrar/"):
 def rodape(nota=""):
     return f'''<footer class="pe"><div class="wrap">
   <div><strong>AUDITOR DISCURSIVAS</strong><p>{nota or "Discursivas para concursos, da primeira linha ao recurso."}</p><p><a href="mailto:contato@auditordiscursivas.com.br">contato@auditordiscursivas.com.br</a></p></div>
-  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
+  <div class="col"><a href="/#treinos">Treinos por concurso</a><a href="/recurso/">Recurso contra a nota</a><a href="/resultados/">Resultados e depoimentos</a><a href="/gratis/">Aulas e rodadas grátis</a><a href="/entrar/">Área do aluno</a></div>
   <div class="col"><a href="{INSTA}">@auditor_discursivas</a><a href="/termos/">Termos de uso e cancelamento</a><a href="/privacidade/">Política de privacidade</a></div>
 </div></footer>'''
 
@@ -114,10 +115,9 @@ def inicio():
       <p class="nota">Ganhos de 0,2 a 3,4 pontos. No concurso, 793 de 3.132 candidatos subiram. Fonte: Editais nº 6 e nº 7 da SEDUC-AL (Cebraspe). Nem todo recurso é aceito, por isso a análise vem antes.</p>
     </div>
     <div class="falas">
-      <blockquote>“O recurso foi muito bem estruturado, fui bem orientado. A análise foi minuciosamente colocada.”</blockquote>
-      <blockquote>“Consegui ser aprovada na discursiva! […] Minha pontuação passou de 7,5 para 13.”</blockquote>
-      <p class="nota">Mensagens de alunos da SEDUC-AL e do TCE-PE no direct, sem nome.</p>
-      <div><a class="btn claro" href="/recurso/">Quero a análise gratuita</a></div>
+      <div class="falas" id="falasInicio"></div>
+      <p class="nota">Mensagens reais de alunos, sem nome.</p>
+      <div class="acoes" style="margin-top:0"><a class="btn claro" href="/recurso/">Quero a análise gratuita</a><a class="link" href="/resultados/" style="color:#fff">Ver todos os depoimentos</a></div>
     </div>
   </div>
 </div></section>
@@ -131,7 +131,7 @@ def inicio():
 
 <section class="secao" id="samuel"><div class="wrap duas" style="gap:48px 80px">
   <div>
-    <img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy">
+    <div class="sobre-fotos"><img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy">{ITA}</div>
     <h2 class="media" style="margin-top:24px">Quem corrige e recorre</h2>
     <p style="margin-top:14px">Sou Samuel Wolf, Engenheiro de Infraestrutura Aeronáutica pelo ITA e Auditor de Controle Externo do TCE-RJ. Também fui nomeado Auditor Fiscal na SEFAZ-RS e na SEFIN Manaus.</p>
     <p style="margin-top:14px">Passei por discursivas de controle e de fisco como candidato. Há mais de 6 anos trabalho com elas do outro lado: comparo folha com espelho e escrevo recursos, com centenas deles deferidos.</p>
@@ -147,7 +147,7 @@ def inicio():
 </main>'''
     return pagina("/", "Auditor Discursivas: treino, correção e recurso de discursiva para concursos",
         "Treino de discursiva com correção em até 2 horas, recurso contra a nota com análise de viabilidade gratuita e aulas grátis em PDF. Com Samuel Wolf, auditor do TCE-RJ e engenheiro pelo ITA.",
-        corpo, scripts=f'<script src="/treinos.js?v=20"></script>\n<script src="/gratis.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
+        corpo, scripts=f'<script src="/treinos.js?v=20"></script>\n<script src="/gratis.js?v={V}"></script>\n<script src="/depoimentos.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ envio de documentos (formulário único de /recurso e /enviar)
 BANCAS = "".join(f"<option>{b}</option>" for b in "Cebraspe|FGV|FCC|Vunesp|Instituto AOCP|Fundatec|IBFC|Cesgranrio|IBAM|Outra".split("|"))
@@ -202,12 +202,10 @@ def recurso():
     <div><h3>TCE-PE, FGV</h3><p class="n">+23</p><p>Pontos somados por 5 alunos. O maior ganho foi de 5,5, com aprovação na discursiva. Outro chegou à nota máxima.</p></div>
     <div><h3>TCE-SC, FGV</h3><p class="n">14 alunos</p><p>Ganharam pontos na discursiva com o recurso. O maior ganho também foi de 5,5.</p></div>
   </div>
-  <div class="tres">
-    <blockquote>“Conseguimos os 4 pontos pedidos e eu subi a classificação. […] Fui da posição 24 para a posição 15.”</blockquote>
-    <blockquote>“Achei bem construído e estruturado. Ademais, o atendimento foi rápido e atencioso.”</blockquote>
-    <blockquote>“O recurso foi muito bem estruturado, fui bem orientado.”</blockquote>
+  <div class="tres" id="falasRecurso">
   </div>
   <p class="nota" style="margin-top:26px;max-width:52em">SEDUC-AL: comparação das notas dos Editais nº 6 e nº 7. TCE-PE e TCE-SC: resultados informados pelos alunos. Mensagens do direct, sem nome. Resultado passado não garante o seu: quem decide é a banca.</p>
+  <div class="acoes"><a class="btn claro" href="/resultados/">Ver todos os resultados e depoimentos</a></div>
 </div></section>
 
 <section class="secao f-cinza"><div class="wrap duas" style="gap:48px 80px">
@@ -216,7 +214,7 @@ def recurso():
     <ol class="passos">
       <li><h3>Você envia a folha e o espelho</h3><p>Não precisa transcrever nada.</p></li>
       <li><h3>Eu respondo com a viabilidade</h3><p>Em até 2 horas: quais itens têm argumento, quais não têm e o valor.</p></li>
-      <li><h3>Você decide</h3><p>Se seguir, paga por questão, peça ou redação recorrida.</p></li>
+      <li><h3>Você decide</h3><p>Se seguir, paga por texto recorrido: questão, redação ou peça.</p></li>
       <li><h3>Você recebe o texto pronto</h3><p>Antes do fim do prazo da banca, para colar no sistema.</p></li>
     </ol>
   </div>
@@ -240,7 +238,7 @@ def recurso():
   <div>
     <h2 class="media" style="margin-bottom:14px">Dúvidas sobre recurso</h2>
     {faq([("Minha nota pode cair?", "Em mais de 6 anos, nunca vi uma nota cair por causa de recurso. A regra está no edital de cada concurso, e eu confiro a do seu na análise."),
-    ("Quanto custa?", "A análise é gratuita. O recurso é cobrado por item recorrido e o valor vem junto com a análise, antes de você decidir."),
+    ("Quanto custa?", "A análise é gratuita. O recurso é cobrado por texto da prova (questão, redação ou peça), não por item, e o valor vem junto com a análise, antes de você decidir."),
     ("Vale recorrer por poucos décimos?", "Pode valer. Na SEDUC-AL, um aluno saiu da eliminação por décimos. A análise mostra quanto está em jogo no seu caso."),
     ("Atende o meu concurso?", "Sim. Qualquer concurso com prova discursiva, de qualquer banca.")])}
     <div class="acoes"><a class="btn pri" href="#enviar">Enviar minha prova</a></div>
@@ -249,7 +247,7 @@ def recurso():
 </main>'''
     return pagina("/recurso/", "Recurso de prova discursiva: análise de viabilidade gratuita | Auditor Discursivas",
         "Recebeu a nota da discursiva e acha que merecia mais? Envie a folha e o espelho: a análise de viabilidade é gratuita e sai em até 2 horas. Qualquer concurso, qualquer banca.",
-        corpo, "recurso", f'<script src="/envio.js?v={V}"></script>')
+        corpo, "recurso", f'<script src="/envio.js?v={V}"></script>\n<script src="/depoimentos.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
 
 def enviar():
     corpo = f'''<main class="secao f-navy" style="padding-top:clamp(28px,4vw,52px)"><div class="wrap estreito">
@@ -276,6 +274,21 @@ def gratis():
     return pagina("/gratis/", "Aulas e rodadas de discursiva grátis em PDF | Auditor Discursivas",
         "Mini-aulas, temas inéditos com espelho e texto definitivo e aulas por concurso: fiscal, controle, tribunais, legislativo e policial. Abre na hora, sem cadastro.",
         corpo, "gratis", f'<script src="/gratis.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
+
+def resultados():
+    corpo = f'''<main>
+<section class="secao f-navy"><div class="wrap">
+  <h1 style="font-size:clamp(34px,5vw,60px)">Resultados e depoimentos de recurso</h1>
+  <p class="intro">O que mudou na nota e o que os alunos me escreveram, concurso por concurso. São mensagens reais, sem nome.</p>
+</div></section>
+<section class="secao"><div class="wrap">
+  <div id="listaResultados"></div>
+  <p class="nota" style="max-width:52em">Trechos de mensagens recebidas no direct e no WhatsApp; os cortes estão marcados com […]. Nem todo recurso é aceito, e resultado passado não garante o seu: quem decide é a banca.</p>
+</div></section>
+<section class="secao f-cinza"><div class="wrap"><h2 class="media">E a sua nota, dá para subir?</h2><p class="intro">Envie a folha e o espelho. A análise de viabilidade é gratuita e sai em até 2 horas.</p><div class="acoes"><a class="btn pri" href="/recurso/">Quero a análise gratuita</a></div></div></section>
+</main>'''
+    return pagina("/resultados/", "Resultados e depoimentos de recurso de discursiva | Auditor Discursivas", "Notas que subiram e mensagens de alunos que recorreram da discursiva: SEDUC-AL, TCE-PE e TCE-SC.",
+        corpo, "resultados", f'<script src="/depoimentos.js?v={V}"></script>\n<script src="/site.js?v={V}"></script>')
 
 def termos():
     corpo = '''<main class="secao"><div class="wrap estreito texto">
@@ -465,6 +478,7 @@ def treino(slug, T):
   <section class="secao" id="quem"><div class="wrap duas" style="gap:48px 80px">
     <div>
       <div class="quem"><img src="/foto.jpg" alt="Samuel Wolf" width="130" height="130" loading="lazy"><div><h2 class="media">Samuel Wolf</h2><p class="cargo">{cargo}</p></div></div>
+      {ITA}
       <p style="margin-top:22px">{quem}</p>
     </div>
     <div id="duvidas"><h2 class="media" style="margin-bottom:14px">Antes de decidir</h2>
@@ -494,9 +508,9 @@ def treino(slug, T):
 if __name__ == "__main__":
     q = sys.argv[1] if len(sys.argv) > 1 else "tudo"
     if q in ("paginas", "tudo"):
-        for c, g in {"index.html": inicio, "recurso/index.html": recurso, "enviar/index.html": enviar, "gratis/index.html": gratis, "termos/index.html": termos, "privacidade/index.html": privacidade, "404.html": nao_achei}.items():
+        for c, g in {"index.html": inicio, "recurso/index.html": recurso, "enviar/index.html": enviar, "gratis/index.html": gratis, "resultados/index.html": resultados, "termos/index.html": termos, "privacidade/index.html": privacidade, "404.html": nao_achei}.items():
             (R / c).parent.mkdir(exist_ok=True); (R / c).write_text(g(), encoding="utf-8")
-        T = catalogo(); us = ["/", "/recurso/", "/gratis/"] + [f"/{t['vitrine']}/" for t in T.values() if not t.get("oculto")] + ["/termos/", "/privacidade/"]
+        T = catalogo(); us = ["/", "/recurso/", "/resultados/", "/gratis/"] + [f"/{t['vitrine']}/" for t in T.values() if not t.get("oculto")] + ["/termos/", "/privacidade/"]
         (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in us) + "</urlset>\n")
         (R / "robots.txt").write_text(f"User-agent: *\nDisallow: /aluno/\nDisallow: /pagar/\nSitemap: {BASE}/sitemap.xml\n")
     if q in ("treinos", "tudo"):

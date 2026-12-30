@@ -1,3 +1,6 @@
+# OBRIGATÓRIO A CADA RESULTADO NOVO (Samuel, 30/12/2026: "temos que ir atualizando isso"): além do carrossel, atualize a página
+# https://auditordiscursivas.com.br/resultados/ → bloco novo no TOPO de docs/depoimentos.js (as regras estão no topo do arquivo), suba o ?v= de depoimentos.js
+# em docs/index.html, docs/recurso/index.html e docs/resultados/index.html e envie à main. Aluno que responder depois: acrescente a fala no bloco do concurso.
 import sys, pathlib
 R = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R/'fontes/identidade'))
 from kit import *
@@ -30,3 +33,4 @@ s4 = interior('recurso', 4, T, 'O que eles<br>me escreveram', cartoes([
 s5 = final('recurso', 5, T, 'Sua nota veio<br>abaixo?', 'Mande a prova e o espelho. A análise de viabilidade é gratuita, e você só contrata o recurso depois dela.', 'Mande RECURSO no direct')
 render([capa, s2, s3, s4, s5], P)
 render_story(capa, P/'story_01.png', 'recurso')
+print("FALTA: publicar este resultado no site, em docs/depoimentos.js (ver o topo deste arquivo).")
