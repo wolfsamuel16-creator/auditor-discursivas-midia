@@ -29,5 +29,9 @@
   "audioVolume": 100,
   "videoVolume": 0
  },
- "status": "aguardando"
+ "status": "agendado",
+ "metricool_id": 493840694,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-299660066853008694",
+ "agendado_em": "2026-12-30T07:27:00-03:00",
+ "shareTrialAutomatically": false
 }
