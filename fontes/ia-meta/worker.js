@@ -25,7 +25,7 @@
 
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v5.8 (30/12/2026)";
+const VERSAO = "ia-meta v5.9 (30/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -80,6 +80,11 @@ export default {
       await env.CONVERSAS.put("meta:auth", JSON.stringify(auth));
       const atual = await (await fetch(`${GRAPH}/${auth.page_id}/subscribed_apps`, { headers: { authorization: "Bearer " + auth.page_token } })).json();
       return json({ assinatura: auth.assinatura, apps_assinados: (atual.data || []).map(a => ({ app: a.name, id: a.id, campos: a.subscribed_fields })), erro: atual.error?.message });
+    }
+    if (req.method === "GET" && p === "/token-pagina") {
+      // v5.9: troca o token guardado pelo token da PÁGINA (não expira). Nunca devolve token. ?u=<igsid> testa a leitura do @.
+      if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
+      return json(await usarTokenDaPagina(env, url.searchParams.get("u")));
     }
     if (req.method === "GET" && p === "/retorno") {
       const r = await conectar(url, env);
@@ -428,15 +433,47 @@ async function enviar(alunoId, texto, env) {
 }
 
 async function usernameDe(id, env) {
-  const auth = await env.CONVERSAS.get("meta:auth", "json");
-  if (!auth?.page_token) return null;
   const k = "user:" + id;
   const c = await env.CONVERSAS.get(k);
   if (c) return c;
-  const r = await fetch(`${GRAPH}/${id}?fields=username`, { headers: { authorization: "Bearer " + auth.page_token } });
-  const d = await r.json().catch(() => ({}));
-  if (d.username) { await env.CONVERSAS.put(k, d.username, { expirationTtl: 30 * 86400 }); return d.username; }
+  const auth = await env.CONVERSAS.get("meta:auth", "json");
+  if (!auth?.page_token) return null;
+  const { username } = await buscarUsername(id, auth);
+  if (username) { await env.CONVERSAS.put(k, username, { expirationTtl: 30 * 86400 }); return username; }
   return null;
+}
+// Perfil direto; se a Meta recusar, procura o @ nos participantes da conversa.
+async function buscarUsername(id, auth) {
+  const h = { headers: { authorization: "Bearer " + auth.page_token } };
+  const erros = [];
+  const d = await (await fetch(`${GRAPH}/${id}?fields=username`, h)).json().catch(() => ({}));
+  if (d.username) return { username: d.username, via: "perfil" };
+  erros.push("perfil: " + String(d.error?.message || "sem username").slice(0, 160));
+  if (auth.page_id) {
+    const c = await (await fetch(`${GRAPH}/${auth.page_id}/conversations?platform=instagram&user_id=${id}&fields=participants`, h)).json().catch(() => ({}));
+    const p = (c.data || []).flatMap(x => x.participants?.data || []).find(x => String(x.id) === String(id));
+    if (p?.username) return { username: p.username, via: "conversa", erros };
+    erros.push("conversa: " + String(c.error?.message || "não achada").slice(0, 160));
+  }
+  console.log("username falhou", id, erros.join(" | "));
+  return { username: null, erros };
+}
+async function usarTokenDaPagina(env, testar) {
+  const auth = (await env.CONVERSAS.get("meta:auth", "json")) || {};
+  const info = async t => { const d = (await (await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(t)}`, { headers: { authorization: `Bearer ${APP_ID}|${env.IG_APP_SECRET}` } })).json().catch(() => ({}))).data || {}; return { tipo: d.type || null, valido: !!d.is_valid, expira: d.expires_at ? new Date(d.expires_at * 1000).toISOString() : "nunca", dados_ate: d.data_access_expires_at ? new Date(d.data_access_expires_at * 1000).toISOString() : null, escopos: d.scopes || [] }; };
+  const out = { antes: { envio: auth.envio || "pagina", page_id: auth.page_id || null, ...(auth.page_token ? await info(auth.page_token) : {}) }, usuario: auth.user_token ? await info(auth.user_token) : null };
+  const c = await (await fetch(`${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username}&limit=50`, { headers: { authorization: "Bearer " + auth.user_token } })).json().catch(() => ({}));
+  const pag = (c.data || []).find(x => x.instagram_business_account?.username?.toLowerCase() === "auditor_discursivas");
+  if (!pag?.access_token) return { ...out, ok: false, erro: c.error?.message || "Página sem token" };
+  const novo = { ...auth, page_id: pag.id, page_name: pag.name, page_token: pag.access_token, ig_id: pag.instagram_business_account.id, ig_username: pag.instagram_business_account.username };
+  delete novo.envio;                                    // volta a enviar por /me/messages com o token da Página
+  out.depois = await info(novo.page_token);
+  if (!out.depois.valido) return { ...out, ok: false, erro: "token da Página inválido; nada foi trocado" };
+  if (testar) { const u = await buscarUsername(testar, novo); out.teste = u; }
+  if (!(await env.CONVERSAS.get("meta:auth:antes-v59"))) await env.CONVERSAS.put("meta:auth:antes-v59", JSON.stringify(auth), { expirationTtl: 7 * 86400 });
+  await env.CONVERSAS.put("meta:auth", JSON.stringify(novo));
+  await registrar(env, { t: agora(), tipo: "token_pagina", ok: true });
+  return { ...out, ok: true };
 }
 
 // ---------- conexão com a Meta (login do Samuel) ----------
