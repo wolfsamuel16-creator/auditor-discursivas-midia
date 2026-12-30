@@ -5,7 +5,7 @@ treinos: migra para o modelo novo as páginas de treino que ainda estão no mode
 Listas de treinos e de PDFs NÃO ficam aqui: docs/treinos.js e docs/gratis.js."""
 import re, sys, json, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[2] / "docs"
-V = "2"
+V = "3"
 BASE = "https://auditordiscursivas.com.br"
 BEACON = """<!-- Cloudflare Web Analytics: conta visitas por página, sem cookie -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0660c36054e24d1ea1b5fbf1de2343c6"}'></script>"""
@@ -16,7 +16,7 @@ FONTES = """<link rel="icon" href="/foto.jpg">
 <link rel="stylesheet" href="/site.css?v=""" + V + '">'
 INSTA = "https://www.instagram.com/auditor_discursivas/"
 RISCO = '<svg aria-hidden="true" viewBox="0 0 860 50" preserveAspectRatio="none"><path d="M8 30 C 200 8 420 10 850 20 C 620 22 400 28 250 42" fill="none" stroke="#F04E23" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
-ITA = '<div class="ita"><img src="/logo-ita.png" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica">Engenharia de Infraestrutura Aeronáutica</div>'
+ITA = '<div class="ita"><img src="/logo-ita.png?v=2" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica"><span>Engenharia de Infraestrutura Aeronáutica</span></div>'
 CIRCULO = '<svg aria-hidden="true" viewBox="0 0 980 250" preserveAspectRatio="none"><path d="M60 130 C 60 20 480 10 760 40 C 960 62 930 210 700 222 C 420 240 40 230 50 110 C 56 60 180 30 330 24" fill="none" stroke="#F04E23" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
 
 def cabeca(ativo="", entrar="/entrar/"):
@@ -131,10 +131,11 @@ def inicio():
 
 <section class="secao" id="samuel"><div class="wrap duas" style="gap:48px 80px">
   <div>
-    <div class="sobre-fotos"><img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy">{ITA}</div>
+    <img src="/foto.jpg" alt="Samuel Wolf" width="180" height="180" loading="lazy">
     <h2 class="media" style="margin-top:24px">Quem corrige e recorre</h2>
     <p style="margin-top:14px">Sou Samuel Wolf, Engenheiro de Infraestrutura Aeronáutica pelo ITA e Auditor de Controle Externo do TCE-RJ. Também fui nomeado Auditor Fiscal na SEFAZ-RS e na SEFIN Manaus.</p>
     <p style="margin-top:14px">Passei por discursivas de controle e de fisco como candidato. Há mais de 6 anos trabalho com elas do outro lado: comparo folha com espelho e escrevo recursos, com centenas deles deferidos.</p>
+    {ITA}
   </div>
   <div>
     <h2 class="media" style="margin-bottom:14px">Dúvidas comuns</h2>
@@ -233,7 +234,7 @@ def recurso():
     <h2 class="media">Quem escreve o seu recurso</h2>
     <p style="margin-top:16px">O meu trabalho no TCE-RJ é apontar o que está errado e provar com documento. No recurso é igual: o trecho da sua folha, o quesito do espelho e a norma, lado a lado.</p>
     <p style="margin-top:14px">Também fui nomeado Auditor Fiscal na SEFAZ-RS e na SEFIN Manaus.</p>
-    <div class="ita"><img src="/logo-ita.png" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica">Engenharia de Infraestrutura Aeronáutica</div>
+    <div class="ita"><img src="/logo-ita.png?v=2" width="486" height="186" loading="lazy" alt="ITA, Instituto Tecnológico de Aeronáutica"><span>Engenharia de Infraestrutura Aeronáutica</span></div>
   </div>
   <div>
     <h2 class="media" style="margin-bottom:14px">Dúvidas sobre recurso</h2>
@@ -478,8 +479,8 @@ def treino(slug, T):
   <section class="secao" id="quem"><div class="wrap duas" style="gap:48px 80px">
     <div>
       <div class="quem"><img src="/foto.jpg" alt="Samuel Wolf" width="130" height="130" loading="lazy"><div><h2 class="media">Samuel Wolf</h2><p class="cargo">{cargo}</p></div></div>
-      {ITA}
       <p style="margin-top:22px">{quem}</p>
+      {ITA}
     </div>
     <div id="duvidas"><h2 class="media" style="margin-bottom:14px">Antes de decidir</h2>
 {duv}

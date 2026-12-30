@@ -155,11 +155,10 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--ferrugem);font-weight:800;font-size:24px;line-height:1;flex:none}
 details.faq[open] summary::after{content:"\2013"}
 details.faq p{margin-top:10px;color:var(--suave)}
-.sobre-fotos{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
-.sobre-fotos .ita{margin-top:0;flex:0 1 230px;padding:18px;font-size:14px}
-.quem+.ita{max-width:250px;padding:18px;font-size:14px}
-.ita{margin-top:28px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:26px;text-align:center;max-width:380px;font-weight:600;font-size:16px}
-.ita img{width:100%;max-width:270px;margin:0 auto 12px}
+.ita{margin-top:26px;display:flex;align-items:center;gap:20px;font-weight:600;font-size:16px;line-height:1.35}
+.ita img{width:170px;height:auto;flex:none}
+.ita span{max-width:11em}
+@media (max-width:400px){.ita{gap:14px;font-size:15px}.ita img{width:140px}}
 
 /* formulários */
 form{display:grid;gap:16px}
