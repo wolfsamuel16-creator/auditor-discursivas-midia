@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram, lerRegras, norm } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.6 (31/12/2026)";
+const VERSAO = "ia-meta v6.6.1 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -122,6 +122,17 @@ async function listaBloqueados(env) {
   const ks = (await env.CONVERSAS.list({ prefix: "bloqueio:", limit: 1000 })).keys, l = (await Promise.all(ks.map(k => env.CONVERSAS.get(k.name, "json")))).filter(Boolean).sort((a, b) => b.em.localeCompare(a.em));
   return { ok: true, total: l.filter(x => x.estado === "bloqueado").length, pessoas: l };
 }
+// Fila de pedidos: KV "pedido-bloqueio:<@>" = bloquear | desbloquear, gravado só pelo painel da Cloudflare. POST /bloqueios executa o que estiver lá.
+// A rota não recebe nomes nem os devolve; o resultado de cada um fica no KV "resultado-bloqueio:<@>".
+async function executarPedidos(env) {
+  const ks = (await env.CONVERSAS.list({ prefix: "pedido-bloqueio:", limit: 5 })).keys; let ok = 0, falhou = 0;
+  for (const { name } of ks) {
+    const u = name.slice(16), acao = await env.CONVERSAS.get(name); await env.CONVERSAS.delete(name); if (!["bloquear", "desbloquear"].includes(acao)) continue;
+    const r = await bloquear(env, { username: u, acao }).catch(e => ({ ok: false, motivo: String(e).slice(0, 160) })); r.ok ? ok++ : falhou++;
+    await env.CONVERSAS.put("resultado-bloqueio:" + u, JSON.stringify({ ...r, acao, em: agora() }), { expirationTtl: 30 * 86400 });
+  }
+  return { feitos: ok, falharam: falhou };
+}
 const FERRAMENTAS = [
   { name: "direct_bloquear", description: "Bloqueia ou desbloqueia UMA pessoa no Instagram do @auditor_discursivas. Só a pedido do Samuel. Recusa quem é aluno ou recebeu análise.", inputSchema: { type: "object", properties: { username: { type: "string" }, acao: { type: "string", enum: ["bloquear", "desbloquear"] }, motivo: { type: "string" } }, required: ["username", "acao"] }, annotations: { destructiveHint: true } },
   { name: "direct_bloqueados", description: "Lista quem foi bloqueado pelo servidor (a pedido ou automaticamente), com data e motivo.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
@@ -174,6 +185,7 @@ export default {
         return json(out);
       } catch (e) { return json({ lido: false, erro: "não consegui ler aulas.json: " + String(e).slice(0, 120) }); }
     }
+    if (req.method === "POST" && p === "/bloqueios") return json(await executarPedidos(env));
     if (req.method === "GET" && p === "/ficha") {
       if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
       const id = await idDe(env, url.searchParams.get("u") || ""); return json(id ? await ficha(env, id, "/ficha", {}) : { erro: "não encontrada" });
