@@ -123,8 +123,11 @@ export class Conversa {
     if (b.texto ? f.saidas.some(s => s.x === h && s.t > Date.now() - 2 * H) : f.midiaAte > Date.now()) return; // saiu daqui
     if (f.mids?.includes(b.mid)) return;
     // v6.3: rotinas que ainda enviam pelo Inrō (recebi os documentos / análise pronta) não são o Samuel falando.
-    const recebi = /Recebi seus documentos aqui/.test(b.texto || ""), analise = /sua análise de viabilidade ficou pronta!/.test(b.texto || "");
+    const textos = b.texto && this.ativo() ? Object.values((await lerRegras(this.env)).regras).flatMap(r => Object.values(r.p).map(q => q.txt)).filter(Boolean) : [];
+    const recebi = /Recebi seus documentos aqui/.test(b.texto || "") || textos.some(t => limpo(t) === h), // lembretes já agendados no Inrō também são automáticos
+       analise = /sua análise de viabilidade ficou pronta!/.test(b.texto || "");
     this.hist(recebi || analise ? "ia" : this.ativo() ? "samuel" : "conta", b.texto || `[${b.anexo || "mídia"}]`);
+    if (recebi) f.midiaAte = Date.now() + 20e3; // o cartão que vem em seguida não tem texto
     if (!this.ativo() || recebi) return;
     if (analise) { f.seq++; this.pausar("analise"); f.pastas.analise = true; f.pastas.falou = false; if (!f.ex.follow) { f.ex.follow = Date.now(); f.tarefas.push({ k: "follow", i: 0, em: Date.now() + 4 * H }); } return; }
     if (!b.texto && !b.anexo && f.ad && f.ad.em > Date.now() - 2 * 24 * H) { this.log({ eco: "vazio de anúncio, ignorado" }); return; }
