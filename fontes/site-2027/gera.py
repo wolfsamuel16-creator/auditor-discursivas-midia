@@ -238,7 +238,7 @@ def recurso():
   </div>
   <div>
     <h2 class="media" style="margin-bottom:14px">Dúvidas sobre recurso</h2>
-    {faq([("Minha nota pode cair?", "Em mais de 6 anos, nunca vi uma nota cair por causa de recurso. A regra está no edital de cada concurso, e eu confiro a do seu na análise."),
+    {faq([("Minha nota pode cair?", "Em mais de 6 anos, nunca vi uma nota cair por causa de recurso. A regra está no edital de cada concurso."),
     ("Quanto custa?", "A análise é gratuita. O recurso é cobrado por texto da prova (questão, redação ou peça), não por item, e o valor vem junto com a análise, antes de você decidir."),
     ("Vale recorrer por poucos décimos?", "Pode valer. Na SEDUC-AL, um aluno saiu da eliminação por décimos. A análise mostra quanto está em jogo no seu caso."),
     ("Atende o meu concurso?", "Sim. Qualquer concurso com prova discursiva, de qualquer banca.")])}
