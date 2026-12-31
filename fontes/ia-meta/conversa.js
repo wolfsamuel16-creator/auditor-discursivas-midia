@@ -25,11 +25,63 @@ const CRITERIOS = {
 const TITULOS = { recurso: "📝 Pedido de recurso/análise", elogio: "💛 Elogio de aluno", feedback: "📣 Feedback depois do resultado", humano: "🔔 Aluno quer falar com você", fechar: "💰 QUER FECHAR O RECURSO", pagou: "✅ PAGOU O RECURSO" };
 const LIMITE_AVISO = { recurso: 12 * H, elogio: 12 * H, feedback: 12 * H, humano: H, fechar: H / 2, pagou: 0 };
 
-let cacheRegras = null, cacheEm = 0;
-export async function lerRegras(env) {
-  if (cacheRegras && Date.now() - cacheEm < 60e3) return cacheRegras;
-  const r = await env.CONVERSAS.get("regras", "json");
-  if (r) { cacheRegras = r; cacheEm = Date.now(); }
+// v6.5: aulas e campanhas novas vêm do arquivo público fontes/ia-meta/aulas.json (branch main). Item com erro é ignorado; os outros valem.
+const AULAS_URL = "https://raw.githubusercontent.com/wolfsamuel16-creator/auditor-discursivas-midia/main/fontes/ia-meta/aulas.json";
+const linkOk = u => /^https:\/\/(auditordiscursivas\.com\.br|drive\.google\.com)\//.test(u || "");
+const numero = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 1000 + h % 8999; };
+export function compilar(base, extra) {
+  const R = { ...base, regras: { ...base.regras }, cartoes: [...(base.cartoes || [])], anuncios: { ...base.anuncios } }, ok = [], erros = [], off = [], usados = new Set();
+  const lista = Array.isArray(extra?.aulas) ? extra.aulas : [], desligar = (Array.isArray(extra?.desligar) ? extra.desligar : []).map(String);
+  for (const d of desligar) if (R.regras[d]) { off.push(d + " " + R.regras[d].n); delete R.regras[d]; }
+  for (const a of lista) {
+    const nome = String(a?.slug || "?"), e = [], txt = (v, max, q) => { if (typeof v !== "string" || !v.trim()) e.push("falta " + q); else if (v.length > max) e.push(`${q} passa de ${max} caracteres (${v.length})`); };
+    if (desligar.includes(nome)) { off.push(nome); continue; }
+    if (a?.ate && Date.now() > Date.parse(a.ate + "T23:59:59-03:00")) { off.push(nome + " (venceu em " + a.ate + ")"); continue; }
+    if (!/^[a-z0-9-]{2,40}$/.test(nome)) e.push("slug inválido");
+    if (!["aula", "rodada", "recurso"].includes(a?.tipo)) e.push("tipo deve ser aula, rodada ou recurso");
+    const ps = [...new Set((Array.isArray(a?.palavras) ? a.palavras : []).map(norm))].filter(p => p.length > 2); if (!ps.length) e.push("faltam as palavras");
+    txt(a?.concurso, 80, "concurso"); txt(a?.texto, 950, "texto");
+    const cart = (c, q) => { if (!c) return e.push("falta " + q); txt(c.titulo, 80, q + ".titulo"); if (c.sub) txt(c.sub, 80, q + ".sub"); txt(c.botao, 20, q + ".botao"); if (!linkOk(c.url)) e.push(q + ".url fora do site ou do Drive"); };
+    cart(a?.cartao, "cartao"); const rec = a?.tipo === "recurso";
+    if (!rec) txt(a?.comentario, 640, "comentario");
+    if (a?.treino) { txt(a.treino.texto, 950, "treino.texto"); cart(a.treino, "treino"); }
+    if (a?.lembrete) txt(a.lembrete, 950, "lembrete");
+    const tipos = rec ? ["comentario", "story"] : ["dm", "comentario", "story"];
+    for (const t of tipos) for (const p of ps) { const x = Object.entries(R.regras).find(([, r]) => r.g.some(g => g.t === t && g.p?.includes(p))); if (x) e.push(`a palavra ${p} já é usada por ${x[0]} ${x[1].n}`); }
+    let n = numero(nome); while (usados.has(n)) n++;
+    if (e.length) { erros.push({ slug: nome, erros: [...new Set(e)] }); continue; }
+    usados.add(n);
+    const id = k => String(9000000 + n * 10 + k), [D, C, S, L] = [0, 1, 2, 3].map(id), nos = r => { let i = 0; const p = {}; return { p, add: (pai, o, ramo = null) => { const k = r + String(++i).padStart(2, "0"); p[k] = { pai, ramo, pos: 0, ...o }; return k; } }; };
+    const cartao = c => ({ a: "cartao", ti: c.titulo, sub: c.sub || "", url: c.url, bt: c.botao });
+    const corpo = (m, pai, ramo, texto) => { let x = m.add(pai, { a: "texto", txt: texto }, ramo); x = m.add(x, cartao(a.cartao)); if (a.treino) x = m.add(x, { a: "texto", txt: a.treino.texto }); if (a.lembrete) x = m.add(x, { a: "chamar", r: L }); if (a.treino) m.add(x, cartao(a.treino)); };
+    const N = (rec ? "RECURSO " : a.tipo === "rodada" ? "RODADA " : "AULA ") + a.concurso;
+    if (!rec) { const m = nos(D); corpo(m, null, null, a.texto); R.regras[D] = { n: N + " · DM", pr: 8, g: [{ t: "dm", p: ps }], p: m.p }; }
+    { const m = nos(S); corpo(m, null, null, a.texto); R.regras[S] = { n: N + " · Resposta em story", pr: rec ? 0 : 9, g: [{ t: "story", p: ps }], p: m.p }; }
+    { const m = nos(C), c0 = m.add(null, { a: "comentar", vs: rec ? ["@{u} te chamei no direct para a análise do recurso 📩", "Enviado no seu direct, @{u}! Confere lá 📩"] : ["Enviado no seu direct, @{u}! Bons estudos 📚", "@{u} já te mandei no direct 👊", "@{u} te mandei no direct! Confere lá 📩"] });
+      if (rec) corpo(m, c0, null, a.texto); else { const b = m.add(c0, { a: "botoes", txt: a.comentario, bts: [a.tipo === "rodada" ? "Quero a rodada 📚" : "Receber a aula"], us: [null] }); corpo(m, b, "option_0", a.texto); }
+      R.regras[C] = { n: N + " · Comentários", pr: rec ? 0 : 20, g: [{ t: "comentario", p: ps }], p: m.p }; }
+    if (a.lembrete) { const m = nos(L); let x = m.add(null, { a: "esperar", s: 72000 }); x = m.add(x, { a: "texto", txt: a.lembrete }); if (a.treino) m.add(x, cartao(a.treino)); R.regras[L] = { n: "LEMBRETE 20h · " + a.concurso, pr: 0, g: [], p: m.p, lim: 0 }; }
+    const cam = a.cartao.url.replace(/^https:\/\/[^/]+\//, ""); if (!rec && !R.cartoes.some(c => c.tem === cam)) R.cartoes.push({ tem: cam, ti: a.cartao.titulo, sub: a.cartao.sub || "", url: a.cartao.url, bt: a.cartao.botao });
+    if (!rec) for (const ad of a.anuncios || []) R.anuncios[String(ad)] = D;
+    ok.push({ slug: nome, palavras: ps, regras: rec ? [C, S] : [D, C, S] });
+  }
+  return { R, ok, erros, off };
+}
+let cacheRegras = null, cacheEm = 0, aulas = null, aulasEm = 0;
+async function lerAulas(env, forcar) {
+  if (!forcar && aulasEm > Date.now() - 300e3) return aulas;
+  aulasEm = Date.now();
+  try {
+    const r = await fetch(AULAS_URL + "?t=" + Math.floor(Date.now() / 60e3), { signal: AbortSignal.timeout(3000) }), t = r.ok ? await r.text() : "", d = JSON.parse(t);
+    if (!Array.isArray(d.aulas)) throw new Error("formato");
+    aulas = d; if (t !== (await env.CONVERSAS.get("aulas"))) await env.CONVERSAS.put("aulas", t);
+  } catch (e) { if (forcar) throw e; aulas ??= await env.CONVERSAS.get("aulas", "json").catch(() => null); }
+  return aulas;
+}
+export async function lerRegras(env, forcar) {
+  if (!forcar && cacheRegras && Date.now() - cacheEm < 60e3) return cacheRegras;
+  const r = await env.CONVERSAS.get("regras", "json"), x = await lerAulas(env, forcar);
+  if (r) { const c = compilar(r, x); cacheRegras = c.R; cacheEm = Date.now(); if (forcar) return c; }
   return cacheRegras || { regras: {}, cartoes: [], anuncios: {}, curtas: [], followup: [] };
 }
 export function acharRegra(R, tipo, texto) {

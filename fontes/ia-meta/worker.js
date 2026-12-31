@@ -24,10 +24,10 @@
 //        v5.6: o painel usa token PRÓPRIO da sessão (KV app:sess:*); NÃO mexe em meta:auth (token do robô).
 
 import { WorkerEntrypoint } from "cloudflare:workers";
-import { Conversa, telegram } from "./conversa.js";
+import { Conversa, telegram, lerRegras, norm } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.4 (31/12/2026)";
+const VERSAO = "ia-meta v6.5 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -64,28 +64,77 @@ export class Historico extends WorkerEntrypoint {
 }
 
 // ---------- pedidos das rotinas (envio da análise etc.) ----------
+// v6.5: quem ainda não passou por este servidor é achado na lista de conversas da própria conta (Graph).
+async function lerGraph(env, q) {
+  const a = await env.CONVERSAS.get("meta:auth", "json"); if (!a?.page_token) return {};
+  return (await fetch(q.startsWith("https://graph.facebook.com/") ? q : `${GRAPH}/${q.replace("{pg}", a.page_id)}`, { headers: { authorization: "Bearer " + a.page_token } })).json().catch(() => ({}));
+}
+async function* conversas(env, max) {
+  const a = await env.CONVERSAS.get("meta:auth", "json"); let q = "{pg}/conversations?platform=instagram&fields=participants,updated_time&limit=50";
+  for (let i = 0; q && i < max; i++) { const d = await lerGraph(env, q); if (d.error) throw new Error(String(d.error.message).slice(0, 160)); for (const c of d.data || []) { const p = (c.participants?.data || []).find(x => x.id !== a.ig_id && x.id !== a.page_id && x.username !== a.ig_username); if (p) yield { ...p, em: c.updated_time }; } q = d.paging?.next; }
+}
+async function acharId(env, u) {
+  const id = await idDe(env, u); if (id) return id;
+  const alvo = String(u || "").trim().replace(/^@/, "").toLowerCase(); if (!alvo) return null;
+  for await (const p of conversas(env, 12)) if (p.username?.toLowerCase() === alvo) { await env.CONVERSAS.put("id:" + alvo, p.id); return p.id; }
+  return null;
+}
+async function mensagensDe(env, id, n = 30) {
+  const a = await env.CONVERSAS.get("meta:auth", "json"), d = await lerGraph(env, `{pg}/conversations?platform=instagram&user_id=${id}&fields=messages.limit(${n}){id,created_time,from,message,attachments}`);
+  if (d.error) return { erro: String(d.error.message).slice(0, 160) };
+  const l = (d.data?.[0]?.messages?.data || []).map(m => ({ mid: m.id, em: new Date(m.created_time).toISOString(), de: m.from?.id === String(id) ? "pessoa" : "conta", texto: m.message || "", anexos: (m.attachments?.data || []).map(x => ({ tipo: x.mime_type || (x.image_data ? "image" : x.video_data ? "video" : "arquivo"), nome: x.name, url: x.image_data?.url || x.video_data?.url || x.file_url })) })).reverse();
+  const ult = l.findLast(m => m.de === "pessoa");
+  return { mensagens: l, ultima_da_pessoa: ult?.em || null, janela_ate: ult ? new Date(Date.parse(ult.em) + 24 * 3600e3).toISOString() : null };
+}
+async function lerPessoa(env, u) {
+  const id = await acharId(env, u); if (!id) return { ok: false, motivo: "pessoa não encontrada nas conversas" };
+  const f = await ficha(env, id, "/ficha", {}), g = await mensagensDe(env, id).catch(e => ({ erro: String(e).slice(0, 120) }));
+  const { log, vistos, saidas, mids, bots, ...est } = f;
+  if (!g.mensagens?.length) g.mensagens = (await ficha(env, id, "/historico", {})).hist.slice(-30).map(h => ({ em: new Date(h.t).toISOString(), de: h.de, texto: h.x }));
+  return { ok: true, ...est, ...g };
+}
+async function anexo(env, a) {
+  const id = await acharId(env, a.username); if (!id) return { ok: false, motivo: "pessoa não encontrada" };
+  const m = (await mensagensDe(env, id, 50)).mensagens?.find(x => x.mid === a.mid), x = m?.anexos?.[a.indice || 0]; if (!x?.url) return { ok: false, motivo: "anexo não encontrado" };
+  const r = await fetch(x.url); if (!r.ok) return { ok: false, motivo: "a Meta devolveu " + r.status };
+  const tipo = (r.headers.get("content-type") || x.tipo).split(";")[0], b = new Uint8Array(await r.arrayBuffer()); if (b.length > 6e6) return { ok: false, motivo: "arquivo maior que 6 MB", url: x.url };
+  let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
+  return { ok: true, tipo, nome: x.nome || "anexo", base64: btoa(s) };
+}
+async function buscarPessoas(env, texto) {
+  const t = norm(texto), out = []; if (t.length < 3) return { ok: false, motivo: "texto curto demais" };
+  for await (const p of conversas(env, 12)) if (norm(p.username).replace(/ /g, "").includes(t.replace(/ /g, "")) || norm(p.name).includes(t)) { out.push({ username: p.username, nome: p.name, ultima_conversa: p.em }); if (out.length > 9) break; }
+  return { ok: true, pessoas: out };
+}
 async function enviarPedido(env, b) {
-  const id = await idDe(env, b.id || b.username);
-  if (!id) return { ok: false, motivo: "pessoa não encontrada: ela ainda não escreveu depois da troca de servidor" };
+  const id = await acharId(env, b.id || b.username);
+  if (!id) return { ok: false, motivo: "pessoa não encontrada nas conversas do direct" };
   const { id: _i, username: _u, ...corpo } = b;
   return ficha(env, id, "/envio", corpo);
 }
 const FERRAMENTAS = [
   { name: "direct_enviar", description: "Envia mensagem no direct do @auditor_discursivas. tipo: recebi | analise | faltam | pago | avulso | dados. Só entrega se a pessoa escreveu nas últimas 24 h. ok=false traz o motivo. chave evita envio repetido.", inputSchema: { type: "object", properties: { username: { type: "string" }, tipo: { type: "string", enum: ["recebi", "analise", "faltam", "pago", "avulso", "dados"] }, nome: { type: "string" }, link: { type: "string" }, caso: { type: "string" }, texto: { type: "string" }, chave: { type: "string" }, dados: { type: "object", properties: { concurso: { type: "string" }, cargo: { type: "string" }, caso: { type: "string" } } } }, required: ["username", "tipo"] } },
-  { name: "direct_ler", description: "Lê as últimas mensagens da conversa e o estado (pausa, análise enviada, dados do recurso) de uma pessoa.", inputSchema: { type: "object", properties: { username: { type: "string" } }, required: ["username"] }, annotations: { readOnlyHint: true } },
+  { name: "direct_anexo", description: "Abre a imagem ou o arquivo que a pessoa mandou no direct (ex.: comprovante). mid vem de direct_ler.", inputSchema: { type: "object", properties: { username: { type: "string" }, mid: { type: "string" }, indice: { type: "integer" } }, required: ["username", "mid"] }, annotations: { readOnlyHint: true } },
+  { name: "direct_buscar", description: "Procura pessoas do direct por parte do @ ou do nome.", inputSchema: { type: "object", properties: { texto: { type: "string" } }, required: ["texto"] }, annotations: { readOnlyHint: true } },
+  { name: "direct_ler", description: "Lê as últimas mensagens da conversa (de: pessoa | conta, com anexos), até quando dá para enviar (janela_ate) e o estado (pausa, análise enviada, dados do recurso) de uma pessoa.", inputSchema: { type: "object", properties: { username: { type: "string" } }, required: ["username"] }, annotations: { readOnlyHint: true } },
 ];
 async function mcp(req, env) {
   if (req.method !== "POST") return new Response(null, { status: 405 });
   const m = await req.json().catch(() => null); if (!m) return new Response("bad json", { status: 400 });
   if (m.id === undefined) return new Response(null, { status: 202 });
   const ok = result => Response.json({ jsonrpc: "2.0", id: m.id, result });
-  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.0" } });
+  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.5" } });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: FERRAMENTAS });
   if (m.method === "tools/call") {
-    const a = m.params?.arguments || {}; let r;
-    if (m.params?.name === "direct_enviar") r = await enviarPedido(env, a);
-    else if (m.params?.name === "direct_ler") { const id = await idDe(env, a.username); r = id ? { ...(await ficha(env, id, "/ficha", {})), mensagens: (await ficha(env, id, "/historico", {})).hist.slice(-30) } : { ok: false, motivo: "pessoa não encontrada" }; }
+    const a = m.params?.arguments || {}, erro = e => ({ ok: false, motivo: String(e).slice(0, 200) }); let r;
+    if (m.params?.name === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
+    else if (m.params?.name === "direct_ler") r = await lerPessoa(env, a.username).catch(erro);
+    else if (m.params?.name === "direct_buscar") r = await buscarPessoas(env, a.texto).catch(erro);
+    else if (m.params?.name === "direct_anexo") {
+      r = await anexo(env, a).catch(erro);
+      if (r.ok) return ok({ content: [/^image\//.test(r.tipo) ? { type: "image", data: r.base64, mimeType: r.tipo } : { type: "resource", resource: { uri: "direct://anexo/" + encodeURIComponent(r.nome), mimeType: r.tipo, blob: r.base64 } }] });
+    }
     else return Response.json({ jsonrpc: "2.0", id: m.id, error: { code: -32602, message: "ferramenta desconhecida" } });
     return ok({ content: [{ type: "text", text: JSON.stringify(r) }], isError: r.ok === false });
   }
@@ -100,6 +149,14 @@ export default {
     setDeps({ registrar, assinarPagina });
     if (p.startsWith("/mcp/")) return env.CHAVE_ENVIO && p.slice(5) === env.CHAVE_ENVIO ? mcp(req, env) : new Response("not found", { status: 404 });
     if (p === "/envio" && req.method === "POST") return env.CHAVE_ENVIO && req.headers.get("x-chave") === env.CHAVE_ENVIO ? json(await enviarPedido(env, await req.json())) : new Response("forbidden", { status: 403 });
+    if (req.method === "GET" && p === "/aulas") {
+      // Pública: relê fontes/ia-meta/aulas.json e diz o que entrou, o que tem erro e o que cada palavra responde. Sem dado de aluno.
+      try {
+        const c = await lerRegras(env, true), out = { lido: true, no_ar: c.ok, com_erro: c.erros, desligadas: c.off, total_regras: Object.keys(c.R.regras).length }, q = norm(url.searchParams.get("p") || "");
+        if (q) out.palavra = Object.entries(c.R.regras).filter(([, r]) => r.g.some(g => g.p?.includes(q))).map(([id, r]) => ({ id, nome: r.n, gatilho: r.g.map(g => g.t), envia: Object.values(r.p).map(n => n.txt || n.url).filter(Boolean) }));
+        return json(out);
+      } catch (e) { return json({ lido: false, erro: "não consegui ler aulas.json: " + String(e).slice(0, 120) }); }
+    }
     if (req.method === "GET" && p === "/ficha") {
       if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
       const id = await idDe(env, url.searchParams.get("u") || ""); return json(id ? await ficha(env, id, "/ficha", {}) : { erro: "não encontrada" });
