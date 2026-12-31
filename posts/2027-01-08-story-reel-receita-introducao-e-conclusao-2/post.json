@@ -1,0 +1,21 @@
+{
+ "publicar_em": "2027-01-08T12:15:00",
+ "tipo": "stories",
+ "origem": "Story do Reel (só o próprio Reel)",
+ "post_do_feed": "2027-01-08-reel-receita-introducao-e-conclusao-2",
+ "stories_publicar_em": [
+  "2027-01-08T12:15:00",
+  "2027-01-08T12:25:00"
+ ],
+ "status": "agendado",
+ "metricool_id": 496494433,
+ "stories_metricool": [
+  496494433,
+  496494503
+ ],
+ "plannerUrl": [
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-7351402294422188394",
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-3888331293368171503"
+ ],
+ "agendado_em": "2026-12-31T14:00:00-03:00"
+}
