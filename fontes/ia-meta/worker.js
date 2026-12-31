@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.2 (31/12/2026)";
+const VERSAO = "ia-meta v6.3 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -110,7 +110,7 @@ export default {
       const id = await idDe(env, url.searchParams.get("u") || ""); if (!id) return json({ erro: "não encontrada" });
       const auth = await env.CONVERSAS.get("meta:auth", "json"), h = { headers: { authorization: "Bearer " + auth.page_token } }, ler = async q => (await fetch(`${GRAPH}/${q}`, h)).json().catch(() => ({}));
       const dono = () => ler(`${auth.page_id}/thread_owner?recipient=${id}`), out = { recursos: await ler("me?fields=messaging_feature_status"), antes: await dono() };
-      const ac = url.searchParams.get("acao"); if (ac === "assumir" || ac === "soltar") { out[ac] = await ficha(env, id, "/" + ac, {}); out.depois = await dono(); }
+      const ac = url.searchParams.get("acao"); if (["assumir", "soltar", "liberar"].includes(ac)) { out[ac] = await ficha(env, id, "/" + ac, {}); out.depois = await dono(); }
       return json(out);
     }
     if (p === "/app" || p.startsWith("/app/")) return painel(req, url, p, env);

@@ -70,17 +70,28 @@ export class Conversa {
     await this.ficha();
     if (b.id && !this.f.id) this.f.id = b.id;
     if (!this.f.user && this.f.id) await this.descobrirUser();
+    if (b.user && !this.f.user) this.f.user = b.user;
+    await this.importar();
     let r = { ok: true };
     if (u.pathname === "/mensagem") await this.mensagem(b);
     else if (u.pathname === "/eco") await this.eco(b);
     else if (u.pathname === "/comentario") await this.comentario(b);
     else if (u.pathname === "/envio") r = await this.envio(b);
     else if (u.pathname === "/assumir") { r = { ok: this.ativo() && await this.assumir(), erro: this.f.ultErro }; }
+    else if (u.pathname === "/liberar") { this.falou = true; await this.liberar(); r = { ok: true, erro: this.f.ultErro }; }
     else if (u.pathname === "/soltar") { if (this.ativo()) { this.f.pausa = 0; this.f.tarefas = this.f.tarefas.filter(t => t.k !== "retomar"); } r = { ok: this.ativo(), pausa: this.f.pausa }; }
     else if (u.pathname === "/historico") r = { user: this.f.user, ativo: this.ativo(), hist: this.f.hist };
     else if (u.pathname === "/ficha") { const { hist, ...f } = this.f; r = { ...f, ativo: this.ativo(), hist: hist.length }; }
     await this.salvar();
     return Response.json(r);
+  }
+  // v6.3: quem já era cliente, recebeu análise ou estava com o Samuel no Inrō (KV importar:<@>), lido uma vez, quando a pessoa entra no servidor novo.
+  async importar() {
+    const f = this.f; if (f.imp || !f.user || !this.ativo()) return;
+    const x = await this.env.CONVERSAS.get("importar:" + f.user.toLowerCase(), "json"); f.imp = Date.now(); if (!x) return;
+    f.pastas = { ...x.pastas, ...f.pastas }; f.dados = { ...x.dados, ...f.dados }; if (x.pastas?.analise) f.ex.follow ??= Date.now();
+    if (x.pausa > Date.now() && !(f.pausa > x.pausa)) this.pausar("importada");
+    this.log({ importada: Object.keys(x.pastas || {}).join(",") || "dados" });
   }
   async auth() { return (await this.env.CONVERSAS.get("meta:auth", "json")) || {}; }
   async descobrirUser() {
@@ -95,7 +106,7 @@ export class Conversa {
     const f = this.f;
     if (this.visto(b.mid)) return;
     if (b.user && !f.user) f.user = b.user;
-    if (b.ad?.id) f.ad = { id: String(b.ad.id), ti: b.ad.ti || "", em: Date.now(), novo: true };
+    if (b.ad?.id) f.ad = { id: String(b.ad.id), ti: b.ad.ti || "", em: Date.now(), novo: this.ativo() };
     if (b.so_ad && !b.texto && !b.payload) return;
     f.ultMsg = Date.now();
     const desc = b.anexo ? `[${b.anexo}${b.legenda ? ": " + b.legenda : ""}]` : "";
@@ -111,8 +122,11 @@ export class Conversa {
     const h = limpo(b.texto);
     if (b.texto ? f.saidas.some(s => s.x === h && s.t > Date.now() - 2 * H) : f.midiaAte > Date.now()) return; // saiu daqui
     if (f.mids?.includes(b.mid)) return;
-    this.hist(this.ativo() ? "samuel" : "conta", b.texto || `[${b.anexo || "mídia"}]`);
-    if (!this.ativo()) return;
+    // v6.3: rotinas que ainda enviam pelo Inrō (recebi os documentos / análise pronta) não são o Samuel falando.
+    const recebi = /Recebi seus documentos aqui/.test(b.texto || ""), analise = /sua análise de viabilidade ficou pronta!/.test(b.texto || "");
+    this.hist(recebi || analise ? "ia" : this.ativo() ? "samuel" : "conta", b.texto || `[${b.anexo || "mídia"}]`);
+    if (!this.ativo() || recebi) return;
+    if (analise) { f.seq++; this.pausar("analise"); f.pastas.analise = true; f.pastas.falou = false; if (!f.ex.follow) { f.ex.follow = Date.now(); f.tarefas.push({ k: "follow", i: 0, em: Date.now() + 4 * H }); } return; }
     if (!b.texto && !b.anexo && f.ad && f.ad.em > Date.now() - 2 * 24 * H) { this.log({ eco: "vazio de anúncio, ignorado" }); return; }
     f.seq++;
     if (f.pastas.analise) f.pastas.falou = true;
@@ -144,6 +158,7 @@ export class Conversa {
       }
       const venc = f.tarefas.filter(t => t.em <= Date.now() + 20); f.tarefas = f.tarefas.filter(t => !venc.includes(t)); await this.salvar();
       for (const t of venc) try { await this.tarefa(t); } catch (e) { this.log({ erro: String(e).slice(0, 200), tarefa: t.k }); }
+      await this.liberar();
     } finally { this.rodando = false; await this.salvar(); }
   }
   async tarefa(t) {
@@ -312,10 +327,12 @@ export class Conversa {
   }
   // v6.2: na Meta só um app controla cada conversa (o app do Instagram assume quando o Samuel responde). Se recusar por isso, assume e repete UMA vez.
   async assumir() { const a = await this.auth(); if (!a.page_id) return false; const d = await this.graph(`${a.page_id}/take_thread_control`, { recipient: { id: this.f.id } }); this.log({ assumiu: d.success === true }); return d.success === true; }
+  // Devolve a conversa ao estado livre: assim o Samuel e as rotinas de envio continuam podendo falar.
+  async liberar() { if (!this.falou) return; this.falou = false; const a = await this.auth(); if (!a.page_id) return; const d = await this.graph(`${a.page_id}/release_thread_control`, { recipient: { id: this.f.id } }); if (d.success !== true) this.log({ liberou: false }); }
   async mandar(message, cid) {
     const corpo = { recipient: cid ? { comment_id: cid } : { id: this.f.id }, message };
     let d = await this.graph("me/messages", corpo);
-    if (!cid && [2534037, 2018300].includes(d.error?.error_subcode) && await this.assumir()) d = await this.graph("me/messages", corpo); if (d.message_id) this.f.mids = [...(this.f.mids || []), d.message_id].slice(-30); return d.message_id || null; }
+    if (!cid && [2534037, 2018300].includes(d.error?.error_subcode) && await this.assumir()) d = await this.graph("me/messages", corpo); if (d.message_id) this.falou = true; if (d.message_id) this.f.mids = [...(this.f.mids || []), d.message_id].slice(-30); return d.message_id || null; }
   async texto(t, cid) {
     let id = null;
     for (const p of partes(t, 990)) { this.f.saidas.push({ x: limpo(p), t: Date.now() }); id = await this.mandar({ text: p }, cid); if (!id) return null; this.hist("ia", p); }
@@ -352,6 +369,7 @@ export class Conversa {
     }
     else if (b.tipo === "faltam" || b.tipo === "avulso") { id = await this.texto(b.texto || ""); if (id && b.tipo === "avulso") this.pausar("avulso"); }
     else return { ok: false, motivo: "tipo desconhecido" };
+    await this.liberar();
     if (!id && b.chave) f.vistos = f.vistos.filter(v => v !== "v" + b.chave);
     return id ? { ok: true, message_id: id } : { ok: false, motivo: f.ultErro || "não enviado" };
   }
