@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.1 (30/12/2026)";
+const VERSAO = "ia-meta v6.2 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -103,6 +103,15 @@ export default {
     if (req.method === "GET" && p === "/ficha") {
       if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
       const id = await idDe(env, url.searchParams.get("u") || ""); return json(id ? await ficha(env, id, "/ficha", {}) : { erro: "não encontrada" });
+    }
+    if (req.method === "GET" && p === "/rota") {
+      // Quem controla a conversa na Meta. &acao=assumir|soltar só vale para quem está ativo no modo atual; não envia mensagem.
+      if (!env.META_VERIFY || url.searchParams.get("k") !== env.META_VERIFY) return new Response("forbidden", { status: 403 });
+      const id = await idDe(env, url.searchParams.get("u") || ""); if (!id) return json({ erro: "não encontrada" });
+      const auth = await env.CONVERSAS.get("meta:auth", "json"), h = { headers: { authorization: "Bearer " + auth.page_token } }, ler = async q => (await fetch(`${GRAPH}/${q}`, h)).json().catch(() => ({}));
+      const dono = () => ler(`${auth.page_id}/thread_owner?recipient=${id}`), out = { recursos: await ler("me?fields=messaging_feature_status"), antes: await dono() };
+      const ac = url.searchParams.get("acao"); if (ac === "assumir" || ac === "soltar") { out[ac] = await ficha(env, id, "/" + ac, {}); out.depois = await dono(); }
+      return json(out);
     }
     if (p === "/app" || p.startsWith("/app/")) return painel(req, url, p, env);
     if (req.method === "GET" && p === "/" && (req.headers.get("accept") || "").includes("text/html")) return Response.redirect(url.origin + "/app", 302);
@@ -251,7 +260,7 @@ async function eventoMensagem(ev, contaId, env, semSegredo) {
     await registrar(env, { ...base, tipo: "eco", len: (m.text || "").length });
     return;
   }
-  if (!sender || sender === contaId || ev._standby) return;
+  if (!sender || sender === contaId) return;   // v6.2: standby também entra (outro app controla a conversa); a ficha assume na hora de responder
   const rf = ev.referral || m.referral || pb?.referral;
   const ad = rf?.ad_id ? { id: rf.ad_id, ti: rf.ads_context_data?.ad_title || "" } : null;
   await ficha(env, sender, "/mensagem", { mid: m.mid || pb?.mid || null, texto: m.text || "", anexo: at?.type || (m.is_unsupported ? "unsupported" : null), legenda: pl.title || "", url: pl.url || "", story: !!m.reply_to?.story, payload: pb?.payload || m.quick_reply?.payload || null, titulo: pb?.title || "", ad, so_ad: !!ad && !m.mid && !pb });

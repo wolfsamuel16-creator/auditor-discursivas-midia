@@ -75,6 +75,8 @@ export class Conversa {
     else if (u.pathname === "/eco") await this.eco(b);
     else if (u.pathname === "/comentario") await this.comentario(b);
     else if (u.pathname === "/envio") r = await this.envio(b);
+    else if (u.pathname === "/assumir") { r = { ok: this.ativo() && await this.assumir(), erro: this.f.ultErro }; }
+    else if (u.pathname === "/soltar") { if (this.ativo()) { this.f.pausa = 0; this.f.tarefas = this.f.tarefas.filter(t => t.k !== "retomar"); } r = { ok: this.ativo(), pausa: this.f.pausa }; }
     else if (u.pathname === "/historico") r = { user: this.f.user, ativo: this.ativo(), hist: this.f.hist };
     else if (u.pathname === "/ficha") { const { hist, ...f } = this.f; r = { ...f, ativo: this.ativo(), hist: hist.length }; }
     await this.salvar();
@@ -173,7 +175,7 @@ export class Conversa {
   }
   async decidir(ms, txt, R) {
     const f = this.f;
-    for (const m of ms) if (m.payload) { if (await this.botao(m.payload, m.titulo)) return; txt.push(m.titulo); }
+    for (const m of ms) if (m.payload) { if (await this.botao(m.payload, m.titulo)) return; txt.push(m.titulo); } else if (m.titulo && !m.texto) txt.push(m.titulo); // em standby o toque no botão vem sem payload
     if (f.ad?.novo) { f.ad.novo = false; const r = Object.entries(R.regras).find(([, r]) => r.g.some(g => g.t === "anuncio" && g.ad === f.ad.id)); if (r) return this.rodar(r[0]); }
     for (const m of ms) if (m.story && m.texto) { const r = acharRegra(R, "story", m.texto); if (r) return this.rodar(r); }
     for (const t of txt) { const r = acharRegra(R, "dm", t); if (r) return this.rodar(r); }
@@ -308,7 +310,12 @@ export class Conversa {
     const d = await r.json().catch(() => ({})); if (!r.ok) { this.log({ erro_meta: r.status, em: caminho.split("/").pop(), msg: String(d.error?.message || "").slice(0, 160) }); this.f.ultErro = String(d.error?.message || r.status).slice(0, 160); }
     return d;
   }
-  async mandar(message, cid) { const d = await this.graph("me/messages", { recipient: cid ? { comment_id: cid } : { id: this.f.id }, message }); if (d.message_id) this.f.mids = [...(this.f.mids || []), d.message_id].slice(-30); return d.message_id || null; }
+  // v6.2: na Meta só um app controla cada conversa (o app do Instagram assume quando o Samuel responde). Se recusar por isso, assume e repete UMA vez.
+  async assumir() { const a = await this.auth(); if (!a.page_id) return false; const d = await this.graph(`${a.page_id}/take_thread_control`, { recipient: { id: this.f.id } }); this.log({ assumiu: d.success === true }); return d.success === true; }
+  async mandar(message, cid) {
+    const corpo = { recipient: cid ? { comment_id: cid } : { id: this.f.id }, message };
+    let d = await this.graph("me/messages", corpo);
+    if (!cid && [2534037, 2018300].includes(d.error?.error_subcode) && await this.assumir()) d = await this.graph("me/messages", corpo); if (d.message_id) this.f.mids = [...(this.f.mids || []), d.message_id].slice(-30); return d.message_id || null; }
   async texto(t, cid) {
     let id = null;
     for (const p of partes(t, 990)) { this.f.saidas.push({ x: limpo(p), t: Date.now() }); id = await this.mandar({ text: p }, cid); if (!id) return null; this.hist("ia", p); }
