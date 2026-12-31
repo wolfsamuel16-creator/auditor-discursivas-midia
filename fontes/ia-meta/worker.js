@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram, lerRegras, norm } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.5.1 (31/12/2026)";
+const VERSAO = "ia-meta v6.6 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -113,7 +113,18 @@ async function enviarPedido(env, b) {
   const { id: _i, username: _u, ...corpo } = b;
   return ficha(env, id, "/envio", corpo);
 }
+// v6.6: bloqueio no Instagram (Moderate Conversations API). A pessoa bloqueada não escreve nem encontra o perfil; dá para desfazer.
+async function bloquear(env, a) {
+  const id = await acharId(env, a.username); if (!id) return { ok: false, user: a.username, motivo: "pessoa não encontrada nas conversas" };
+  return ficha(env, id, "/bloquear", { desfazer: a.acao === "desbloquear", motivo: a.motivo, user: String(a.username).replace(/^@/, "") });
+}
+async function listaBloqueados(env) {
+  const ks = (await env.CONVERSAS.list({ prefix: "bloqueio:", limit: 1000 })).keys, l = (await Promise.all(ks.map(k => env.CONVERSAS.get(k.name, "json")))).filter(Boolean).sort((a, b) => b.em.localeCompare(a.em));
+  return { ok: true, total: l.filter(x => x.estado === "bloqueado").length, pessoas: l };
+}
 const FERRAMENTAS = [
+  { name: "direct_bloquear", description: "Bloqueia ou desbloqueia UMA pessoa no Instagram do @auditor_discursivas. Só a pedido do Samuel. Recusa quem é aluno ou recebeu análise.", inputSchema: { type: "object", properties: { username: { type: "string" }, acao: { type: "string", enum: ["bloquear", "desbloquear"] }, motivo: { type: "string" } }, required: ["username", "acao"] }, annotations: { destructiveHint: true } },
+  { name: "direct_bloqueados", description: "Lista quem foi bloqueado pelo servidor (a pedido ou automaticamente), com data e motivo.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "direct_enviar", description: "Envia mensagem no direct do @auditor_discursivas. tipo: recebi | analise | faltam | pago | avulso | dados. Só entrega se a pessoa escreveu nas últimas 24 h. ok=false traz o motivo. chave evita envio repetido.", inputSchema: { type: "object", properties: { username: { type: "string" }, tipo: { type: "string", enum: ["recebi", "analise", "faltam", "pago", "avulso", "dados"] }, nome: { type: "string" }, link: { type: "string" }, caso: { type: "string" }, texto: { type: "string" }, chave: { type: "string" }, dados: { type: "object", properties: { concurso: { type: "string" }, cargo: { type: "string" }, caso: { type: "string" } } } }, required: ["username", "tipo"] } },
   { name: "direct_anexo", description: "Abre a imagem ou o arquivo que a pessoa mandou no direct (ex.: comprovante). mid vem de direct_ler.", inputSchema: { type: "object", properties: { username: { type: "string" }, mid: { type: "string" }, indice: { type: "integer" } }, required: ["username", "mid"] }, annotations: { readOnlyHint: true } },
   { name: "direct_buscar", description: "Procura pessoas do direct por parte do @ ou do nome.", inputSchema: { type: "object", properties: { texto: { type: "string" } }, required: ["texto"] }, annotations: { readOnlyHint: true } },
@@ -124,7 +135,7 @@ async function mcp(req, env) {
   const m = await req.json().catch(() => null); if (!m) return new Response("bad json", { status: 400 });
   if (m.id === undefined) return new Response(null, { status: 202 });
   const ok = result => Response.json({ jsonrpc: "2.0", id: m.id, result });
-  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.5" } });
+  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.6" } });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: FERRAMENTAS });
   if (m.method === "tools/call") {
@@ -134,6 +145,8 @@ async function mcp(req, env) {
     if (at?.[1] === "anexo") { nome = "direct_anexo"; const i = at[2].indexOf(":"); a.username = at[2].slice(0, i).trim(); a.mid = at[2].slice(i + 1).trim(); }
     if (nome === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
     else if (nome === "direct_ler") r = await lerPessoa(env, a.username).catch(erro);
+    else if (nome === "direct_bloquear") r = ["bloquear", "desbloquear"].includes(a.acao) ? await bloquear(env, a).catch(erro) : { ok: false, motivo: "acao deve ser bloquear ou desbloquear" };
+    else if (nome === "direct_bloqueados") r = await listaBloqueados(env).catch(erro);
     else if (nome === "direct_buscar") r = await buscarPessoas(env, a.texto).catch(erro);
     else if (nome === "direct_anexo") {
       r = await anexo(env, a).catch(erro);
