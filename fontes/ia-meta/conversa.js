@@ -288,7 +288,9 @@ export class Conversa {
       if (c.concurso !== false) { this.log({ bloqueio: "não: sinal de concurso" }); return; }
     } catch (e) { this.log({ bloqueio: "não: falha na conferência", erro: String(e).slice(0, 100) }); return; }
     if (this.protegido()) return;
-    await this.bloquear("automático: " + f.fora.length + " posts sem relação com concurso");
+    const motivo = "automático: " + f.fora.length + " posts sem relação com concurso", r = await this.bloquear(motivo);
+    // v6.6.2: sem a permissão business_management a Meta recusa; fica "pendente" e a tarefa diária do PC bloqueia pelo Instagram.
+    if (!r.ok && f.user) await this.env.CONVERSAS.put("bloqueio:" + f.user.toLowerCase(), JSON.stringify({ id: f.id, user: f.user, em: new Date().toISOString(), estado: "pendente", motivo, erro: r.motivo }));
   }
   protegido() {
     const f = this.f;
