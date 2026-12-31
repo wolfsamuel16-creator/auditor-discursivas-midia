@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram, lerRegras, norm } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.5 (31/12/2026)";
+const VERSAO = "ia-meta v6.5.1 (31/12/2026)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -87,11 +87,12 @@ async function mensagensDe(env, id, n = 30) {
   return { mensagens: l, ultima_da_pessoa: ult?.em || null, janela_ate: ult ? new Date(Date.parse(ult.em) + 24 * 3600e3).toISOString() : null };
 }
 async function lerPessoa(env, u) {
-  const id = await acharId(env, u); if (!id) return { ok: false, motivo: "pessoa não encontrada nas conversas" };
+  const id = await acharId(env, u); if (!id) return { ok: false, motivo: "pessoa não encontrada nas conversas", dica: 'para procurar por nome ou parte do @: direct_buscar, ou direct_ler com username "buscar:<texto>"' };
   const f = await ficha(env, id, "/ficha", {}), g = await mensagensDe(env, id).catch(e => ({ erro: String(e).slice(0, 120) }));
   const { log, vistos, saidas, mids, bots, ...est } = f;
   if (!g.mensagens?.length) g.mensagens = (await ficha(env, id, "/historico", {})).hist.slice(-30).map(h => ({ em: new Date(h.t).toISOString(), de: h.de, texto: h.x }));
-  return { ok: true, ...est, ...g };
+  const x = g.mensagens.findLast(m => m.de === "pessoa" && m.anexos?.some(a => a.url));
+  return { ok: true, ...est, ...g, ...(x ? { dica: 'para abrir um anexo: direct_anexo, ou direct_ler com username "anexo:<@>:<mid>"' } : {}) };
 }
 async function anexo(env, a) {
   const id = await acharId(env, a.username); if (!id) return { ok: false, motivo: "pessoa não encontrada" };
@@ -128,10 +129,13 @@ async function mcp(req, env) {
   if (m.method === "tools/list") return ok({ tools: FERRAMENTAS });
   if (m.method === "tools/call") {
     const a = m.params?.arguments || {}, erro = e => ({ ok: false, motivo: String(e).slice(0, 200) }); let r;
-    if (m.params?.name === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
-    else if (m.params?.name === "direct_ler") r = await lerPessoa(env, a.username).catch(erro);
-    else if (m.params?.name === "direct_buscar") r = await buscarPessoas(env, a.texto).catch(erro);
-    else if (m.params?.name === "direct_anexo") {
+    let nome = m.params?.name; const at = /^(buscar|anexo):(.+)$/s.exec(nome === "direct_ler" ? String(a.username || "").trim() : "");
+    if (at?.[1] === "buscar") { nome = "direct_buscar"; a.texto = at[2].trim(); }
+    if (at?.[1] === "anexo") { nome = "direct_anexo"; const i = at[2].indexOf(":"); a.username = at[2].slice(0, i).trim(); a.mid = at[2].slice(i + 1).trim(); }
+    if (nome === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
+    else if (nome === "direct_ler") r = await lerPessoa(env, a.username).catch(erro);
+    else if (nome === "direct_buscar") r = await buscarPessoas(env, a.texto).catch(erro);
+    else if (nome === "direct_anexo") {
       r = await anexo(env, a).catch(erro);
       if (r.ok) return ok({ content: [/^image\//.test(r.tipo) ? { type: "image", data: r.base64, mimeType: r.tipo } : { type: "resource", resource: { uri: "direct://anexo/" + encodeURIComponent(r.nome), mimeType: r.tipo, blob: r.base64 } }] });
     }
