@@ -1,4 +1,22 @@
 {
-  "aulas": [],
+  "aulas": [
+    {
+      "slug": "teste-servidor",
+      "tipo": "aula",
+      "concurso": "Teste interno",
+      "palavras": [
+        "TESTESERVIDOR3112"
+      ],
+      "ate": "2026-12-31",
+      "texto": "Teste interno do servidor. Pode ignorar.",
+      "comentario": "Teste interno do servidor. Pode ignorar.",
+      "cartao": {
+        "titulo": "Teste interno",
+        "sub": "Pode ignorar",
+        "botao": "Abrir",
+        "url": "https://auditordiscursivas.com.br/aulas/cgu.pdf"
+      }
+    }
+  ],
   "desligar": []
 }
