@@ -1,0 +1,21 @@
+{
+ "publicar_em": "2027-01-03T12:15:00",
+ "tipo": "stories",
+ "origem": "Story do Reel (só o próprio Reel, sem arte de aviso)",
+ "post_do_feed": "2027-01-03-reel-camara-20-linhas",
+ "stories_publicar_em": [
+  "2027-01-03T12:15:00",
+  "2027-01-03T12:25:00"
+ ],
+ "status": "agendado",
+ "metricool_id": 496261933,
+ "stories_metricool": [
+  496261933,
+  496261981
+ ],
+ "plannerUrl": [
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4022257503373146699",
+  "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=1312863266409957183"
+ ],
+ "agendado_em": "2026-12-31T11:47:00-03:00"
+}
