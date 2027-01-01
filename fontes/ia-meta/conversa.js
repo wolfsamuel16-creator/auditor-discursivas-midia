@@ -180,7 +180,8 @@ export class Conversa {
     if (f.mids?.includes(b.mid)) return;
     // v6.6.4: mensagem SEM TEXTO que sai da conta até 6 s depois da mensagem da pessoa é automática da Meta, não o Samuel (caso @dixx_costa002, 01/01/2027).
     // Não pausa nem entra no histórico; com o Samuel já atendendo (pausa ativa), segue a regra normal.
-    if (!b.texto && this.ativo() && !this.pausado && f.ultMsg && Date.now() - f.ultMsg < ECO_VAZIO) { this.log({ eco: "sem texto logo após a pessoa, ignorado", anexo: b.anexo || null }); return; }
+    const perto = Math.max(f.ultMsg || 0, f.hist.findLast(h => h.de === "ia")?.t || 0); // v6.6.5: também logo após a resposta da IA (caso @almir23, 31/12)
+    if (!b.texto && this.ativo() && !this.pausado && Date.now() - perto < ECO_VAZIO) { this.log({ eco: "sem texto logo após a pessoa ou a IA, ignorado", anexo: b.anexo || null }); return; }
     // v6.3: rotinas que ainda enviam pelo Inrō (recebi os documentos / análise pronta) não são o Samuel falando.
     const textos = b.texto && this.ativo() ? Object.values((await lerRegras(this.env)).regras).flatMap(r => Object.values(r.p).map(q => q.txt)).filter(Boolean) : [];
     const recebi = /Recebi seus documentos aqui/.test(b.texto || "") || textos.some(t => limpo(t) === h), // lembretes já agendados no Inrō também são automáticos
