@@ -1,7 +1,7 @@
 // Conversa — uma ficha (Durable Object) por pessoa do direct: fila, pausa, histórico, botões, lembretes e avisos.
 // As regras (palavras-chave, textos, links) vêm do KV "regras"; o texto da IA vem do ia-pausa/ia-direct (binding CEREBRO).
 const GRAPH = "https://graph.facebook.com/v24.0";
-const H = 3600e3, PAUSA = H, JUNTA = 3000, HIST = 60;
+const H = 3600e3, PAUSA = H, JUNTA = 3000, HIST = 60, ECO_VAZIO = 6000;
 // v6.6: bloqueio automático de quem só manda posts sem relação com concurso (pedido do Samuel, 31/12/2026, sem aviso no Telegram).
 const LIMITE_FORA = 10, JANELA_FORA = 30 * 24 * H, POSTS = ["share", "ig_reel", "reel", "ig_post", "post"];
 const VER_TXT = /\[(HUMANO|LINK_ASAAS|ENDERECO_NF)/;
@@ -178,6 +178,9 @@ export class Conversa {
     const h = limpo(b.texto);
     if (b.texto ? f.saidas.some(s => s.x === h && s.t > Date.now() - 2 * H) : f.midiaAte > Date.now()) return; // saiu daqui
     if (f.mids?.includes(b.mid)) return;
+    // v6.6.4: mensagem SEM TEXTO que sai da conta até 6 s depois da mensagem da pessoa é automática da Meta, não o Samuel (caso @dixx_costa002, 01/01/2027).
+    // Não pausa nem entra no histórico; com o Samuel já atendendo (pausa ativa), segue a regra normal.
+    if (!b.texto && this.ativo() && !this.pausado && f.ultMsg && Date.now() - f.ultMsg < ECO_VAZIO) { this.log({ eco: "sem texto logo após a pessoa, ignorado", anexo: b.anexo || null }); return; }
     // v6.3: rotinas que ainda enviam pelo Inrō (recebi os documentos / análise pronta) não são o Samuel falando.
     const textos = b.texto && this.ativo() ? Object.values((await lerRegras(this.env)).regras).flatMap(r => Object.values(r.p).map(q => q.txt)).filter(Boolean) : [];
     const recebi = /Recebi seus documentos aqui/.test(b.texto || "") || textos.some(t => limpo(t) === h), // lembretes já agendados no Inrō também são automáticos
