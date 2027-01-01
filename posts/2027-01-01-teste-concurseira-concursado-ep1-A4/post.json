@@ -1,0 +1,17 @@
+{
+ "publicar_em": "2027-01-01T16:30:00",
+ "tipo": "trial_reel",
+ "tipo_versao": "A",
+ "canal": "Metricool (TRIAL_REEL)",
+ "origem": "Reels de teste (diário)",
+ "reel_original": "posts/2026-11-21-reel-concurseira-concursado-ep1",
+ "gancho": "Planejamento é tudo / na discursiva.",
+ "serie_cor": "aula",
+ "isAiGenerated": false,
+ "montagem": {
+  "trechos": [[14.53,19.35],[21.64,37.0],[45.79,51.45],[61.78,71.81],[73.14,85.77],[87.1,119.6],[129.9,148.4],[164.71,169.21],[169.21,171.6]],
+  "duracao": 106.47,
+  "enquadramento": "abre pela pergunta da Mariana (qual erro mais derruba a nota), sem apresentação, sem 'excelente pergunta', sem a parte 'aluno se empolga' e sem o convite ao próximo vídeo; foco no planejamento (hora da prova → planejamento é tudo → esqueleto); punch-in 112/110/116/114/118/112/115/110% com posições horizontais alternadas, legendas e painéis queimados inteiros; cartão final 100%; gancho embaixo em painel verde-lousa"
+ },
+ "status": "aguardando"
+}
