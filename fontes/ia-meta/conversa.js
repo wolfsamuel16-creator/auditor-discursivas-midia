@@ -3,7 +3,13 @@
 const GRAPH = "https://graph.facebook.com/v24.0";
 const H = 3600e3, PAUSA = H, JUNTA = 3000, HIST = 60, ECO_VAZIO = 6000;
 // v6.6: bloqueio automático de quem só manda posts sem relação com concurso (pedido do Samuel, 31/12/2026, sem aviso no Telegram).
-const LIMITE_FORA = 10, JANELA_FORA = 30 * 24 * H, POSTS = ["share", "ig_reel", "reel", "ig_post", "post"];
+const LIMITE_FORA = 3, JANELA_FORA = 30 * 24 * H, POSTS = ["share", "ig_reel", "reel", "ig_post", "post"];
+// v6.6.6 (Samuel, 01/01/2027: "Não deve ser respondido reels e deve ser bloqueado essas pessoas"): post compartilhado ou link solto de rede social, sem sinal de concurso = silêncio, sem perguntar à IA.
+const TEMA = /concurs|discursiv|reda[cç][aã]o|recurso|edital|gabarito|cebraspe|cespe|\bfgv\b|\bfcc\b|vunesp|fundatec|\bbanca\b|espelho|estudo de caso|pe[cç]a t[eé]cnica|auditor.?discursivas|aprova[cçd]|\bprovas?\b|\bestud(o|ar|ante)/i;
+const SOCIAL = /^https?:\/\/([a-z0-9-]+\.)*(instagram\.com|facebook\.com|fb\.watch|fb\.com|youtube\.com|youtu\.be|tiktok\.com|tt\.site|kwai\.com|kw\.ai|kwai-video\.com|threads\.(net|com)|twitter\.com|x\.com|pinterest\.com|pin\.it)([/?#]|$)/i;
+export const linkSolto = t => { const p = String(t || "").trim().split(/\s+/).filter(Boolean); return p.length > 0 && p.every(x => SOCIAL.test(x)) && !/auditor.?discursivas/i.test(t); };
+const ehPost = m => POSTS.includes(m.anexo) || (m.anexo === "fallback" && (!m.url || SOCIAL.test(m.url)));
+export const foraDoTema = m => !m.story && !m.payload && !m.titulo && !TEMA.test(m.leg || "") && (m.texto ? linkSolto(m.texto) : ehPost(m));
 const VER_TXT = /\[(HUMANO|LINK_ASAAS|ENDERECO_NF)/;
 export const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
 const contem = (t, ps) => { const x = " " + norm(t) + " "; return (ps || []).some(p => x.includes(" " + p + " ")); };
@@ -169,7 +175,7 @@ export class Conversa {
     this.hist("pessoa", b.texto || b.titulo || desc || "(sem texto)", { tipo: b.anexo || (b.story ? "story" : "text"), leg: b.legenda || undefined, url: b.url || undefined });
     if (!this.ativo()) return;
     f.seq++;
-    f.pend.push({ texto: b.texto || "", anexo: b.anexo || null, story: !!b.story, payload: b.payload || null, titulo: b.titulo || "", leg: b.legenda || "" });
+    f.pend.push({ texto: b.texto || "", anexo: b.anexo || null, story: !!b.story, payload: b.payload || null, titulo: b.titulo || "", leg: b.legenda || "", url: b.url || "" });
     f.pendEm = Date.now() + (b.payload ? 200 : JUNTA);
   }
   async eco(b) {
@@ -266,8 +272,12 @@ export class Conversa {
     const f = this.f, s = f.seq;
     if (f.pastas.analise) return this.posAnalise(txt, s);
     if (this.pausado || f.pastas.cliente || f.pastas.fechamento) { this.log({ ia: "parada" }); return; }
+    if (ms.length && ms.every(foraDoTema)) { this.log({ ia: "silencio: post ou link de rede social" }); return this.contarFora(ms); }
+    const jaFora = (f.fora || []).filter(t => t > Date.now() - JANELA_FORA).length;
+    // Quem já mandou 2 ou mais posts fora do tema e escreve só "amém", política etc.: silêncio. Qualquer sinal de concurso ou pergunta de verdade é respondido.
+    if (txt && jaFora >= 2 && !this.protegido() && !TEMA.test(txt)) { const c = await this.classificar(["concurso"]).catch(() => ({})); if (c.concurso === false) { this.log({ ia: "silencio: conversa fora do tema" }); return; } }
     if (!txt) {
-      if (ms.every(m => m.anexo === "ephemeral")) { if (!f.av.efemera || f.av.efemera < Date.now() - 24 * H) { f.av.efemera = Date.now(); await this.texto(T_EFEMERA); } return; }
+      if (ms.every(m => m.anexo === "ephemeral")) { if (jaFora) { this.log({ ia: "silencio: visualização única de quem manda posts" }); return; } if (!f.av.efemera || f.av.efemera < Date.now() - 24 * H) { f.av.efemera = Date.now(); await this.texto(T_EFEMERA); } return; }
       const t = await this.perguntar(TRIAGEM);
       if (t.st === 200 && /SILENCIO/i.test(t.texto)) { this.log({ ia: "silencio" }); return this.contarFora(ms); }
     }
@@ -275,19 +285,20 @@ export class Conversa {
     if (f.ad && !f.ad.dito && f.ad.ti && f.ad.em > Date.now() - 2 * 24 * H) { f.ad.dito = true; pre += `[CONTEXTO AUTOMÁTICO: esta pessoa veio do anúncio "${f.ad.ti}". Não pergunte de qual concurso ela fala se o anúncio deixar claro.] Mensagem da pessoa: `; }
     await this.entregar(await this.perguntar(pre + txt), s);
   }
-  // Só conta post COM legenda que a triagem mandou ignorar; post em branco não conta, porque não dá para saber o assunto.
+  // Conta todo post ou link fora do tema. Post em branco conta, mas não basta: para bloquear é preciso ao menos um com legenda ou link (conferido abaixo).
   async contarFora(ms) {
-    const f = this.f, n = ms.filter(m => POSTS.includes(m.anexo) && m.leg).length; if (!n) return;
+    const f = this.f, n = ms.filter(m => foraDoTema(m) || POSTS.includes(m.anexo)).length; if (!n) return;
     f.fora = [...(f.fora || []).filter(t => t > Date.now() - JANELA_FORA), ...Array(n).fill(Date.now())].slice(-60);
-    if (f.fora.length <= LIMITE_FORA || f.foraEm > Date.now() - 24 * H) return;
+    if (f.fora.length < LIMITE_FORA || f.foraEm > Date.now() - 24 * H) return;
     f.foraEm = Date.now();
     if (this.protegido()) { this.log({ bloqueio: "não: " + this.protegido() }); return; }
     // Conferência final na conversa guardada pela Meta (mais longa que a ficha). Qualquer falha = não bloqueia.
     try {
       const a = await this.auth(), r = await fetch(`${GRAPH}/${a.page_id}/conversations?platform=instagram&user_id=${f.id}&fields=messages.limit(100){from,message}`, { headers: { authorization: "Bearer " + a.page_token } }), d = await r.json();
       const l = d.data?.[0]?.messages?.data; if (!r.ok || !l) throw new Error("sem histórico");
-      if (l.some(m => m.from?.id !== f.id && /https?:\/\//.test(m.message || ""))) { this.log({ bloqueio: "não: já recebeu link nosso" }); return; }
+      if (l.some(m => m.from?.id !== f.id && /https?:\/\//.test(m.message || "") && !(m.message || "").startsWith(T_EFEMERA.slice(0, 50)))) { this.log({ bloqueio: "não: já recebeu link nosso" }); return; }
       const ditas = l.filter(m => m.from?.id === f.id && m.message).map(m => m.message.slice(0, 200)).reverse(), posts = f.hist.filter(h => h.de === "pessoa").map(h => h.x.slice(0, 200));
+      if (!posts.some(x => /^\[[^\]:]+: |https?:\/\//.test(x))) { this.log({ bloqueio: "não: só posts em branco" }); return; }
       const c = await this.classificar(["concurso"], [...ditas, ...posts].map(x => "PESSOA: " + x).join("\n"));
       if (c.concurso !== false) { this.log({ bloqueio: "não: sinal de concurso" }); return; }
     } catch (e) { this.log({ bloqueio: "não: falha na conferência", erro: String(e).slice(0, 100) }); return; }
