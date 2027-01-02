@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Recurso comentado 09 – Alta dos juros é fonte externa (TSE Unificado 2024)",
  "primeiro_comentario": "Você teria ligado \"elevação das taxas de juros\" à fonte externa do padrão no recurso? Comenta SIM ou NÃO 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 499326969,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=5475457129208891709",
+ "agendado_em": "2027-01-02T08:55:00-03:00"
 }
