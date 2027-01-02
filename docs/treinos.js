@@ -32,7 +32,7 @@ const TREINOS = {
   "PM-PE": { area: "Policial", conteudo: "10 redações de 20 linhas", busca: "policia militar pernambuco",
     titulo: "Treino de Redação PM-PE", curto: "PM-PE", sub: "Soldado e 2º Tenente · Instituto AOCP · prova 21/02/2027", vitrine: "pm-pe", banca: "Instituto AOCP",
     texto: "redação", minutos: 50, linhas: 20, gratisTema: "Amostra grátis · Abandono escolar no ensino médio",
-    gratisDesc: "Tema social: abandono escolar no ensino médio. Redação de 15 a 20 linhas.",
+    gratisDesc: "Tema social: abandono escolar no ensino médio. Redação de 15 a 20 linhas. Já tem uma redação pronta de outro tema? Pode enviar: mande junto a foto da proposta.",
     gratisPdf: "/pm-pe/tema-gratis.pdf",
     material: "Aula de método e as propostas dos 10 temas, com a folha de 20 linhas.",
     metodo: "Aula de método: como o Instituto AOCP corrige e como montar as 20 linhas",
