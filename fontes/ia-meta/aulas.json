@@ -1,4 +1,55 @@
 {
-  "aulas": [],
+  "aulas": [
+    {
+      "slug": "dpdf",
+      "tipo": "aula",
+      "concurso": "DPDF",
+      "palavras": [
+        "DPDF"
+      ],
+      "ate": "2027-02-21",
+      "texto": "Oi! Obrigado pelo interesse 🙌 Aqui está a sua aula gratuita da DPDF (Analista, Instituto ACCESS, prova em 21/02).\n\n📄 Ela mostra como a discursiva é corrigida, o método em resumo e um tema inédito de dissertação, que serve a todos os cargos.\n✍️ Escreva à mão e me mande a foto: a correção desse texto é grátis e chega em até 2 horas.\n\n💙 Se te ajudar, siga o @auditor_discursivas: toda semana tem material novo.",
+      "cartao": {
+        "titulo": "Aula gratuita · DPDF",
+        "sub": "Instituto ACCESS: método + 1 tema com correção grátis",
+        "botao": "Abrir a aula",
+        "url": "https://auditordiscursivas.com.br/aulas/dpdf.pdf"
+      },
+      "treino": {
+        "texto": "Já escreveu? É aqui que você manda a foto e vê o treino completo 👇",
+        "titulo": "DPDF · mande o seu texto",
+        "sub": "1ª correção grátis · treino com 10 temas inéditos",
+        "botao": "Quero a minha nota",
+        "url": "https://auditordiscursivas.com.br/dpdf/"
+      },
+      "lembrete": "Oi! Passando para lembrar da sua correção grátis da DPDF ✍️ Escreva à mão o tema da aula (os vinte anos da Lei Maria da Penha), mande a foto e receba em até 2 horas a nota estimada e o que faltou: https://auditordiscursivas.com.br/cadastro/?treino=DPDF",
+      "comentario": "Oi! Obrigado pelo interesse 🙌 Separei a sua aula gratuita da DPDF, com um tema inédito e a correção grátis do seu texto 👇 Toque em \"Receber a aula\" que eu te mando aqui no direct."
+    },
+    {
+      "slug": "cetesb",
+      "tipo": "aula",
+      "concurso": "CETESB",
+      "palavras": [
+        "CETESB"
+      ],
+      "ate": "2027-03-07",
+      "texto": "Oi! Obrigado pelo interesse 🙌 Aqui está a sua aula gratuita de redação da CETESB (nível superior, FCC, prova em 07/03).\n\n📄 Ela mostra como a FCC corrige, o método em resumo e um tema inédito. A redação é a mesma para todos os empregos de nível superior.\n✍️ Escreva à mão e me mande a foto: a correção desse texto é grátis e chega em até 2 horas.\n\n💙 Se te ajudar, siga o @auditor_discursivas: toda semana tem material novo.",
+      "cartao": {
+        "titulo": "Aula gratuita · CETESB",
+        "sub": "FCC: método + 1 tema com correção grátis",
+        "botao": "Abrir a aula",
+        "url": "https://auditordiscursivas.com.br/aulas/cetesb.pdf"
+      },
+      "treino": {
+        "texto": "Já escreveu? É aqui que você manda a foto e vê o treino completo 👇",
+        "titulo": "CETESB · mande o seu texto",
+        "sub": "1ª correção grátis · treino com 10 temas inéditos",
+        "botao": "Quero a minha nota",
+        "url": "https://auditordiscursivas.com.br/cetesb/"
+      },
+      "lembrete": "Oi! Passando para lembrar da sua correção grátis da CETESB ✍️ Escreva à mão o tema da aula (por que é tão difícil agir antes do dano), mande a foto e receba em até 2 horas a nota estimada e o que faltou: https://auditordiscursivas.com.br/cadastro/?treino=CETESB",
+      "comentario": "Oi! Obrigado pelo interesse 🙌 Separei a sua aula gratuita da CETESB, com um tema inédito e a correção grátis do seu texto 👇 Toque em \"Receber a aula\" que eu te mando aqui no direct."
+    }
+  ],
   "desligar": []
 }

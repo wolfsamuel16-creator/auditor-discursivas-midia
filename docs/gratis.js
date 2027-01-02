@@ -11,6 +11,7 @@ const RODADAS = [
   { area: "Controle", titulo: "Controle, rodada 1", texto: "Controle externo e interno. Governança pública.", pdf: "/rodadas/controle-1.pdf" }
 ];
 const AULAS = [
+  { area: "Outros", titulo: "CETESB", texto: "Nível superior, redação, FCC", pdf: "/aulas/cetesb.pdf" },
   { area: "Outros", titulo: "DPDF", texto: "Analista de Apoio à Assistência Judiciária, Instituto ACCESS", pdf: "/aulas/dpdf.pdf" },
   { area: "Tribunais", titulo: "TJ-SP", texto: "Escrevente, redação, Vunesp", pdf: "/aulas/tjsp.pdf" },
   { area: "Outros", titulo: "Banco Central", texto: "Técnico, redação, FGV", pdf: "/aulas/bcb.pdf" },
