@@ -20,6 +20,7 @@ PAG = {
  "bcb":         [("1", "Nota estimada nos 4 critérios"), ("2", "Onde perdeu ponto e como escrever"), ("3", "Erros de língua e parágrafo reescrito")],
  "cbmpe":       [("1", "Nota estimada nos 4 critérios"), ("2", "Seu texto e a correção comentada"), ("3", "Erros de língua e parágrafo reescrito")],
  "anpd":        [("1", "Nota estimada e espelho"), ("2", "Seu texto, com as marcações"), ("3", "Erros de língua e parágrafo reescrito")],
+ "dpdf":        [("1", "Nota estimada e espelho"), ("2", "Seu texto, com as marcações"), ("3", "Parágrafo reescrito e erros recorrentes")],
  "sefaz-al":    [("1", N), ("2", C), ("3", P), ("5", "Parágrafo reescrito e erros recorrentes")],
 }
 CSS = """<style>
