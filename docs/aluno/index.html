@@ -238,7 +238,7 @@
   <footer class="rodape" style="padding-bottom:40px">© 2026 Auditor Discursivas, <a href="/">auditordiscursivas.com.br</a></footer>
 </main>
 
-<script src="/treinos.js?v=26"></script>
+<script src="/treinos.js?v=27"></script>
 <script>
 const $ = id => document.getElementById(id);
 function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -319,7 +319,7 @@ function desenhaTreino(t){
   if (desenhado !== t.treino) {
     desenhado = t.treino;
     $("gratisExplica").textContent = C.gratisDesc + " Escreva à mão em até " + C.minutos + " minutos, na folha de " + C.linhas + " linhas, e envie a foto aqui. A devolutiva fica pronta nesta página em até 2 horas.";
-    { const av = $("gratisSoTema"), tb = document.createElement("b"); tb.textContent = "“" + C.gratisTema.replace(/^Amostra grátis · /, "") + "”"; av.textContent = "A correção grátis vale só para o tema "; av.append(tb, ". Redação sobre outro assunto não é corrigida."); }
+    { const av = $("gratisSoTema"), tb = document.createElement("b"); tb.textContent = "“" + C.gratisTema.replace(/^Amostra grátis · /, "") + "”"; if (C.outroTema) { av.textContent = "Você tem 1 correção grátis: do tema "; av.append(tb, " ou de uma redação que já tenha pronta. " + C.outroTema); } else { av.textContent = "A correção grátis vale só para o tema "; av.append(tb, ". Redação sobre outro assunto não é corrigida."); } }
     $("gratisPdf").href = C.gratisPdf;
     $("materialTxt").textContent = C.material + " Uma cópia também foi para o seu e-mail.";
     { const bb = $("bonusPdf"); if (C.bonusPdf) { bb.href = C.bonusPdf; bb.textContent = C.bonusTxt || "Baixar os temas bônus (PDF)"; bb.classList.remove("oculto"); } else bb.classList.add("oculto"); }
