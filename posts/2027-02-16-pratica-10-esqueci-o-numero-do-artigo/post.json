@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Você decora número de artigo ou foca na regra? 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500060759,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=4108444165753095352",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

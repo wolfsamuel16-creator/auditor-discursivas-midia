@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Você costuma chegar ao fim da peça com linha sobrando ou faltando? 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500060873,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-3333221891623860829",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

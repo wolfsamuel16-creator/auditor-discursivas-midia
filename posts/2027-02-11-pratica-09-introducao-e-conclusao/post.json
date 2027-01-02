@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Você já gastou linha com introdução em questão discursiva? SIM ou NÃO 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500060738,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-8343321871158394298",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

@@ -3,8 +3,9 @@
  "tipo": "carrossel",
  "origem": "Parágrafo da Semana",
  "primeiro_comentario": "Sem olhar o carrossel: isenção com compensação só a partir de 2023 pode valer em julho de 2022? A) pode B) não pode. Comenta a letra 👇",
- "status": "agendado",
- "metricool_id": 499326994,
+ "status": "vetado",
+ "metricool_id": 500058193,
  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=711803916142724355",
- "agendado_em": "2027-01-02T08:55:00-03:00"
+ "agendado_em": "2027-01-02T08:55:00-03:00",
+ "motivo": "Rascunho no Metricool desde 02/01/2027: a série Discursiva na prática ocupou este horário (Samuel, 02/01/2027)"
 }

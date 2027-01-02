@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Qual das 3 partes você mais esquece: a resposta, a explicação ou o resultado? 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500058231,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-6727048086859330248",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Qual dessas 5 você mais usa? Comenta o número 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500060816,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=7077196239544993799",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

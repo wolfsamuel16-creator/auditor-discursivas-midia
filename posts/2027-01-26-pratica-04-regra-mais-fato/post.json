@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Você escreve “No caso, ...” nos seus parágrafos? SIM ou NÃO 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500058306,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-8359189802229806252",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }

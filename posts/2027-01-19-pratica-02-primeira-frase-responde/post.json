@@ -3,6 +3,8 @@
  "tipo": "carrossel",
  "origem": "Discursiva na prática",
  "primeiro_comentario": "Como você costuma começar o parágrafo: respondendo ou apresentando o assunto? 👇",
- "status": "aguardando",
- "metricool_id": null
+ "status": "agendado",
+ "metricool_id": 500058261,
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=9201132655882881870",
+ "agendado_em": "2027-01-02T16:47:00-03:00"
 }
