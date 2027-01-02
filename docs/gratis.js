@@ -11,6 +11,10 @@ const RODADAS = [
   { area: "Controle", titulo: "Controle, rodada 1", texto: "Controle externo e interno. Governança pública.", pdf: "/rodadas/controle-1.pdf" }
 ];
 const AULAS = [
+  { area: "Outros", titulo: "DPDF", texto: "Analista de Apoio à Assistência Judiciária, Instituto ACCESS", pdf: "/aulas/dpdf.pdf" },
+  { area: "Tribunais", titulo: "TJ-SP", texto: "Escrevente, redação, Vunesp", pdf: "/aulas/tjsp.pdf" },
+  { area: "Outros", titulo: "Banco Central", texto: "Técnico, redação, FGV", pdf: "/aulas/bcb.pdf" },
+  { area: "Outros", titulo: "ANPD", texto: "Especialista em Regulação, Cebraspe", pdf: "/aulas/anpd.pdf" },
   { area: "Fiscal", titulo: "Receita Federal, Auditor-Fiscal", texto: "FGV", pdf: "/aulas/rfbauditor.pdf" },
   { area: "Fiscal", titulo: "Receita Federal, Analista-Tributário", texto: "FGV", pdf: "/aulas/rfbanalista.pdf" },
   { area: "Fiscal", titulo: "SEFAZ-AL", texto: "Auditor Fiscal, Cebraspe", pdf: "/aulas/sefazal.pdf" },
