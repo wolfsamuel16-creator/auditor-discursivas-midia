@@ -57,8 +57,8 @@
       <label>Seu concurso<select name="treino" id="selTreino" required></select></label>
       <label>Seu nome completo<input type="text" name="nome" autocomplete="name" required></label>
       <label>Seu e-mail <small>(é o seu login; as devolutivas também chegam nele)</small><input type="email" name="email" autocomplete="email" required></label>
+      <label>Seu @ no Instagram <small>(é por lá que eu falo com você sobre a correção)</small><input type="text" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@seuperfil"></label>
       <label>Crie uma senha <small>(pelo menos 6 caracteres)</small><input type="password" name="senha" autocomplete="new-password" required></label>
-      <label>Seu @ no Instagram<input type="text" name="instagram" placeholder="@seuperfil"></label>
       <label class="check"><input type="checkbox" name="aceite"> <span>Autorizo o uso dos meus dados e do meu texto para a correção e o envio da devolutiva.</span></label>
       <button class="btn pri cheio" type="submit" id="btnCadastro">Criar minha conta e começar</button>
       <div class="msg" id="mCadastro" role="status"></div>
@@ -109,6 +109,9 @@ $("fCadastro").addEventListener("submit", async ev => {
   if (!d.treino) return msg(m, "erro", "Escolha o seu concurso.");
   if (!d.nome || d.nome.trim().split(/\s+/).length < 2) return msg(m, "erro", "Escreva o seu nome completo.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return msg(m, "erro", "Confira o seu e-mail: é nele que chegam o link da área e as devolutivas.");
+  // @ do Instagram: aceita @perfil, perfil ou o link; pode ficar em branco (02/01/2027)
+  d.instagram = (d.instagram || "").trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/[/?].*$/, "").replace(/^@+/, "").toLowerCase();
+  if (d.instagram && (!/^[a-z0-9._]{2,30}$/.test(d.instagram) || /^[0-9]+$/.test(d.instagram))) return msg(m, "erro", "Confira o seu @ do Instagram: é o nome do perfil, sem espaços (ex.: @seuperfil). Se não tiver, deixe em branco.");
   if ((d.senha || "").length < 6) return msg(m, "erro", "A senha precisa ter pelo menos 6 caracteres.");
   if (!f.aceite.checked) return msg(m, "erro", "Marque a autorização para criarmos a sua conta.");
   b.disabled = true; b.textContent = "Criando a sua conta…";
