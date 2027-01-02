@@ -1,1 +1,17 @@
-{"publicar_em":"2027-01-04T15:15:00-03:00","tipo":"stories","origem":"Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)","post_do_feed":"Carrossel Recurso comentado (TSE Unificado 2024, quesito 2.1) — 04/01 15h00","stories_publicar_em":["2027-01-04T15:15:00-03:00"],"primeiro_comentario":"","status":"aguardando","metricool_id":null,"stories_metricool":[]}
+{
+ "publicar_em": "2027-01-04T15:15:00-03:00",
+ "tipo": "stories",
+ "origem": "Stories dos posts (só o próprio post no story, sem arte de aviso — regra do Samuel 17/12/2026)",
+ "post_do_feed": "Carrossel Recurso comentado (TSE Unificado 2024, quesito 2.1) — 04/01 15h00",
+ "stories_publicar_em": [
+  "2027-01-04T15:15:00-03:00"
+ ],
+ "primeiro_comentario": "",
+ "status": "agendado",
+ "metricool_id": 500034405,
+ "stories_metricool": [
+  500034405
+ ],
+ "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7469898&openWithPostUuid=-4541968497692226193",
+ "agendado_em": "2027-01-02T16:30:00-03:00"
+}
