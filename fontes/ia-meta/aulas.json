@@ -49,7 +49,26 @@
       },
       "lembrete": "Oi! Passando para lembrar da sua correção grátis da CETESB ✍️ Escreva à mão o tema da aula (por que é tão difícil agir antes do dano), mande a foto e receba em até 2 horas a nota estimada e o que faltou: https://auditordiscursivas.com.br/cadastro/?treino=CETESB",
       "comentario": "Oi! Obrigado pelo interesse 🙌 Separei a sua aula gratuita da CETESB, com um tema inédito e a correção grátis do seu texto 👇 Toque em \"Receber a aula\" que eu te mando aqui no direct."
+    },
+    {
+      "slug": "recurso-pcma",
+      "tipo": "recurso",
+      "concurso": "PC-MA",
+      "palavras": [
+        "PCMA"
+      ],
+      "ate": "2027-01-31",
+      "texto": "Recurso contra a nota da discursiva da PC-MA (Oficial Investigador e Delegado, Cebraspe): a análise de viabilidade é gratuita.\n\n📄 Eu comparo a sua resposta com o padrão de resposta, o espelho de avaliação e o edital e digo onde dá para recuperar ponto. Você só decide contratar depois da análise.\n\n👇 Pelo botão, mande a sua nota, o espelho e a sua folha de resposta assim que o resultado sair. Ficou com dúvida? Responda aqui mesmo.",
+      "cartao": {
+        "titulo": "Recurso PC-MA · análise grátis",
+        "sub": "Envie nota, espelho e folha de resposta",
+        "botao": "Enviar documentos",
+        "url": "https://auditordiscursivas.com.br/enviar"
+      }
     }
   ],
-  "desligar": []
+  "desligar": [
+    45640,
+    45641
+  ]
 }
