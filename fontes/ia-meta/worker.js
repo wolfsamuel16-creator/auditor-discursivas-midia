@@ -27,7 +27,7 @@ import { WorkerEntrypoint } from "cloudflare:workers";
 import { Conversa, telegram, lerRegras, norm } from "./conversa.js";
 import { painel, painelLogin, painelPagina, guardarEvento, setDeps } from "./painel.js";
 
-const VERSAO = "ia-meta v6.6.6 (01/01/2027)";
+const VERSAO = "ia-meta v6.7 (02/01/2027)";
 const GRAPH = "https://graph.facebook.com/v24.0";
 const APP_ID = "2312368952948712";      // app "Auditor Discursivas IA" na Meta
 const CONFIG_ID = "1433066778420394";   // configuração "Pagina + Instagram (usuario)" (token de usuário → token da Página)
@@ -133,7 +133,14 @@ async function executarPedidos(env) {
   }
   return { feitos: ok, falharam: falhou };
 }
+// v6.7: saldo e extrato do Asaas, SÓ LEITURA (binding FINANCEIRO → ia-direct, entrada privada "Financeiro"; a chave fica lá).
+async function asaas(env, rota, q = {}) {
+  if (!env.FINANCEIRO) return { ok: false, motivo: "consulta do Asaas não configurada" };
+  return (await env.FINANCEIRO.fetch("https://f" + rota + "?" + new URLSearchParams(q))).json();
+}
 const FERRAMENTAS = [
+  { name: "asaas_saldo", description: "Saldo atual da conta Asaas da empresa e o que ainda falta cair. Só leitura.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
+  { name: "asaas_extrato", description: "Extrato da conta Asaas da empresa entre duas datas (AAAA-MM-DD), com entradas, saídas e saldo. Só leitura.", inputSchema: { type: "object", properties: { inicio: { type: "string" }, fim: { type: "string" } }, required: ["inicio", "fim"] }, annotations: { readOnlyHint: true } },
   { name: "direct_bloquear", description: "Bloqueia ou desbloqueia UMA pessoa no Instagram do @auditor_discursivas. Só a pedido do Samuel. Recusa quem é aluno ou recebeu análise.", inputSchema: { type: "object", properties: { username: { type: "string" }, acao: { type: "string", enum: ["bloquear", "desbloquear"] }, motivo: { type: "string" } }, required: ["username", "acao"] }, annotations: { destructiveHint: true } },
   { name: "direct_bloqueados", description: "Lista quem foi bloqueado pelo servidor (a pedido ou automaticamente), com data e motivo.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "direct_enviar", description: "Envia mensagem no direct do @auditor_discursivas. tipo: recebi | analise | faltam | pago | avulso | dados. Só entrega se a pessoa escreveu nas últimas 24 h. ok=false traz o motivo. chave evita envio repetido.", inputSchema: { type: "object", properties: { username: { type: "string" }, tipo: { type: "string", enum: ["recebi", "analise", "faltam", "pago", "avulso", "dados"] }, nome: { type: "string" }, link: { type: "string" }, caso: { type: "string" }, texto: { type: "string" }, chave: { type: "string" }, dados: { type: "object", properties: { concurso: { type: "string" }, cargo: { type: "string" }, caso: { type: "string" } } } }, required: ["username", "tipo"] } },
@@ -146,7 +153,7 @@ async function mcp(req, env) {
   const m = await req.json().catch(() => null); if (!m) return new Response("bad json", { status: 400 });
   if (m.id === undefined) return new Response(null, { status: 202 });
   const ok = result => Response.json({ jsonrpc: "2.0", id: m.id, result });
-  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.6" } });
+  if (m.method === "initialize") return ok({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "direct-auditor", version: "6.7" } });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: FERRAMENTAS });
   if (m.method === "tools/call") {
@@ -154,7 +161,11 @@ async function mcp(req, env) {
     let nome = m.params?.name; const at = /^(buscar|anexo):(.+)$/s.exec(nome === "direct_ler" ? String(a.username || "").trim() : "");
     if (at?.[1] === "buscar") { nome = "direct_buscar"; a.texto = at[2].trim(); }
     if (at?.[1] === "anexo") { nome = "direct_anexo"; const i = at[2].indexOf(":"); a.username = at[2].slice(0, i).trim(); a.mid = at[2].slice(i + 1).trim(); }
-    if (nome === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
+    const fin = /^asaas:(saldo|extrato:([\d-]+):([\d-]+))$/.exec(nome === "direct_ler" ? String(a.username || "").trim() : "");
+    if (fin) { nome = fin[2] ? "asaas_extrato" : "asaas_saldo"; a.inicio = fin[2]; a.fim = fin[3]; }
+    if (nome === "asaas_saldo") r = await asaas(env, "/saldo").catch(erro);
+    else if (nome === "asaas_extrato") r = await asaas(env, "/extrato", { inicio: a.inicio || "", fim: a.fim || "" }).catch(erro);
+    else if (nome === "direct_enviar") r = await enviarPedido(env, a).catch(erro);
     else if (nome === "direct_ler") r = await lerPessoa(env, a.username).catch(erro);
     else if (nome === "direct_bloquear") r = ["bloquear", "desbloquear"].includes(a.acao) ? await bloquear(env, a).catch(erro) : { ok: false, motivo: "acao deve ser bloquear ou desbloquear" };
     else if (nome === "direct_bloqueados") r = await listaBloqueados(env).catch(erro);
